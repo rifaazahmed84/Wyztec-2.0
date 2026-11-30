@@ -294,7 +294,6 @@ const brandLabel = (name: string) =>
     ? 'Siemens / INNOMOTICS'
     : featuredBrands.find((brand) => brandKey(brand) === brandKey(name)) ?? name;
 const brandLogos: Record<string, { file: string; label: string; dark?: boolean; caption?: string }> = {
-  altra: { file: 'premium-transmission.webp', label: 'Premium Transmission', caption: 'Altra range' },
   jumo: { file: 'jumo.svg', label: 'JUMO' },
   marathon: { file: 'marathon.png', label: 'Marathon Electric', dark: true },
   metalwork: { file: 'metal-work.svg', label: 'Metal Work Pneumatic' },

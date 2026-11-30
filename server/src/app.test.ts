@@ -126,6 +126,14 @@ describe('Catalog API', () => {
     expect(expected.length).toBeGreaterThan(0);
     expect(response.body.products.map((p: { id: string }) => p.id)).toEqual(expected.map((p) => p.id));
   });
+  it('groups Altra gearboxes under the single Premium Transmission brand', async () => {
+    const { body } = await request(app).get('/api/products').query({ brand: 'PREMIUM TRANSMISSION' }).expect(200);
+    expect(body.products).toHaveLength(4);
+    expect(body.products.some((p: { slug: string }) => p.slug === 'meknoid-altra-gearbox')).toBe(true);
+    const brands = (await request(app).get('/api/brands')).body.brands;
+    expect(brands).toContain('PREMIUM TRANSMISSION');
+    expect(brands).not.toContain('ALTRA');
+  });
   it('combines search, brand, category, industry and sort', async () => {
     const response = await request(app)
       .get('/api/products')
@@ -150,7 +158,7 @@ describe('Catalog API', () => {
   });
   it('returns categories, brands, health, sitemap and consistent errors', async () => {
     expect((await request(app).get('/api/categories')).body.categories).toHaveLength(6);
-    expect((await request(app).get('/api/brands')).body.brands).toHaveLength(7);
+    expect((await request(app).get('/api/brands')).body.brands).toHaveLength(6);
     await request(app).get('/api/health').expect(200);
     expect((await request(app).get('/sitemap.xml')).text).toContain(products[26].slug);
     await request(app).get('/api/products/unknown').expect(404);
