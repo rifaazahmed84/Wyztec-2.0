@@ -1,6 +1,6 @@
 # Google Tag Manager and GA4
 
-Container: `GTM-TDPLT4ZS`. GA4 destination: `G-GFDN7SXCXR`.
+Container: `GTM-P3QXL4PJ`. GA4 destination: `G-GFDN7SXCXR`.
 The previous direct GA4 loader/config/event calls have been removed. The website
 loads only GTM; the container must own the Google tag and GA4 event tag.
 

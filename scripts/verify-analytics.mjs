@@ -34,7 +34,7 @@ try {
       const url = new URL(route.request().url());
       if (url.hostname === 'www.googletagmanager.com') {
         assert.equal(url.pathname, '/gtm.js', 'No separate GA4 loader or noscript request');
-        assert.equal(url.searchParams.get('id'), 'GTM-TDPLT4ZS');
+        assert.equal(url.searchParams.get('id'), 'GTM-P3QXL4PJ');
         googleRequests++;
         return route.fulfill({ contentType: 'text/javascript', body: '/* offline GA stub */' });
       }
