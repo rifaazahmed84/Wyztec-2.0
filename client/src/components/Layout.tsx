@@ -6,6 +6,7 @@ import { company, navigation, socialLinks } from '../config';
 import { useEnquiry } from '../context/Enquiry';
 import Overlay from './Overlay';
 import EnquiryDrawer from './EnquiryDrawer';
+import AnalyticsConsent from './AnalyticsConsent';
 export default function Layout() {
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -168,6 +169,7 @@ export default function Layout() {
         <div className="container footer-bottom">
           <small>© {new Date().getFullYear()} Wyztec Solutions FZ-LLC. All Rights Reserved.</small>
           <span>Built on trust. Driven by industry.</span>
+          <AnalyticsConsent />
         </div>
       </footer>
       <div className="floating">

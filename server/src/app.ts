@@ -23,7 +23,13 @@ app.use(
       directives: {
         'img-src': ["'self'", 'data:'],
         'frame-src': ['https://maps.google.com', 'https://www.google.com'],
-        'script-src': ["'self'"],
+        'script-src': ["'self'", 'https://www.googletagmanager.com'],
+        'connect-src': [
+          "'self'",
+          'https://www.google-analytics.com',
+          'https://region1.google-analytics.com',
+          'https://www.googletagmanager.com',
+        ],
         'upgrade-insecure-requests': config.production ? [] : null,
       },
     },
