@@ -13,6 +13,15 @@ let initialized = false;
 let choice: Choice | null = readConsent();
 let currentPath = '/';
 let lastPath: string | null = null;
+let loadContainer: (() => void) | undefined;
+let waitingForLoader = false;
+
+// The official GTM snippet lives in index.html; it is never called before consent.
+export function registerGtmLoader(loader: () => void) {
+  if (loadContainer) return;
+  loadContainer = loader;
+  if (waitingForLoader) pageView(currentPath);
+}
 
 export function enabledEnvironment(
   production = import.meta.env.PROD,
@@ -62,7 +71,11 @@ function command(...args: unknown[]) {
   browser.gtag?.(...args);
 }
 function initialize() {
-  if (initialized) return;
+  if (initialized) return true;
+  if (!loadContainer) {
+    waitingForLoader = true;
+    return false;
+  }
   initialized = true;
   browser.dataLayer = browser.dataLayer || [];
   browser.gtag = function () {
@@ -76,23 +89,13 @@ function initialize() {
     ad_user_data: 'denied',
     ad_personalization: 'denied',
   });
-  command('js', new Date());
   command('consent', 'update', { analytics_storage: 'granted' });
-  command('config', measurementId, {
-    send_page_view: false,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-    ignore_referrer: true,
-    cookie_expires: lifetime / 1000,
-    cookie_update: false,
+  browser.dataLayer.push({
+    analytics_consent: 'granted',
     ...safePage(currentPath),
   });
-  const script = document.createElement('script');
-  script.id = 'wyztec-ga4';
-  script.async = true;
-  script.referrerPolicy = 'no-referrer';
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
-  document.head.appendChild(script);
+  loadContainer();
+  return true;
 }
 
 function clearCookies() {
@@ -118,10 +121,15 @@ export function setConsent(next: Choice) {
     next !== 'granted';
   if (next === 'denied') {
     command('consent', 'update', { analytics_storage: 'denied' });
+    if (initialized)
+      browser.dataLayer?.push({ event: 'wyztec_consent_update', analytics_consent: 'denied' });
     lastPath = null;
     clearCookies();
   } else {
-    if (initialized) command('consent', 'update', { analytics_storage: 'granted' });
+    if (initialized) {
+      command('consent', 'update', { analytics_storage: 'granted' });
+      browser.dataLayer?.push({ event: 'wyztec_consent_update', analytics_consent: 'granted' });
+    }
     pageView(currentPath);
   }
 }
@@ -132,9 +140,8 @@ export function pageView(pathname: string) {
   const page = safePage(pathname);
   // Ignore query/hash changes and StrictMode replays, but count back/forward visits.
   if (lastPath === page.page_location) return;
-  initialize();
-  command('set', page);
-  command('event', 'page_view', { ...page, send_to: measurementId });
+  if (!initialize()) return;
+  browser.dataLayer?.push({ event: 'wyztec_page_view', analytics_consent: 'granted', ...page });
   lastPath = page.page_location;
 }
 

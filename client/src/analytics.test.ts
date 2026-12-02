@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
 const browser = window as Window & {
-  dataLayer?: ArrayLike<unknown>[];
+  dataLayer?: (ArrayLike<unknown> | Record<string, unknown>)[];
   gtag?: unknown;
   'ga-disable-G-GFDN7SXCXR'?: boolean;
 };
@@ -17,17 +17,28 @@ beforeEach(() => {
   });
   delete browser.dataLayer;
   delete browser.gtag;
-  document.getElementById('wyztec-ga4')?.remove();
+  document.getElementById('test-gtm-loader')?.remove();
 });
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
 });
-const events = () => (browser.dataLayer || []).map((entry) => Array.from(entry));
-const views = () => events().filter((entry) => entry[0] === 'event');
+const events = () => browser.dataLayer || [];
+const views = () =>
+  events().filter((entry) => 'event' in entry && entry.event === 'wyztec_page_view');
+async function setup() {
+  const ga = await import('./analytics');
+  ga.registerGtmLoader(() => {
+    browser.dataLayer!.push({ event: 'gtm.js' });
+    const script = document.createElement('script');
+    script.id = 'test-gtm-loader'; // Test-only loader marker.
+    document.head.appendChild(script);
+  });
+  return ga;
+}
 
 it('blocks development, localhost and preview domains even with consent', async () => {
-  const ga = await import('./analytics');
+  const ga = await setup();
   for (const host of ['localhost', '127.0.0.1', '[::1]', 'preview.vercel.app'])
     expect(ga.enabledEnvironment(true, host)).toBe(false);
   expect(ga.enabledEnvironment(false, 'wyztec.com')).toBe(false);
@@ -35,19 +46,19 @@ it('blocks development, localhost and preview domains even with consent', async 
   ga.setConsent('granted');
   ga.pageView('/contact');
   expect(events()).toEqual([]);
-  expect(document.getElementById('wyztec-ga4')).toBeNull();
+  expect(document.getElementById('test-gtm-loader')).toBeNull();
 });
 
 it('makes no Google request before consent or after decline', async () => {
-  const ga = await import('./analytics');
+  const ga = await setup();
   ga.pageView('/contact');
   ga.setConsent('denied');
   expect(events()).toEqual([]);
-  expect(document.getElementById('wyztec-ga4')).toBeNull();
+  expect(document.getElementById('test-gtm-loader')).toBeNull();
 });
 
 it('counts initial, client navigation and back visits exactly once', async () => {
-  const ga = await import('./analytics');
+  const ga = await setup();
   ga.pageView('/contact');
   ga.setConsent('granted');
   ga.pageView('/contact'); // StrictMode effect replay
@@ -55,13 +66,14 @@ it('counts initial, client navigation and back visits exactly once', async () =>
   ga.pageView('/products');
   ga.pageView('/contact'); // Back navigation
   expect(views()).toHaveLength(3);
-  expect(document.querySelectorAll('#wyztec-ga4')).toHaveLength(1);
-  expect(events().find((e) => e[0] === 'config')?.[2]).toMatchObject({ send_page_view: false });
+  expect(document.querySelectorAll('#test-gtm-loader')).toHaveLength(1);
+  expect(events().some((e) => 'length' in e && Array.from(e as ArrayLike<unknown>)[0] === 'config')).toBe(false);
+  expect(events().filter((e) => 'event' in e && e.event === 'gtm.js')).toHaveLength(1);
   expect(JSON.stringify(events())).not.toContain('private@example.com');
 });
 
 it('redacts unknown paths and uses only allowlisted product URLs', async () => {
-  const ga = await import('./analytics');
+  const ga = await setup();
   expect(ga.safePage('/products/private@example.com').page_location).toBe(
     'https://wyztec.com/not-found',
   );
@@ -76,7 +88,7 @@ it('redacts unknown paths and uses only allowlisted product URLs', async () => {
 });
 
 it('withdraws consent and allows later opt-in without injecting a second tag', async () => {
-  const ga = await import('./analytics');
+  const ga = await setup();
   ga.setConsent('granted');
   document.cookie = '_ga=test; path=/';
   ga.setConsent('denied');
@@ -86,7 +98,7 @@ it('withdraws consent and allows later opt-in without injecting a second tag', a
   expect(document.cookie).not.toContain('_ga=');
   ga.setConsent('granted');
   expect(views()).toHaveLength(2);
-  expect(document.querySelectorAll('#wyztec-ga4')).toHaveLength(1);
+  expect(document.querySelectorAll('#test-gtm-loader')).toHaveLength(1);
 });
 
 it('honors stored consent and rejects expired choices', async () => {
@@ -94,7 +106,7 @@ it('honors stored consent and rejects expired choices', async () => {
     'wyztec.analytics-consent.v1',
     JSON.stringify({ choice: 'granted', expires: Date.now() + 10000 }),
   );
-  const ga = await import('./analytics');
+  const ga = await setup();
   ga.pageView('/about');
   expect(views()).toHaveLength(1);
   localStorage.setItem(
@@ -102,4 +114,18 @@ it('honors stored consent and rejects expired choices', async () => {
     JSON.stringify({ choice: 'granted', expires: Date.now() - 1 }),
   );
   expect(ga.readConsent()).toBeNull();
+});
+
+it('keeps the current route if consent arrives before the head loader registers', async () => {
+  const ga = await import('./analytics');
+  ga.pageView('/contact');
+  ga.setConsent('granted');
+  expect(views()).toHaveLength(0);
+  const loader = vi.fn();
+  ga.registerGtmLoader(loader);
+  ga.registerGtmLoader(loader);
+  expect(loader).toHaveBeenCalledTimes(1);
+  expect(views()).toEqual([
+    { event: 'wyztec_page_view', analytics_consent: 'granted', ...ga.safePage('/contact') },
+  ]);
 });

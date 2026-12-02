@@ -6,32 +6,65 @@ import assert from 'node:assert/strict';
 
 const root = path.resolve('client/dist');
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
-const types = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json' };
+const types = {
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.html': 'text/html',
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+  '.json': 'application/json',
+};
 try {
+  const noJs = await browser.newContext({ javaScriptEnabled: false });
+  const noJsPage = await noJs.newPage();
+  let noJsGoogle = 0;
+  await noJs.route('**/*', (route) => {
+    noJsGoogle++;
+    return route.abort();
+  });
+  await noJsPage.setContent(await readFile(path.join(root, 'index.html'), 'utf8'));
+  await noJsPage.waitForTimeout(100);
+  assert.equal(noJsGoogle, 0, 'Inert noscript fallback must not bypass consent');
+  await noJs.close();
   for (const host of ['wyztec.com', 'localhost']) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     let googleRequests = 0;
-    await context.route('**/*', async route => {
+    await context.route('**/*', async (route) => {
       const url = new URL(route.request().url());
       if (url.hostname === 'www.googletagmanager.com') {
+        assert.equal(url.pathname, '/gtm.js', 'No separate GA4 loader or noscript request');
+        assert.equal(url.searchParams.get('id'), 'GTM-TDPLT4ZS');
         googleRequests++;
         return route.fulfill({ contentType: 'text/javascript', body: '/* offline GA stub */' });
       }
       if (url.hostname !== host) return route.abort();
-      if (url.pathname.startsWith('/api/')) return route.fulfill({ json: { products: [], brands: [], categories: [], industries: [] } });
+      if (url.pathname.startsWith('/api/'))
+        return route.fulfill({
+          json: { products: [], brands: [], categories: [], industries: [] },
+        });
       const file = path.resolve(root, '.' + url.pathname);
       if (!file.startsWith(root + path.sep) && file !== root) return route.abort();
       try {
         const target = path.extname(file) ? file : path.join(root, 'index.html');
-        return route.fulfill({ contentType: types[path.extname(target)] || 'application/octet-stream', body: await readFile(target) });
-      } catch { return route.fulfill({ status: 404, body: '' }); }
+        return route.fulfill({
+          contentType: types[path.extname(target)] || 'application/octet-stream',
+          body: await readFile(target),
+        });
+      } catch {
+        return route.fulfill({ status: 404, body: '' });
+      }
     });
     const page = await context.newPage();
     const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
-    const views = () => page.evaluate(() => (window.dataLayer || []).map(x => Array.from(x)).filter(x => x[0] === 'event' && x[1] === 'page_view'));
-    const navigate = async pathname => {
-      await page.evaluate(p => { history.pushState({}, '', p); dispatchEvent(new PopStateEvent('popstate')); }, pathname);
+    page.on('pageerror', (error) => errors.push(error.message));
+    const views = () =>
+      page.evaluate(() => (window.dataLayer || []).filter((x) => x.event === 'wyztec_page_view'));
+    const navigate = async (pathname) => {
+      await page.evaluate((p) => {
+        history.pushState({}, '', p);
+        dispatchEvent(new PopStateEvent('popstate'));
+      }, pathname);
       await page.waitForTimeout(150);
     };
     await page.goto(`https://${host}/about?email=private@example.com#secret`);
@@ -47,7 +80,10 @@ try {
       assert.equal(await page.getByRole('button', { name: 'Allow analytics' }).count(), 0);
       assert.equal(googleRequests, 0);
       await page.getByRole('button', { name: 'Analytics preferences' }).click();
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        true,
+      );
       await page.getByRole('button', { name: 'Allow analytics' }).click();
       await page.waitForTimeout(150);
       assert.equal((await views()).length, 1);
@@ -69,7 +105,11 @@ try {
       assert.equal(await page.evaluate(() => window['ga-disable-G-GFDN7SXCXR']), true);
     }
     assert.deepEqual(errors, []);
-    console.log(`PASS: ${host} production bundle, consent, navigation, privacy, mobile layout, no runtime errors`);
+    console.log(
+      `PASS: ${host} production bundle, consent, navigation, privacy, mobile layout, no runtime errors`,
+    );
     await context.close();
   }
-} finally { await browser.close(); }
+} finally {
+  await browser.close();
+}

@@ -13,11 +13,41 @@
       crossorigin
     />
     <title>Wyztec | Global Industrial Supplies</title>
-    <!-- GA4 G-GFDN7SXCXR: loads Google's tag only after analytics consent in production.
-         Enhanced Measurement must remain OFF in this GA4 web stream. -->
-    <script type="module" src="/src/analytics.ts"></script>
+    <!-- Google Tag Manager: official loader, gated by production + analytics consent.
+         Vite bundles this module so the server does not need unsafe-inline CSP. -->
+    <script type="module">
+      import { registerGtmLoader } from '/src/analytics.ts';
+      registerGtmLoader(function () {
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l != 'dataLayer' ? '&l=' + l : '';
+          j.async = true;
+          j.referrerPolicy = 'no-referrer';
+          j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+          f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-TDPLT4ZS');
+      });
+    </script>
+    <!-- End Google Tag Manager -->
   </head>
   <body>
+    <!-- Google Tag Manager (noscript).
+         Intentionally inert: static HTML cannot verify consent or hostname without JS.
+         Do not remove the template wrapper without server-side consent gating. -->
+    <template id="gtm-noscript-consent-required">
+      <noscript
+        ><iframe
+          src="https://www.googletagmanager.com/ns.html?id=GTM-TDPLT4ZS"
+          height="0"
+          width="0"
+          style="display: none; visibility: hidden"
+        ></iframe
+      ></noscript>
+    </template>
+    <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
