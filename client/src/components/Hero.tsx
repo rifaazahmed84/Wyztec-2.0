@@ -6,7 +6,7 @@ import { useEnquiry } from '../context/Enquiry';
 const slides = [
   {
     headline: 'Industrial Equipment',
-    accent: 'Supply in the UAE',
+    accent: 'Supplier for UAE & GCC',
   },
   {
     headline: 'Innovating Today for Tomorrow’s',

@@ -4,9 +4,9 @@
     "kind": "brand",
     "key": "siemens",
     "label": "Siemens / INNOMOTICS",
-    "title": "Siemens industrial motors in the UAE",
-    "description": "Siemens industrial motors in the UAE. Browse relevant products, selection requirements and manufacturer references, then prepare a technical quotation request.",
-    "intro": "Explore the existing Siemens motor catalogue for induction, IE4, flange-mounted and flameproof motor enquiries. Identify an installed Siemens motor by its nameplate before selecting a replacement from a current manufacturer family.",
+    "title": "Siemens motor supplier in the UAE",
+    "description": "Request a quotation for Siemens induction, IE4, flange-mounted and flameproof motors in the UAE. Explore specifications and Siemens / INNOMOTICS references.",
+    "intro": "WyZtec supplies Siemens industrial motor families for UAE equipment enquiries, including induction, IE4, flange-mounted and flameproof motors. Share the existing nameplate and operating requirements to discuss a replacement, with current INNOMOTICS references where applicable.",
     "technical": "Siemens labels describe the existing catalogue. Current Innomotics references provide family context; they do not make every legacy Siemens order code interchangeable.",
     "checks": [
       "Rated output and supply frequency",
@@ -26,9 +26,9 @@
     "kind": "brand",
     "key": "jumo",
     "label": "JUMO",
-    "title": "JUMO instrumentation in the UAE",
-    "description": "JUMO instrumentation in the UAE. Browse relevant products, selection requirements and manufacturer references, then prepare a technical quotation request.",
-    "intro": "Find JUMO measurement and recording products for liquid analysis, flow and industrial temperature applications. The catalogue includes both general equipment families and named instrument models.",
+    "title": "JUMO instrumentation supplier in the UAE",
+    "description": "Source JUMO pH sensors, flowmeters, paperless recorders and thermocouples in the UAE. Compare specifications and request an instrumentation quotation.",
+    "intro": "Find JUMO instrumentation for UAE industrial measurement requirements, including pH sensors, flowmeters, paperless recorders and thermocouples. Share the process medium, measurement range and connections when requesting a quotation.",
     "technical": "Separate the sensor, transmitter and recording functions when defining a measurement loop. Inputs, outputs, process connections and communications depend on the selected instrument configuration.",
     "checks": [
       "Measured variable and process medium",
@@ -48,9 +48,9 @@
     "kind": "brand",
     "key": "metal-work",
     "label": "Metal Work",
-    "title": "Metal Work pneumatic components in the UAE",
-    "description": "Metal Work pneumatic components in the UAE. Browse relevant products, selection requirements and manufacturer references, then prepare a technical quotation request.",
-    "intro": "Explore Metal Work cylinders, air preparation, fittings, valves and valve islands for pneumatic machinery. Select each component around the required movement, air quality and control arrangement.",
+    "title": "Metal Work pneumatics supplier in the UAE",
+    "description": "Request UAE quotations for Metal Work pneumatic cylinders, FRL units, fittings, solenoid valves and valve islands. Compare specifications and selection requirements.",
+    "intro": "Source Metal Work pneumatic cylinders, FRL units, fittings, solenoid valves and valve islands through WyZtec in the UAE. Define the required movement, air quality and control arrangement so your quotation addresses the complete application.",
     "technical": "A common brand does not by itself establish compatibility. Check port threads, tubing, mounting, operating pressure and electrical connections for the complete circuit.",
     "checks": [
       "Cylinder bore, stroke and mounting",
@@ -70,9 +70,9 @@
     "kind": "brand",
     "key": "marathon",
     "label": "Marathon",
-    "title": "Marathon motors and industrial fans in the UAE",
-    "description": "Marathon motors and industrial fans in the UAE. Browse relevant products, selection requirements and manufacturer references, then prepare a technical quotation request.",
-    "intro": "Browse Marathon motor and fan families for pumping, conveying and ventilation applications. Compare motor duty and efficiency class separately from the fan operating point.",
+    "title": "Marathon motor supplier in the UAE",
+    "description": "Browse Marathon IE2, IE3, IE4, crane-duty, TEFC and slip-ring motors for UAE enquiries, plus industrial fans. Send your requirements for a quotation.",
+    "intro": "Explore Marathon IE2, IE3, IE4 and crane-duty motors for UAE industrial projects, including IE3 motor enquiries for Dubai. WyZtec also lists TEFC and slip-ring motors and industrial fan families. Include the operating duty, quantity and destination in your quotation request.",
     "technical": "Family ranges are not a single rated machine. Match the required shaft output, thermal duty and installation, and request a fan curve when selecting ventilation equipment.",
     "checks": [
       "Output, speed and supply",
@@ -92,8 +92,8 @@
     "kind": "brand",
     "key": "premium-transmission",
     "label": "Premium Transmission",
-    "title": "Premium Transmission gearboxes in the UAE",
-    "description": "Premium Transmission gearboxes in the UAE. Browse relevant products, selection requirements and manufacturer references, then prepare a technical quotation request.",
+    "title": "Premium Transmission gearbox supplier in the UAE",
+    "description": "Request a quotation for Premium Transmission helical, bevel-helical and crane-duty gearboxes in the UAE. Compare specifications and mounting requirements.",
     "intro": "Explore helical, bevel-helical, crane-duty and Altra-family gearbox listings. Gearbox selection must connect the required output speed with the actual load and installation.",
     "technical": "The supplied buyer guide identifies the Altra ALM worm-gearbox family under Premium. Confirm the installed nameplate and size before treating family data as replacement specifications.",
     "checks": [
@@ -114,9 +114,9 @@
     "kind": "category",
     "key": "electric-motors",
     "label": "Electric motors",
-    "title": "Industrial electric motors in the UAE",
-    "description": "Industrial electric motors in the UAE. Compare product families, application requirements and selection criteria for an informed equipment enquiry.",
-    "intro": "Compare induction, IE2, IE3, IE4, crane-duty, TEFC, slip-ring, flange-mounted and flameproof motor listings. Start with the driven load, operating duty and supply rather than selecting on power alone.",
+    "title": "Industrial electric motor supplier in the UAE",
+    "description": "Compare Siemens and Marathon industrial electric motors for UAE projects: IE2, IE3, IE4, crane-duty and more. Send your duty and mounting details for a quote.",
+    "intro": "WyZtec helps UAE buyers source industrial electric motors from the Siemens and Marathon catalogue. Compare induction, IE2, IE3, IE4, crane-duty, TEFC, slip-ring, flange-mounted and flameproof families, then request a quotation for your operating duty and installation.",
     "technical": "Efficiency class, enclosure, duty and mounting describe different selection dimensions. A flameproof selection additionally needs the actual hazardous-area classification and matching certificate.",
     "checks": [
       "Rated output, speed and torque requirement",
@@ -131,9 +131,9 @@
     "kind": "category",
     "key": "gearboxes",
     "label": "Gearboxes",
-    "title": "Industrial gearboxes in the UAE",
-    "description": "Industrial gearboxes in the UAE. Compare product families, application requirements and selection criteria for an informed equipment enquiry.",
-    "intro": "Explore helical, bevel-helical, crane-duty and worm-family gearboxes for industrial power transmission. Establish output speed, design torque and operating cycle before choosing a family.",
+    "title": "Industrial gearbox supplier in the UAE",
+    "description": "Explore helical, bevel-helical and crane-duty gearboxes for UAE industrial applications. Compare selection requirements and request a gearbox quotation.",
+    "intro": "Source industrial gearboxes through WyZtec in the UAE, with helical, bevel-helical, crane-duty and worm-family listings for power transmission. Share output speed, design torque, mounting and operating cycle when requesting a quotation.",
     "technical": "Parallel-shaft and right-angle arrangements suit different layouts. Ratio and torque maxima from a catalogue must not be combined as though they describe one selected size.",
     "checks": [
       "Input/output rpm and ratio",
@@ -148,8 +148,8 @@
     "kind": "category",
     "key": "pneumatics",
     "label": "Pneumatics",
-    "title": "Industrial pneumatic components in the UAE",
-    "description": "Industrial pneumatic components in the UAE. Compare product families, application requirements and selection criteria for an informed equipment enquiry.",
+    "title": "Pneumatic cylinder and valve supplier in the UAE",
+    "description": "Explore pneumatic cylinders, FRL units, fittings and solenoid valves for UAE machinery enquiries. Specify pressure, airflow and connections for your quotation.",
     "intro": "Build a pneumatic selection around the actuator, air preparation, control valve and connections. Browse cylinders, FRL units, fittings, solenoid valves and valve islands in the existing catalogue.",
     "technical": "Pressure capability is only one selection input. Flow, tube size, media quality and actuator loading also affect the complete assembly.",
     "checks": [
@@ -165,8 +165,8 @@
     "kind": "category",
     "key": "instrumentation",
     "label": "Instrumentation",
-    "title": "Industrial process instrumentation in the UAE",
-    "description": "Industrial process instrumentation in the UAE. Compare product families, application requirements and selection criteria for an informed equipment enquiry.",
+    "title": "Industrial flowmeter and instrumentation supplier in the UAE",
+    "description": "Compare industrial flowmeters, pH sensors, thermocouples and recorders for UAE process measurement. Request a quote with your medium, range and connection details.",
     "intro": "Explore pH and conductivity measurement, flowmeters, thermocouples, transmitters and paperless recorders. Define the measured variable and process connection before comparing electronics.",
     "technical": "A family page describes a selection scope; a named model may offer configuration-dependent capabilities. Verify sensor materials and process limits separately from display and recording functions.",
     "checks": [
@@ -182,9 +182,9 @@
     "kind": "category",
     "key": "industrial-fans",
     "label": "Industrial fans",
-    "title": "Industrial ventilation fans in the UAE",
-    "description": "Industrial ventilation fans in the UAE. Compare product families, application requirements and selection criteria for an informed equipment enquiry.",
-    "intro": "Compare axial-flow, centrifugal and exhaust fan listings for ventilation and process air movement. A fan must be selected at the operating point of the actual installation.",
+    "title": "Industrial fan supplier in the UAE",
+    "description": "Source axial-flow, exhaust and centrifugal fans for UAE industrial ventilation. Compare product families and request a quote with your airflow and pressure requirements.",
+    "intro": "Explore industrial fans supplied through WyZtec in the UAE, including axial-flow, exhaust and centrifugal fan families. Send the required airflow, static pressure and installation details to request a quotation matched to your operating point.",
     "technical": "Air volume and system resistance must be considered together. Family airflow and pressure maxima are not proof of simultaneous performance at one duty point.",
     "checks": [
       "Required airflow and static pressure",
@@ -225,9 +225,9 @@
     "kind": "index",
     "key": "markets",
     "label": "Markets",
-    "title": "Industrial supply enquiries from the UAE",
-    "description": "Contact WyZtec in Ras Al Khaimah with your equipment and destination requirements. Supply arrangements are confirmed for each enquiry.",
-    "intro": "Contact WyZtec in Ras Al Khaimah with your equipment and destination requirements. Supply arrangements are confirmed for each enquiry.",
+    "title": "Industrial equipment supply across the GCC",
+    "description": "Explore industrial equipment supply enquiries for the UAE, Saudi Arabia, Qatar, Oman, Kuwait and Bahrain through WyZtec.",
+    "intro": "Explore our GCC market pages for industrial equipment enquiries in the UAE, Saudi Arabia, Qatar, Oman, Kuwait and Bahrain. Contact our UAE team with your equipment specification, quantity and destination to confirm the supply arrangements in your quotation.",
     "technical": "",
     "checks": [],
     "references": [],
@@ -296,40 +296,90 @@
     "kind": "market",
     "key": "saudi-arabia",
     "label": "Saudi Arabia",
-    "status": "draft",
-    "reason": "Client verification needed: actual supply coverage, destination requirements, support and distinctive regional information."
+    "title": "Industrial equipment supplier for Saudi Arabia",
+    "description": "Source Siemens and Marathon motors, industrial gearboxes, Metal Work pneumatics, JUMO instruments and fans for Saudi Arabia through UAE-based WyZtec.",
+    "intro": "WyZtec supplies industrial equipment to buyers in Saudi Arabia from its UAE base. Enquire about Siemens and Marathon motors, helical and crane-duty gearboxes, Metal Work pneumatic components, JUMO instrumentation and industrial fans for your project or replacement requirement.",
+    "technical": "For a Saudi Arabia quotation, include the delivery city and site, required delivery date, equipment configuration and quantity. Share your project's documentation and receiving requirements with the enquiry so the offer can address the destination as well as the technical selection.",
+    "checks": [
+      "Identify the product family or existing manufacturer order code and nameplate",
+      "Specify the Saudi delivery city and site, such as Riyadh, Jeddah, Dammam or Jubail",
+      "Include the required quantity, operating conditions and target delivery date",
+      "Provide any project-specific documentation and delivery responsibilities to be agreed in the quotation"
+    ],
+    "references": [],
+    "status": "published"
   },
   {
     "path": "/markets/qatar",
     "kind": "market",
     "key": "qatar",
     "label": "Qatar",
-    "status": "draft",
-    "reason": "Client verification needed: actual supply coverage, destination requirements, support and distinctive regional information."
+    "title": "Industrial equipment supplier for Qatar",
+    "description": "Request an industrial equipment quotation for Qatar from UAE-based WyZtec. Browse motors, gearboxes, pneumatics, instrumentation and fans.",
+    "intro": "Enquire about industrial equipment for Qatar through UAE-based WyZtec. Browse motors, gearboxes, pneumatic components, instrumentation and fans, and send the equipment specification and delivery destination for a quotation.",
+    "technical": "For Qatar enquiries, identify whether you need a replacement for installed equipment or a new selection. Include nameplate details or drawings for replacements, and the operating requirements for new equipment.",
+    "checks": [
+      "Provide the existing nameplate, order code or application description",
+      "State the required quantity and delivery site in Qatar",
+      "Include mounting dimensions, connections and operating conditions",
+      "Share project documentation requirements and your target delivery date"
+    ],
+    "references": [],
+    "status": "published"
   },
   {
     "path": "/markets/oman",
     "kind": "market",
     "key": "oman",
     "label": "Oman",
-    "status": "draft",
-    "reason": "Client verification needed: actual supply coverage, destination requirements, support and distinctive regional information."
+    "title": "Industrial equipment supplier for Oman",
+    "description": "Request an industrial equipment quotation for Oman from UAE-based WyZtec. Browse motors, gearboxes, pneumatics, instrumentation and fans.",
+    "intro": "WyZtec handles industrial equipment supply enquiries for Oman from its UAE base. Explore Siemens and Marathon motors, transmission equipment, Metal Work pneumatics and JUMO measurement products for your requirement.",
+    "technical": "For an Oman quotation, describe the driven machine or process along with the equipment model. This helps distinguish a like-for-like replacement enquiry from a selection that needs additional technical details.",
+    "checks": [
+      "Identify the driven machine or measured process",
+      "Supply the manufacturer model, rating and installation details",
+      "Specify quantities and the delivery address in Oman",
+      "List the documentation and requested delivery schedule for the offer"
+    ],
+    "references": [],
+    "status": "published"
   },
   {
     "path": "/markets/kuwait",
     "kind": "market",
     "key": "kuwait",
     "label": "Kuwait",
-    "status": "draft",
-    "reason": "Client verification needed: actual supply coverage, destination requirements, support and distinctive regional information."
+    "title": "Industrial equipment supplier for Kuwait",
+    "description": "Request an industrial equipment quotation for Kuwait from UAE-based WyZtec. Browse motors, gearboxes, pneumatics, instrumentation and fans.",
+    "intro": "Source industrial equipment for Kuwait through WyZtec in the UAE. Compare motor, gearbox, pneumatic, instrumentation and fan families and request a quotation against your project or maintenance specification.",
+    "technical": "For Kuwait projects, submit your equipment schedule with a separate quantity and specification for each item. Where a model is being replaced, include the existing order code and indicate which installation dimensions must remain compatible.",
+    "checks": [
+      "Provide an itemised equipment list with quantities",
+      "Include order codes and required electrical or process connections",
+      "Identify replacement dimensions that must be retained",
+      "State the delivery site in Kuwait and required supporting documents"
+    ],
+    "references": [],
+    "status": "published"
   },
   {
     "path": "/markets/bahrain",
     "kind": "market",
     "key": "bahrain",
     "label": "Bahrain",
-    "status": "draft",
-    "reason": "Client verification needed: actual supply coverage, destination requirements, support and distinctive regional information."
+    "title": "Industrial equipment supplier for Bahrain",
+    "description": "Request an industrial equipment quotation for Bahrain from UAE-based WyZtec. Browse motors, gearboxes, pneumatics, instrumentation and fans.",
+    "intro": "Enquire with WyZtec about industrial motors, gearboxes, pneumatic components, instruments and fans for Bahrain. Our UAE team can review the catalogue family and requirements you provide for a quotation.",
+    "technical": "For Bahrain enquiries, include the operating duty and installation requirements as well as the product name. For instruments, specify the measured variable and range; for rotating equipment, provide the duty and mounting details.",
+    "checks": [
+      "Specify the motor or gearbox duty, or instrument measuring range",
+      "Provide mounting, shaft or process connection details",
+      "Confirm quantities and the delivery destination in Bahrain",
+      "Include the required delivery date and project documentation list"
+    ],
+    "references": [],
+    "status": "published"
   },
   {
     "path": "/brands/meknoid",
@@ -346,5 +396,24 @@
     "label": "Arabic",
     "status": "draft",
     "reason": "Native Arabic and technical review, genuine equivalent content, RTL QA and Arabic enquiry support required before publication."
+  },
+  {
+    "path": "/markets/armenia",
+    "kind": "market",
+    "key": "armenia",
+    "secondary": true,
+    "label": "Armenia",
+    "title": "Industrial equipment supplier for Armenia",
+    "description": "Request an industrial equipment quotation for Armenia from UAE-based WyZtec. Browse motors, gearboxes, pneumatics, instrumentation and fans.",
+    "intro": "Contact UAE-based WyZtec for industrial equipment enquiries for Armenia. Explore motors, gearboxes, pneumatics, instrumentation and industrial fans, then share your specifications and destination for a supply quotation.",
+    "technical": "For Armenia enquiries, provide the complete delivery destination and receiving contact alongside the technical specification. Ask for delivery arrangements, responsibilities and required documentation to be confirmed in the quotation.",
+    "checks": [
+      "Identify the equipment family, model or replacement nameplate",
+      "Specify operating conditions, connections and required quantity",
+      "Provide the delivery address and receiving requirements in Armenia",
+      "Request confirmation of delivery arrangements and supporting documentation"
+    ],
+    "references": [],
+    "status": "published"
   }
 ]

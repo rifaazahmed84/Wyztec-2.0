@@ -56,7 +56,7 @@ try{
  const sitemap=await (await fetch(base+'/sitemap.xml')).text();
  assert.deepEqual(new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])),new Set(manifest.routes.map(r=>manifest.origin+r)));
  for(const redirect of config.redirects){const r=await fetch(base+redirect.source,{redirect:'manual'});assert.equal(r.status,301);assert.equal(r.headers.get('location'),redirect.destination);report.redirects.push(redirect.source);}
- for(const route of ['/does-not-exist','/products/missing','/markets/saudi-arabia','/ar','/documents/missing.pdf']){const r=await page.goto(base+route);assert.equal(r.status(),404);assert.match(await page.locator('meta[name="robots"]').getAttribute('content'),/noindex/);}
+ for(const route of ['/does-not-exist','/products/missing','/markets/not-a-market','/ar','/documents/missing.pdf']){const r=await page.goto(base+route);assert.equal(r.status(),404);assert.match(await page.locator('meta[name="robots"]').getAttribute('content'),/noindex/);}
  await context.close();
  const interactive=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
  await interactive.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());

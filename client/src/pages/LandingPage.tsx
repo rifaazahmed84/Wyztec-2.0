@@ -40,7 +40,7 @@ export default function LandingPage() {
     <div className="container"><Breadcrumbs items={crumbs} /></div>
     <section className="page-header"><div className="container"><span className="eyebrow">WYZTEC · INDUSTRIAL SUPPLIES</span><h1>{p.title}</h1><p>{p.intro}</p></div></section>
     <div className="container seo-page">
-      {p.kind === 'index' ? <section className="seo-hub-grid" aria-label={p.label}>{children.map(child=><article key={child.path}><h2><Link to={child.path}>{child.label}</Link></h2><p>{child.intro}</p><Link className="text-link" to={child.path}>Explore {child.label}</Link></article>)}</section> : <>
+      {p.kind === 'index' ? <><section className="seo-hub-grid" aria-label={p.label}>{children.filter(child => !child.secondary).map(child=><article key={child.path}><h2><Link to={child.path}>{child.label}</Link></h2><p>{child.intro}</p><Link className="text-link" to={child.path}>Explore {child.label}</Link></article>)}</section>{children.some(child => child.secondary) && <p className="muted">Other destination enquiries: {children.filter(child => child.secondary).map(child => <Link key={child.path} to={child.path}>{child.label}</Link>)}</p>}</> : <>
         <section><h2>{p.kind === 'resource' ? 'Why the operating conditions matter' : 'Selection overview'}</h2><p>{p.technical}</p></section>
         <section><h2>{p.kind === 'resource' ? 'Motor RFQ checklist' : 'What to specify'}</h2><ol>{p.checks?.map(check=><li key={check}>{check}</li>)}</ol></section>
         {p.kind === 'market' && <section><h2>Contact in Ras Al Khaimah</h2><p>{company.name}<br />{company.address}</p><a href={`tel:${company.tel}`}>{company.phone}</a><p><a href={`mailto:${company.email}`}>{company.email}</a></p></section>}
@@ -55,8 +55,10 @@ export default function LandingPage() {
           {question:'Are family specifications a guarantee for every configuration?',answer:'No. Ratings, dimensions and options depend on the selected order code. Use the model-specific manufacturer documentation and confirm the operating conditions before ordering.'},
         ]} />
         <ManufacturerReferences items={p.references || []} />
+        {['brand', 'category'].includes(p.kind) && <section><h2>{p.label} supply for Saudi Arabia and the GCC</h2><p>WyZtec supplies these product families from the UAE to buyers in Saudi Arabia, Qatar, Oman, Kuwait and Bahrain. Include your delivery destination, quantity and technical requirements when requesting a quotation.</p><div className="seo-links"><Link to="/markets/saudi-arabia">Equipment supply to Saudi Arabia</Link><Link to="/markets">Supply enquiries across the GCC</Link></div></section>}
       </>}
-      <section><h2>Continue your selection</h2><div className="seo-links"><Link to="/categories">Equipment categories</Link><Link to="/brands">Brands in the catalogue</Link><Link to="/products">Complete product catalogue</Link><Link to="/markets/uae">UAE enquiry information</Link><Link to="/resources/motor-quotation-checklist">Motor quotation checklist</Link></div></section>
+      {p.kind === 'market' && <section><h2>Explore our GCC markets</h2><div className="seo-links">{landingPages.filter(page => page.kind === 'market' && !page.secondary && page.path !== p.path).map(page => <Link key={page.path} to={page.path}>{page.label}</Link>)}</div></section>}
+      <section><h2>Continue your selection</h2><div className="seo-links"><Link to="/categories">Equipment categories</Link><Link to="/brands">Brands in the catalogue</Link><Link to="/products">Complete product catalogue</Link><Link to="/markets">GCC supply enquiries</Link><Link to="/resources/motor-quotation-checklist">Motor quotation checklist</Link></div></section>
       <RequestQuoteCTA />
     </div>
   </>;

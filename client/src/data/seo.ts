@@ -1,7 +1,7 @@
 import definitions from '../../../server/src/data/seo-pages.json';
 import type { Product } from '../types';
 export type Landing = {
-  path: string; kind: string; key: string; label: string; status: string;
+  path: string; kind: string; key: string; label: string; status: string; secondary?: boolean;
   title?: string; description?: string; intro?: string; technical?: string;
   checks?: string[]; references?: { label: string; url: string }[]; reason?: string;
 };
