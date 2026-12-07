@@ -10,9 +10,9 @@ import {
 import { company } from '../config';
 import { MapPin, Phone, Mail } from 'lucide-react';
 const metadata: Record<string, [string, string]> = {
-  about: ['About Wyztec', 'Industrial supply. Personal commitment.'],
-  industries: ['Our Industries', 'Built around the way you work.'],
-  'market-segments': ['Market Segments', 'The components behind your operations.'],
+  about: ['About Wyztec industrial supplies in the UAE', 'Industrial supply. Personal commitment.'],
+  industries: ['Industries served by Wyztec', 'Industrial equipment applications'],
+  'market-segments': ['Industrial supply market segments', 'Equipment for industrial operations'],
   contact: ['Contact Wyztec', 'Let’s move your project forward.'],
 };
 export default function ContentPage({ page }: { page: string }) {

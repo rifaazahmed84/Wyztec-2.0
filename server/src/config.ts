@@ -9,5 +9,5 @@ export const config = {
     process.env.VERCEL === '1' ||
     process.argv.includes('--production'),
   origins: (process.env.CORS_ORIGIN || 'http://localhost:5173').split(',').map((s) => s.trim()),
-  siteUrl: process.env.SITE_URL || 'https://wyztec.com',
+  siteUrl: 'https://www.wyztec.com',
 };

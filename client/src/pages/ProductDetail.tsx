@@ -11,13 +11,18 @@ import SEO from '../components/SEO';
 import NotFound from './NotFound';
 import ProductImage, { TemporaryImageBadge } from '../components/ProductImage';
 import ProductModelTable from '../components/ProductModelTable';
+import { useCatalogSnapshot } from '../context/CatalogSnapshot';
+import { productTitle, productCategory, landingPages } from '../data/seo';
+import { ProductSeoContent } from '../components/SeoContent';
 export default function ProductDetail() {
   const { slug } = useParams();
   const { hash } = useLocation();
-  const [product, setProduct] = useState<Product | null>(null);
-  const [related, setRelated] = useState<Product[]>([]);
+  const snapshot = useCatalogSnapshot();
+  const initial = snapshot.find(p => p.slug === slug) || null;
+  const [product, setProduct] = useState<Product | null>(initial);
+  const [related, setRelated] = useState<Product[]>(snapshot.filter(p => p.slug !== slug && initial && p.category === initial.category).slice(0,3));
   const [image, setImage] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initial);
   const [error, setError] = useState('');
   const [missing, setMissing] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -30,11 +35,12 @@ export default function ProductDetail() {
   }, [product, hash]);
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
+    const cached = snapshot.find(p => p.slug === slug);
+    setLoading(!cached);
     setError('');
     setMissing(false);
-    setProduct(null);
-    setRelated([]);
+    setProduct(cached || null);
+    setRelated(snapshot.filter(p => cached && p.slug !== slug && p.category === cached.category).slice(0,3));
     setImage(0);
     api<{ product: Product }>(`/api/products/${encodeURIComponent(slug || '')}`, {
       signal: controller.signal,
@@ -46,7 +52,7 @@ export default function ProductDetail() {
           const { products } = await api<{ products: Product[] }>('/api/products', {
             signal: controller.signal,
           });
-          setRelated(products.filter((r) => p.relatedSlugs?.includes(r.slug)));
+          setRelated(products.filter(r => r.slug !== p.slug && (p.relatedSlugs?.includes(r.slug) || r.category === p.category)).slice(0,3));
         } catch {
           /* Related products do not block the product page. */
         }
@@ -58,7 +64,7 @@ export default function ProductDetail() {
         setLoading(false);
       });
     return () => controller.abort();
-  }, [slug, retry]);
+  }, [slug, retry, snapshot]);
   if (loading)
     return (
       <div className="container section" role="status">
@@ -90,8 +96,11 @@ export default function ProductDetail() {
   return (
     <>
       <SEO
-        title={`${p.brand} ${p.name}`}
+        title={`${productTitle(p)} supplier UAE`}
         description={p.tagline}
+        canonicalPath={`/products/${p.slug}`}
+        image={p.images[0]?.src}
+        breadcrumbs={[{name:'Home',path:'/'},{name:'Products',path:'/products'},{name:landingPages.find(page=>page.path===`/categories/${productCategory(p)}`)?.label || p.category,path:`/categories/${productCategory(p)}`},{name:p.name,path:`/products/${p.slug}`}]}
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'Product',
@@ -110,7 +119,7 @@ export default function ProductDetail() {
           <ChevronRight size={13} />
           <Link to="/products">Products</Link>
           <ChevronRight size={13} />
-          <Link to={`/products?category=${encodeURIComponent(p.category)}`}>{p.category}</Link>
+          <Link to={`/categories/${productCategory(p)}`}>{p.category}</Link>
           <ChevronRight size={13} />
           <span aria-current="page">{p.name}</span>
         </nav>
@@ -143,7 +152,7 @@ export default function ProductDetail() {
               {p.brand} <span className="label-divider">/</span>{' '}
               {p.category.replace(p.brand, '').trim()}
             </span>
-            <h1>{p.name}</h1>
+            <h1>{productTitle(p)}</h1>
             <p className="product-overview">{p.overview}</p>
             <div className="product-spec-preview">
               {p.specs.slice(0, 2).map((s) => (
@@ -267,6 +276,7 @@ export default function ProductDetail() {
             </a>
           </aside>
         </div>
+        <ProductSeoContent product={p} />
         <section id="request-quote" className="product-quote section">
           <div>
             <span className="eyebrow">Let’s get specific</span>

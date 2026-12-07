@@ -1,0 +1,350 @@
+[
+  {
+    "path": "/brands/siemens",
+    "kind": "brand",
+    "key": "siemens",
+    "label": "Siemens / INNOMOTICS",
+    "title": "Siemens industrial motors in the UAE",
+    "description": "Siemens industrial motors in the UAE. Browse relevant products, selection requirements and manufacturer references, then prepare a technical quotation request.",
+    "intro": "Explore the existing Siemens motor catalogue for induction, IE4, flange-mounted and flameproof motor enquiries. Identify an installed Siemens motor by its nameplate before selecting a replacement from a current manufacturer family.",
+    "technical": "Siemens labels describe the existing catalogue. Current Innomotics references provide family context; they do not make every legacy Siemens order code interchangeable.",
+    "checks": [
+      "Rated output and supply frequency",
+      "IEC frame, shaft and flange dimensions",
+      "Duty cycle and hazardous-area classification where applicable"
+    ],
+    "references": [
+      {
+        "label": "Siemens / INNOMOTICS manufacturer reference",
+        "url": "https://www.innomotics.com/hub/en/portfolio/products/low-voltage-motors"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "path": "/brands/jumo",
+    "kind": "brand",
+    "key": "jumo",
+    "label": "JUMO",
+    "title": "JUMO instrumentation in the UAE",
+    "description": "JUMO instrumentation in the UAE. Browse relevant products, selection requirements and manufacturer references, then prepare a technical quotation request.",
+    "intro": "Find JUMO measurement and recording products for liquid analysis, flow and industrial temperature applications. The catalogue includes both general equipment families and named instrument models.",
+    "technical": "Separate the sensor, transmitter and recording functions when defining a measurement loop. Inputs, outputs, process connections and communications depend on the selected instrument configuration.",
+    "checks": [
+      "Measured variable and process medium",
+      "Temperature, pressure and process connection",
+      "Input/output channels and communication requirements"
+    ],
+    "references": [
+      {
+        "label": "JUMO manufacturer reference",
+        "url": "https://www.jumo.group/de/en/products"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "path": "/brands/metal-work",
+    "kind": "brand",
+    "key": "metal-work",
+    "label": "Metal Work",
+    "title": "Metal Work pneumatic components in the UAE",
+    "description": "Metal Work pneumatic components in the UAE. Browse relevant products, selection requirements and manufacturer references, then prepare a technical quotation request.",
+    "intro": "Explore Metal Work cylinders, air preparation, fittings, valves and valve islands for pneumatic machinery. Select each component around the required movement, air quality and control arrangement.",
+    "technical": "A common brand does not by itself establish compatibility. Check port threads, tubing, mounting, operating pressure and electrical connections for the complete circuit.",
+    "checks": [
+      "Cylinder bore, stroke and mounting",
+      "Airflow, working pressure and filtration",
+      "Valve function, coil supply and control interface"
+    ],
+    "references": [
+      {
+        "label": "Metal Work manufacturer reference",
+        "url": "https://www.metalwork.it/"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "path": "/brands/marathon",
+    "kind": "brand",
+    "key": "marathon",
+    "label": "Marathon",
+    "title": "Marathon motors and industrial fans in the UAE",
+    "description": "Marathon motors and industrial fans in the UAE. Browse relevant products, selection requirements and manufacturer references, then prepare a technical quotation request.",
+    "intro": "Browse Marathon motor and fan families for pumping, conveying and ventilation applications. Compare motor duty and efficiency class separately from the fan operating point.",
+    "technical": "Family ranges are not a single rated machine. Match the required shaft output, thermal duty and installation, and request a fan curve when selecting ventilation equipment.",
+    "checks": [
+      "Output, speed and supply",
+      "Starting duty and mounting dimensions",
+      "Airflow and static pressure for fan enquiries"
+    ],
+    "references": [
+      {
+        "label": "Marathon manufacturer reference",
+        "url": "https://www.marathonelectric.in/"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "path": "/brands/premium-transmission",
+    "kind": "brand",
+    "key": "premium-transmission",
+    "label": "Premium Transmission",
+    "title": "Premium Transmission gearboxes in the UAE",
+    "description": "Premium Transmission gearboxes in the UAE. Browse relevant products, selection requirements and manufacturer references, then prepare a technical quotation request.",
+    "intro": "Explore helical, bevel-helical, crane-duty and Altra-family gearbox listings. Gearbox selection must connect the required output speed with the actual load and installation.",
+    "technical": "The supplied buyer guide identifies the Altra ALM worm-gearbox family under Premium. Confirm the installed nameplate and size before treating family data as replacement specifications.",
+    "checks": [
+      "Input/output speed and required torque",
+      "Service duty and starts or reversals",
+      "Mounting orientation and shaft arrangement"
+    ],
+    "references": [
+      {
+        "label": "Premium Transmission manufacturer reference",
+        "url": "https://www.premium-transmission.com/"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "path": "/categories/electric-motors",
+    "kind": "category",
+    "key": "electric-motors",
+    "label": "Electric motors",
+    "title": "Industrial electric motors in the UAE",
+    "description": "Industrial electric motors in the UAE. Compare product families, application requirements and selection criteria for an informed equipment enquiry.",
+    "intro": "Compare induction, IE2, IE3, IE4, crane-duty, TEFC, slip-ring, flange-mounted and flameproof motor listings. Start with the driven load, operating duty and supply rather than selecting on power alone.",
+    "technical": "Efficiency class, enclosure, duty and mounting describe different selection dimensions. A flameproof selection additionally needs the actual hazardous-area classification and matching certificate.",
+    "checks": [
+      "Rated output, speed and torque requirement",
+      "Voltage, frequency and starting/control method",
+      "Duty cycle, ambient conditions and mounting"
+    ],
+    "references": [],
+    "status": "published"
+  },
+  {
+    "path": "/categories/gearboxes",
+    "kind": "category",
+    "key": "gearboxes",
+    "label": "Gearboxes",
+    "title": "Industrial gearboxes in the UAE",
+    "description": "Industrial gearboxes in the UAE. Compare product families, application requirements and selection criteria for an informed equipment enquiry.",
+    "intro": "Explore helical, bevel-helical, crane-duty and worm-family gearboxes for industrial power transmission. Establish output speed, design torque and operating cycle before choosing a family.",
+    "technical": "Parallel-shaft and right-angle arrangements suit different layouts. Ratio and torque maxima from a catalogue must not be combined as though they describe one selected size.",
+    "checks": [
+      "Input/output rpm and ratio",
+      "Load spectrum, service factor and braking",
+      "Shaft layout, mounting and lubrication orientation"
+    ],
+    "references": [],
+    "status": "published"
+  },
+  {
+    "path": "/categories/pneumatics",
+    "kind": "category",
+    "key": "pneumatics",
+    "label": "Pneumatics",
+    "title": "Industrial pneumatic components in the UAE",
+    "description": "Industrial pneumatic components in the UAE. Compare product families, application requirements and selection criteria for an informed equipment enquiry.",
+    "intro": "Build a pneumatic selection around the actuator, air preparation, control valve and connections. Browse cylinders, FRL units, fittings, solenoid valves and valve islands in the existing catalogue.",
+    "technical": "Pressure capability is only one selection input. Flow, tube size, media quality and actuator loading also affect the complete assembly.",
+    "checks": [
+      "Working pressure and available airflow",
+      "Bore, stroke, load and mounting for cylinders",
+      "Thread, tube, valve function and coil requirements"
+    ],
+    "references": [],
+    "status": "published"
+  },
+  {
+    "path": "/categories/instrumentation",
+    "kind": "category",
+    "key": "instrumentation",
+    "label": "Instrumentation",
+    "title": "Industrial process instrumentation in the UAE",
+    "description": "Industrial process instrumentation in the UAE. Compare product families, application requirements and selection criteria for an informed equipment enquiry.",
+    "intro": "Explore pH and conductivity measurement, flowmeters, thermocouples, transmitters and paperless recorders. Define the measured variable and process connection before comparing electronics.",
+    "technical": "A family page describes a selection scope; a named model may offer configuration-dependent capabilities. Verify sensor materials and process limits separately from display and recording functions.",
+    "checks": [
+      "Medium, measuring range and accuracy requirement",
+      "Temperature, pressure and wetted materials",
+      "Connections, channels, supply and communications"
+    ],
+    "references": [],
+    "status": "published"
+  },
+  {
+    "path": "/categories/industrial-fans",
+    "kind": "category",
+    "key": "industrial-fans",
+    "label": "Industrial fans",
+    "title": "Industrial ventilation fans in the UAE",
+    "description": "Industrial ventilation fans in the UAE. Compare product families, application requirements and selection criteria for an informed equipment enquiry.",
+    "intro": "Compare axial-flow, centrifugal and exhaust fan listings for ventilation and process air movement. A fan must be selected at the operating point of the actual installation.",
+    "technical": "Air volume and system resistance must be considered together. Family airflow and pressure maxima are not proof of simultaneous performance at one duty point.",
+    "checks": [
+      "Required airflow and static pressure",
+      "Air temperature, density and dust loading",
+      "Mounting, noise requirements and discharge arrangement"
+    ],
+    "references": [],
+    "status": "published"
+  },
+  {
+    "path": "/brands",
+    "kind": "index",
+    "key": "brands",
+    "label": "Brands",
+    "title": "Industrial brands in the WyZtec catalogue",
+    "description": "Browse Siemens / INNOMOTICS references, JUMO, Metal Work, Marathon and Premium Transmission product families.",
+    "intro": "Browse Siemens / INNOMOTICS references, JUMO, Metal Work, Marathon and Premium Transmission product families.",
+    "technical": "",
+    "checks": [],
+    "references": [],
+    "status": "published"
+  },
+  {
+    "path": "/categories",
+    "kind": "index",
+    "key": "categories",
+    "label": "Categories",
+    "title": "Industrial equipment categories",
+    "description": "Browse electric motors, gearboxes, pneumatics, instrumentation and industrial fans with product selection guidance.",
+    "intro": "Browse electric motors, gearboxes, pneumatics, instrumentation and industrial fans with product selection guidance.",
+    "technical": "",
+    "checks": [],
+    "references": [],
+    "status": "published"
+  },
+  {
+    "path": "/markets",
+    "kind": "index",
+    "key": "markets",
+    "label": "Markets",
+    "title": "Industrial supply enquiries from the UAE",
+    "description": "Contact WyZtec in Ras Al Khaimah with your equipment and destination requirements. Supply arrangements are confirmed for each enquiry.",
+    "intro": "Contact WyZtec in Ras Al Khaimah with your equipment and destination requirements. Supply arrangements are confirmed for each enquiry.",
+    "technical": "",
+    "checks": [],
+    "references": [],
+    "status": "published"
+  },
+  {
+    "path": "/resources",
+    "kind": "index",
+    "key": "resources",
+    "label": "Resources",
+    "title": "Industrial equipment procurement resources",
+    "description": "Prepare a clearer industrial equipment quotation request with practical guidance based on the information our product pages request.",
+    "intro": "Prepare a clearer industrial equipment quotation request with practical guidance based on the information our product pages request.",
+    "technical": "",
+    "checks": [],
+    "references": [],
+    "status": "published"
+  },
+  {
+    "path": "/markets/uae",
+    "kind": "market",
+    "key": "uae",
+    "label": "United Arab Emirates",
+    "title": "Industrial equipment enquiries in the UAE",
+    "description": "Contact WyZtec Solutions FZ-LLC in Ras Al Khaimah for motors, gearboxes, pneumatics, fans and instrumentation enquiries.",
+    "intro": "WyZtec Solutions FZ-LLC is based in Al Hamra Industrial Zone-FZ, Ras Al Khaimah, United Arab Emirates. Our catalogue brings together industrial motors, fans, gearboxes, pneumatic components and instrumentation for technical enquiries.",
+    "technical": "Provide the installation location and equipment requirements when requesting an offer. Delivery arrangements, documentation and the selected product configuration must be confirmed in the quotation; this page does not promise stock or delivery times.",
+    "checks": [
+      "Identify the installed equipment or required application",
+      "Include quantities, technical requirements and destination",
+      "Ask for the documentation needed for your project"
+    ],
+    "references": [],
+    "status": "published"
+  },
+  {
+    "path": "/resources/motor-quotation-checklist",
+    "kind": "resource",
+    "key": "motor-quotation-checklist",
+    "label": "Motor quotation checklist",
+    "title": "What information is needed for an industrial motor quotation?",
+    "description": "Prepare a motor RFQ with nameplate details, duty, electrical supply, mounting dimensions and quantity before requesting a replacement or new selection.",
+    "intro": "A useful motor quotation request identifies the required output and speed, electrical supply, operating duty, mounting dimensions and quantity. For a replacement, include the existing nameplate and installation drawing.",
+    "technical": "Nameplate power alone does not define a suitable replacement. Starting conditions, load inertia, control method, environmental conditions and the mechanical interface can change the selection. For a classified location, provide the site classification and required certification for the selected model.",
+    "checks": [
+      "Record the manufacturer, model/order code, rated power and speed",
+      "Specify voltage, frequency, starting method and VFD speed range if relevant",
+      "Describe the driven machine, duty cycle, starts and reversals",
+      "Provide frame, shaft, flange or foot mounting dimensions",
+      "State the ambient/process conditions, quantity and destination"
+    ],
+    "references": [
+      {
+        "label": "Innomotics low-voltage motor families",
+        "url": "https://www.innomotics.com/hub/en/portfolio/products/low-voltage-motors"
+      },
+      {
+        "label": "Marathon motor families",
+        "url": "https://www.marathonelectric.in/"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "path": "/markets/saudi-arabia",
+    "kind": "market",
+    "key": "saudi-arabia",
+    "label": "Saudi Arabia",
+    "status": "draft",
+    "reason": "Client verification needed: actual supply coverage, destination requirements, support and distinctive regional information."
+  },
+  {
+    "path": "/markets/qatar",
+    "kind": "market",
+    "key": "qatar",
+    "label": "Qatar",
+    "status": "draft",
+    "reason": "Client verification needed: actual supply coverage, destination requirements, support and distinctive regional information."
+  },
+  {
+    "path": "/markets/oman",
+    "kind": "market",
+    "key": "oman",
+    "label": "Oman",
+    "status": "draft",
+    "reason": "Client verification needed: actual supply coverage, destination requirements, support and distinctive regional information."
+  },
+  {
+    "path": "/markets/kuwait",
+    "kind": "market",
+    "key": "kuwait",
+    "label": "Kuwait",
+    "status": "draft",
+    "reason": "Client verification needed: actual supply coverage, destination requirements, support and distinctive regional information."
+  },
+  {
+    "path": "/markets/bahrain",
+    "kind": "market",
+    "key": "bahrain",
+    "label": "Bahrain",
+    "status": "draft",
+    "reason": "Client verification needed: actual supply coverage, destination requirements, support and distinctive regional information."
+  },
+  {
+    "path": "/brands/meknoid",
+    "kind": "brand",
+    "key": "meknoid",
+    "label": "Meknoid",
+    "status": "draft",
+    "reason": "Source asset and slug prefixes do not prove manufacturer identity or a supplier relationship. Client confirmation required."
+  },
+  {
+    "path": "/ar",
+    "kind": "language",
+    "key": "ar",
+    "label": "Arabic",
+    "status": "draft",
+    "reason": "Native Arabic and technical review, genuine equivalent content, RTL QA and Arabic enquiry support required before publication."
+  }
+]

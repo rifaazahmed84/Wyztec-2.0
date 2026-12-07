@@ -15,6 +15,8 @@ import {
   SubmissionError,
 } from './submissions.js';
 import { database } from './database.js';
+import seoPages from './data/seo-pages.json' with { type: 'json' };
+import { productSlugAliases } from './data/product-replacements.js';
 export const app = express();
 app.disable('x-powered-by');
 app.use(
@@ -127,6 +129,7 @@ app.get('/sitemap.xml', async (_req, res, next) => {
       '/market-segments',
       '/products',
       '/contact',
+      ...seoPages.filter(page => page.status === 'published').map(page => page.path),
       ...(await repo.list({})).map((p) => `/products/${p.slug}`),
     ];
     const base = config.siteUrl.replace(/\/$/, '').replace(/[<>&"']/g, '');
@@ -140,11 +143,27 @@ app.get('/sitemap.xml', async (_req, res, next) => {
   }
 });
 // Vercel serves the built frontend from its CDN, separately from this function.
-if (config.production && process.env.VERCEL !== '1') {
-  const client = path.resolve(fileURLToPath(new URL('../../client/dist', import.meta.url)));
-  app.use(express.static(client));
-  app.get('*', (_req, res) => res.sendFile(path.join(client, 'index.html')));
+const client = path.resolve(fileURLToPath(new URL('../../client/dist', import.meta.url)));
+for (const [oldSlug, newSlug] of Object.entries(productSlugAliases)) {
+  app.get(`/products/${oldSlug}`, (_req, res) => res.redirect(301, `/products/${newSlug}`));
 }
+if (config.production && process.env.VERCEL !== '1') {
+  // A hub such as /products has both products.html and a products/ directory.
+  // Resolve clean HTML URLs first so the directory cannot shadow its hub page.
+  app.get('*', (req, res, next) => {
+    const route = req.path.replace(/\/$/, '') || '/index';
+    if (!/^\/[a-z0-9/-]+$/.test(route)) return next();
+    res.sendFile(path.join(client, route.slice(1) + '.html'), error => {
+      if (error && !res.headersSent) next();
+    });
+  });
+  app.use(express.static(client, { redirect: false }));
+}
+app.get('*', (_req, res) => {
+  res.status(404).sendFile(path.join(client, '404.html'), error => {
+    if (error && !res.headersSent) res.status(404).type('html').send('<!doctype html><html lang="en"><head><title>Page not found | Wyztec</title><meta name="robots" content="noindex,follow"></head><body><h1>Page not found</h1><a href="/products">Browse products</a></body></html>');
+  });
+});
 const errors: ErrorRequestHandler = (error, _req, res, _next) => {
   if (error instanceof SubmissionError) {
     if (error.retryAfter) res.set('Retry-After', String(error.retryAfter));

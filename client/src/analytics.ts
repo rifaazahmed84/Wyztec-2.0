@@ -1,4 +1,5 @@
 import productPaths from './analytics-product-paths.json';
+import { landingPages } from './data/seo';
 
 export const measurementId = 'G-GFDN7SXCXR';
 const consentKey = 'wyztec.analytics-consent.v1';
@@ -8,7 +9,7 @@ type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
 };
-const browser = window as AnalyticsWindow;
+const browser = (typeof window === 'undefined' ? {} : window) as AnalyticsWindow;
 let initialized = false;
 let choice: Choice | null = readConsent();
 let currentPath = '/';
@@ -25,7 +26,7 @@ export function registerGtmLoader(loader: () => void) {
 
 export function enabledEnvironment(
   production = import.meta.env.PROD,
-  hostname = location.hostname,
+  hostname = typeof location === 'undefined' ? '' : location.hostname,
 ) {
   return production && ['wyztec.com', 'www.wyztec.com', 'wyztec-2-0.vercel.app'].includes(hostname);
 }
@@ -53,6 +54,7 @@ const pageTitles: Record<string, string> = {
   '/industries': 'Industries',
   '/market-segments': 'Market segments',
   '/contact': 'Contact',
+  ...Object.fromEntries(landingPages.map(page => [page.path, page.label])),
 };
 export function safePage(path: string) {
   const pathname = path.split(/[?#]/)[0].replace(/\/$/, '') || '/';

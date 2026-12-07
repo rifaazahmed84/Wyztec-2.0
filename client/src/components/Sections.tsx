@@ -14,6 +14,8 @@ import { industries, segments } from '../data/taxonomy';
 import { useEnquiry } from '../context/Enquiry';
 import ContactForm from './ContactForm';
 import { api } from '../api';
+import { useCatalogSnapshot } from '../context/CatalogSnapshot';
+import { productBrand } from '../data/seo';
 export function SectionTitle({
   eyebrow,
   title,
@@ -301,7 +303,8 @@ const brandLogos: Record<string, { file: string; label: string; dark?: boolean; 
   siemens: { file: 'siemens.webp', label: 'Siemens', caption: 'Siemens / INNOMOTICS' },
 };
 export function BrandsSection() {
-  const [catalogBrands, setCatalogBrands] = useState<string[]>([]);
+  const snapshot = useCatalogSnapshot();
+  const [catalogBrands, setCatalogBrands] = useState<string[]>([...new Set(snapshot.map(p => productBrand(p) === 'premium-transmission' ? 'PREMIUM TRANSMISSION' : p.brand))]);
   useEffect(() => {
     const controller = new AbortController();
     api<{ brands: string[] }>('/api/brands', { signal: controller.signal })
@@ -329,7 +332,7 @@ export function BrandsSection() {
             return (
             <li key={brandKey(brand)}>
               <Link
-                to={`/products?${new URLSearchParams({ brand })}`}
+                to={`/brands/${brandKey(brand) === 'premiumtransmission' ? 'premium-transmission' : brandKey(brand) === 'metalwork' ? 'metal-work' : brandKey(brand)}`}
                 aria-label={`Browse ${brandLabel(brand)} products`}
               >
                 {logo ? (

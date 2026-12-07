@@ -6,7 +6,10 @@
   "devCommand": "npm run dev --workspace client",
   "outputDirectory": "client/dist",
   "functions": {
-    "api/index.mjs": { "maxDuration": 60 }
+    "api/index.mjs": {
+      "maxDuration": 60,
+      "includeFiles": "client/dist/404.html"
+    }
   },
   "rewrites": [
     {
@@ -18,16 +21,91 @@
       "destination": "/api/index"
     },
     {
-      "source": "/robots.txt",
-      "destination": "/api/index"
-    },
-    {
-      "source": "/sitemap.xml",
-      "destination": "/api/index"
-    },
-    {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/api/index"
+    }
+  ],
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/products/marathon-ie2-motor",
+      "destination": "/products/meknoid-marathon-ie2-motor",
+      "permanent": true
+    },
+    {
+      "source": "/products/marathon-ie3-motor",
+      "destination": "/products/meknoid-marathon-ie3-motor",
+      "permanent": true
+    },
+    {
+      "source": "/products/marathon-ie4-motor",
+      "destination": "/products/meknoid-marathon-ie4-motor",
+      "permanent": true
+    },
+    {
+      "source": "/products/marathon-crane-duty-motor",
+      "destination": "/products/meknoid-marathon-crane-duty-motor",
+      "permanent": true
+    },
+    {
+      "source": "/products/marathon-tefc-motor",
+      "destination": "/products/meknoid-marathon-tefc-motor",
+      "permanent": true
+    },
+    {
+      "source": "/products/marathon-slip-ring-motor",
+      "destination": "/products/meknoid-marathon-slip-ring-motor",
+      "permanent": true
+    },
+    {
+      "source": "/products/marathon-axial-flow-fan",
+      "destination": "/products/meknoid-marathon-axial-flow-fan",
+      "permanent": true
+    },
+    {
+      "source": "/products/marathon-exhaust-fan",
+      "destination": "/products/meknoid-marathon-exhaust-fan",
+      "permanent": true
+    },
+    {
+      "source": "/products/marathon-centrifugal-fan",
+      "destination": "/products/meknoid-marathon-centrifugal-fan",
+      "permanent": true
+    },
+    {
+      "source": "/products/metal-work-pneumatic-cylinder",
+      "destination": "/products/meknoid-metalwork-pneumatic-cylinder",
+      "permanent": true
+    },
+    {
+      "source": "/products/metal-work-frl-unit",
+      "destination": "/products/meknoid-metalwork-frl-unit",
+      "permanent": true
+    },
+    {
+      "source": "/products/metal-work-pneumatic-fittings",
+      "destination": "/products/meknoid-metalwork-pneumatic-fittings",
+      "permanent": true
+    },
+    {
+      "source": "/products/premium-transmission-helical-gearbox",
+      "destination": "/products/meknoid-helical-gearbox",
+      "permanent": true
+    },
+    {
+      "source": "/products/premium-transmission-crane-duty-gearbox",
+      "destination": "/products/meknoid-crane-duty-gearbox",
+      "permanent": true
+    },
+    {
+      "source": "/products/premium-transmission-altra-gearbox",
+      "destination": "/products/meknoid-altra-gearbox",
+      "permanent": true
+    },
+    {
+      "source": "/products/premium-transmission-bevel-helical-gearbox",
+      "destination": "/products/meknoid-bevel-helical-gearbox",
+      "permanent": true
     }
   ]
 }

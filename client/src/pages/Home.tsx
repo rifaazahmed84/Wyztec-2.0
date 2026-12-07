@@ -16,9 +16,11 @@ import ProductCard from '../components/ProductCard';
 import { api } from '../api';
 import { company } from '../config';
 import type { Product } from '../types';
+import { useCatalogSnapshot } from '../context/CatalogSnapshot';
 export default function Home() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [total, setTotal] = useState<number>();
+  const snapshot = useCatalogSnapshot();
+  const [products, setProducts] = useState<Product[]>(snapshot.length >= 14 ? [snapshot[2], snapshot[8], snapshot[13]] : snapshot.slice(0,3));
+  const [total, setTotal] = useState<number | undefined>(snapshot.length || undefined);
   useEffect(() => {
     const controller = new AbortController();
     api<{ products: Product[] }>('/api/products', { signal: controller.signal })
@@ -32,7 +34,7 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="Your Partner in Reliable Industrial Solutions"
+        title="Industrial equipment supplier in the UAE"
         description="Wyztec connects UAE industries with global brands in motors, gearboxes, pneumatics and instrumentation. Explore our catalog and request a quote."
         jsonLd={{
           '@context': 'https://schema.org',
@@ -52,6 +54,7 @@ export default function Home() {
       <Hero />
       <TrustStrip />
       <BrandsSection />
+      <section className="container section"><h2>Find equipment by requirement</h2><div className="seo-links"><Link to="/categories">Industrial equipment categories</Link><Link to="/brands">Brands in our catalogue</Link><Link to="/markets/uae">UAE supply enquiries</Link><Link to="/resources">Procurement resources</Link></div></section>
       <section className="section home-products">
         <div className="container">
           <div className="section-heading-row">

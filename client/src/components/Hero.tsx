@@ -5,8 +5,8 @@ import { useReducedMotion } from 'framer-motion';
 import { useEnquiry } from '../context/Enquiry';
 const slides = [
   {
-    headline: 'Your Partner in Reliable',
-    accent: 'Industrial Solutions',
+    headline: 'Industrial Equipment',
+    accent: 'Supply in the UAE',
   },
   {
     headline: 'Innovating Today for Tomorrow’s',
@@ -22,7 +22,7 @@ export default function Hero() {
   const [paused, setPaused] = useState(false);
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
-  const [hidden, setHidden] = useState(document.hidden);
+  const [hidden, setHidden] = useState(false);
   const reduced = useReducedMotion();
   const touch = useRef<number | null>(null);
   const { setOpen } = useEnquiry();

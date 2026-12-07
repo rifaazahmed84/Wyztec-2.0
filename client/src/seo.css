@@ -1,0 +1,16 @@
+.seo-page { padding-top: 2rem; padding-bottom: 4rem; }
+.seo-page section, .seo-product-context { margin: 2.5rem 0; }
+.seo-page p, .seo-faq p { max-width: 78ch; }
+.seo-page li { margin: .75rem 0; }
+.seo-hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.seo-hub-grid article, .seo-cta { padding: 2rem; border: 1px solid #dce5dd; border-radius: .5rem; }
+.seo-links { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+.seo-links a, .seo-references a, .seo-table-scroll a { text-decoration: underline; }
+.seo-cta .text-link { margin-left: 1rem; }
+.seo-table-scroll { overflow-x: auto; }
+.seo-table-scroll table { min-width: 30rem; }
+.seo-faq h3 { margin-top: 1.5rem; }
+.seo-page .product-grid { margin-top: 1.5rem; }
+@media (max-width: 1000px) { .seo-page .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .seo-page .product-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 680px) { .seo-hub-grid { grid-template-columns: 1fr; } .seo-hub-grid article, .seo-cta { padding: 1.25rem; } .seo-cta .text-link { display: block; margin: 1rem 0 0; } }

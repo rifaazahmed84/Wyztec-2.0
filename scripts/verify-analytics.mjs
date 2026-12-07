@@ -46,7 +46,7 @@ try {
       const file = path.resolve(root, '.' + url.pathname);
       if (!file.startsWith(root + path.sep) && file !== root) return route.abort();
       try {
-        const target = path.extname(file) ? file : path.join(root, 'index.html');
+        const target = path.extname(file) ? file : url.pathname === '/' ? path.join(root, 'index.html') : file + '.html';
         return route.fulfill({
           contentType: types[path.extname(target)] || 'application/octet-stream',
           body: await readFile(target),

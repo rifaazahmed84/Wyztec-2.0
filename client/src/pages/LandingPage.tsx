@@ -1,0 +1,63 @@
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { api } from '../api';
+import type { Product } from '../types';
+import { useCatalogSnapshot } from '../context/CatalogSnapshot';
+import { landingPages, relevantProducts, productTitle } from '../data/seo';
+import { company } from '../config';
+import SEO from '../components/SEO';
+import ProductCard from '../components/ProductCard';
+import { Breadcrumbs, FAQSection, ManufacturerReferences, RequestQuoteCTA } from '../components/SeoContent';
+import NotFound from './NotFound';
+import '../seo.css';
+
+export default function LandingPage() {
+  const { pathname } = useLocation();
+  const definition = landingPages.find(p => p.path === pathname.replace(/\/$/, ''));
+  const snapshot = useCatalogSnapshot();
+  const [products, setProducts] = useState<Product[]>(snapshot);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    api<{ products: Product[] }>('/api/products', {signal:controller.signal})
+      .then(data => {setProducts(data.products); setError(false);})
+      .catch(e => {if (e.name !== 'AbortError') setError(true);});
+    return () => controller.abort();
+  }, []);
+  if (!definition) return <NotFound />;
+  const p = definition;
+  const selected = relevantProducts(p, products);
+  const parentPath = '/' + p.path.split('/')[1];
+  const parent = landingPages.find(p => p.path === parentPath);
+  const children = landingPages.filter(item => item.path.startsWith(p.path + '/') && item.path.split('/').length === p.path.split('/').length+1);
+  const crumbs = p.path === parentPath ? [{label:p.label}] : [{label:parent?.label || '',path:parentPath},{label:p.label}];
+  const schema = [
+    {'@type':'BreadcrumbList',itemListElement:[{name:'Home',url:company.url},...crumbs.map(c=>({name:c.label,url:company.url+(c.path || p.path)}))].map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,item:c.url}))},
+    ...(p.kind !== 'index' && p.kind !== 'resource' ? [{'@type':'ItemList',itemListElement:selected.map((item,i)=>({'@type':'ListItem',position:i+1,url:`${company.url}/products/${item.slug}`,name:productTitle(item)}))}] : []),
+  ];
+  return <>
+    <SEO title={p.title!} description={p.description!} jsonLd={{'@context':'https://schema.org','@graph':schema}} />
+    <div className="container"><Breadcrumbs items={crumbs} /></div>
+    <section className="page-header"><div className="container"><span className="eyebrow">WYZTEC · INDUSTRIAL SUPPLIES</span><h1>{p.title}</h1><p>{p.intro}</p></div></section>
+    <div className="container seo-page">
+      {p.kind === 'index' ? <section className="seo-hub-grid" aria-label={p.label}>{children.map(child=><article key={child.path}><h2><Link to={child.path}>{child.label}</Link></h2><p>{child.intro}</p><Link className="text-link" to={child.path}>Explore {child.label}</Link></article>)}</section> : <>
+        <section><h2>{p.kind === 'resource' ? 'Why the operating conditions matter' : 'Selection overview'}</h2><p>{p.technical}</p></section>
+        <section><h2>{p.kind === 'resource' ? 'Motor RFQ checklist' : 'What to specify'}</h2><ol>{p.checks?.map(check=><li key={check}>{check}</li>)}</ol></section>
+        {p.kind === 'market' && <section><h2>Contact in Ras Al Khaimah</h2><p>{company.name}<br />{company.address}</p><a href={`tel:${company.tel}`}>{company.phone}</a><p><a href={`mailto:${company.email}`}>{company.email}</a></p></section>}
+        <section><h2>{p.kind === 'resource' ? 'Motor families to explore' : 'Relevant products'}</h2>
+          {error && <p role="status">Live catalogue updates are temporarily unavailable. Contact us to confirm the current selection.</p>}
+          {!selected.length && <p role="status">{error?'Contact WyZtec for product information.':'Loading products…'}</p>}
+          <div className="product-grid">{selected.map(item=><ProductCard key={item.id} product={item} />)}</div>
+        </section>
+        {p.kind === 'category' && <section><h2>Selection comparison</h2><div className="seo-table-scroll"><table className="spec-table"><caption>Product scope and selection guidance</caption><thead><tr><th scope="col">Product</th><th scope="col">Selection focus</th></tr></thead><tbody>{selected.map(item=><tr key={item.id}><th scope="row"><Link to={`/products/${item.slug}`}>{productTitle(item)}</Link></th><td>{item.selectionGuide}</td></tr>)}</tbody></table></div></section>}
+        <FAQSection items={[
+          {question:`How do I request a quotation for ${p.kind === 'resource' ? 'a motor' : p.label.toLowerCase()}?`,answer:'Share the product or application, required configuration, quantity and delivery destination. Include the existing nameplate or installation drawing when requesting a replacement.'},
+          {question:'Are family specifications a guarantee for every configuration?',answer:'No. Ratings, dimensions and options depend on the selected order code. Use the model-specific manufacturer documentation and confirm the operating conditions before ordering.'},
+        ]} />
+        <ManufacturerReferences items={p.references || []} />
+      </>}
+      <section><h2>Continue your selection</h2><div className="seo-links"><Link to="/categories">Equipment categories</Link><Link to="/brands">Brands in the catalogue</Link><Link to="/products">Complete product catalogue</Link><Link to="/markets/uae">UAE enquiry information</Link><Link to="/resources/motor-quotation-checklist">Motor quotation checklist</Link></div></section>
+      <RequestQuoteCTA />
+    </div>
+  </>;
+}

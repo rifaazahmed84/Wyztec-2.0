@@ -7,16 +7,17 @@ import SEO from '../components/SEO';
 import ProductCard from '../components/ProductCard';
 import { industries } from '../data/taxonomy';
 import { useEnquiry } from '../context/Enquiry';
+import { useCatalogSnapshot } from '../context/CatalogSnapshot';
 const keys = ['q', 'brand', 'category', 'industry', 'sort'];
 export default function Products() {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState(params.get('q') || '');
-  const [products, setProducts] = useState<Product[]>([]);
-  const [categories, setCategories] = useState<string[]>([]);
-  const [brands, setBrands] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
+  const snapshot = useCatalogSnapshot();
+  const [products, setProducts] = useState<Product[]>(snapshot);
+  const [categories, setCategories] = useState<string[]>([...new Set(snapshot.map(p=>p.category))]);
+  const [brands, setBrands] = useState<string[]>([...new Set(snapshot.map(p=>p.brand))]);
+  const [loading, setLoading] = useState(!snapshot.length);
   const [error, setError] = useState('');
-  const [visible, setVisible] = useState(9);
   const [filters, setFilters] = useState(false);
   const [retry, setRetry] = useState(0);
   const { setOpen } = useEnquiry();
@@ -39,9 +40,8 @@ export default function Products() {
   }, [retry]);
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
+    if (key || !snapshot.length) setLoading(true);
     setError('');
-    setVisible(9);
     api<{ products: Product[] }>(`/api/products?${key}`, { signal: controller.signal })
       .then((data) => {
         setProducts(data.products);
@@ -54,7 +54,7 @@ export default function Products() {
         }
       });
     return () => controller.abort();
-  }, [key, retry]);
+  }, [key, retry, snapshot.length]);
   function update(field: string, value: string) {
     setParams(
       (current) => {
@@ -89,15 +89,15 @@ export default function Products() {
       <SEO
         title="Industrial Product Catalog"
         description="Explore motors, fans, gearboxes, pneumatic components and instruments. Filter by brand, category and industry, then build a product enquiry."
-        noindex={!!key}
+        noindex={keys.some(name => !!params.get(name))}
       />
       <section className="page-header catalog-header">
         <div className="container">
           <span className="eyebrow">GLOBAL BRANDS. PRECISE SOLUTIONS.</span>
           <h1>
-            Find your next
+            Industrial equipment
             <br />
-            <span>industrial advantage.</span>
+            <span>product catalogue.</span>
           </h1>
           <p>Motors to measurement. The components that keep your industry moving.</p>
           <div className="catalog-summary">
@@ -275,19 +275,14 @@ export default function Products() {
               ) : products.length ? (
                 <>
                   <div className="product-grid">
-                    {products.slice(0, visible).map((p) => (
+                    {products.map((p) => (
                       <ProductCard key={p.id} product={p} />
                     ))}
                   </div>
                   <div className="load-more">
                     <span>
-                      Showing {Math.min(visible, products.length)} of {products.length} products
+                      Showing {products.length} products
                     </span>
-                    {visible < products.length && (
-                      <button className="button secondary" onClick={() => setVisible(visible + 9)}>
-                        Load more products
-                      </button>
-                    )}
                   </div>
                 </>
               ) : (

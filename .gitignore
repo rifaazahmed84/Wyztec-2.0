@@ -15,3 +15,5 @@ supabase/.temp/
 supabase/.branches/
 client/public/images/incoming/*
 !client/public/images/incoming/.gitkeep
+
+.prerender/

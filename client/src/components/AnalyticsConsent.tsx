@@ -6,10 +6,12 @@ import './AnalyticsConsent.css';
 export default function AnalyticsConsent() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(() => readConsent() === null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
   useEffect(() => {
     pageView(pathname);
   }, [pathname]);
-  if (!enabledEnvironment()) return null;
+  if (!mounted || !enabledEnvironment()) return null;
   function choose(value: 'granted' | 'denied') {
     setConsent(value);
     setOpen(false);

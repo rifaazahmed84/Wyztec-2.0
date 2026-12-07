@@ -169,6 +169,7 @@ export default function Layout() {
         <div className="container footer-bottom">
           <small>© {new Date().getFullYear()} Wyztec Solutions FZ-LLC. All Rights Reserved.</small>
           <span>Built on trust. Driven by industry.</span>
+          <div className="seo-links"><Link to="/brands">Brands</Link><Link to="/categories">Categories</Link><Link to="/markets">Markets</Link><Link to="/resources">Resources</Link></div>
           <AnalyticsConsent />
         </div>
       </footer>

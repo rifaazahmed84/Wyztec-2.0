@@ -35,16 +35,19 @@ export function readBasket(): EnquiryItem[] {
   }
 }
 export function EnquiryProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<EnquiryItem[]>(readBasket);
+  const [items, setItems] = useState<EnquiryItem[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => { setItems(readBasket()); setLoaded(true); }, []);
   const [open, setOpen] = useState(false);
   const [notice, setNotice] = useState('');
   useEffect(() => {
+    if (!loaded) return;
     try {
       localStorage.setItem('wyztec-enquiry-v1', JSON.stringify(items));
     } catch {
       /* Keep the enquiry usable when browser storage is disabled. */
     }
-  }, [items]);
+  }, [items, loaded]);
   useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => setNotice(''), 3000);

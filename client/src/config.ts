@@ -4,7 +4,7 @@ export const company = {
   tel: '+971551264045',
   email: 'sales@wyztec.com',
   address: 'P.O. Box 16111, Al Hamra Industrial Zone-FZ, Ras Al Khaimah, United Arab Emirates',
-  url: import.meta.env.VITE_SITE_URL || 'https://wyztec.com',
+  url: 'https://www.wyztec.com',
   whatsapp:
     'https://wa.me/971551264045?text=Hello%20Wyztec%2C%20I%20would%20like%20to%20discuss%20an%20industrial%20product%20requirement.',
 };

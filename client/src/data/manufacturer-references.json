@@ -1,0 +1,97 @@
+{
+  "meknoid-marathon-ie2-motor": [
+    "https://www.marathonelectric.in/product-type/ie2-efficiency-motors"
+  ],
+  "meknoid-marathon-ie3-motor": [
+    "https://www.marathonelectric.in/product-type/ie3-efficiency-motors"
+  ],
+  "meknoid-marathon-ie4-motor": [
+    "https://www.marathonelectric.in/product-type/ie4-efficiency-motors"
+  ],
+  "meknoid-marathon-crane-duty-motor": [
+    "https://www.marathonelectric.in/solution/crane",
+    "https://www.marathonelectric.in/downloads"
+  ],
+  "meknoid-marathon-tefc-motor": [
+    "https://www.marathonelectric.in/category/medium-voltage-motors"
+  ],
+  "meknoid-marathon-slip-ring-motor": [
+    "https://www.marathonelectric.in/product-type/ks-slipring-motors",
+    "https://www.marathonelectric.in/brand/marathon"
+  ],
+  "meknoid-marathon-axial-flow-fan": [
+    "https://www.marathonelectric.in/product-type/axial-flow-fan"
+  ],
+  "meknoid-marathon-exhaust-fan": [
+    "https://www.marathonelectric.in/product-type/propeller-fans"
+  ],
+  "meknoid-marathon-centrifugal-fan": [
+    "https://www.marathonelectric.in/category/marathon-fans"
+  ],
+  "siemens-induction-motor": [
+    "https://www.innomotics.com/hub/en/portfolio/products/low-voltage-motors"
+  ],
+  "siemens-ie4-motor": [
+    "https://assets.innomotics.com/image/upload/Innomotics-LVM-portfolio-brochure-en_a9prk2.pdf"
+  ],
+  "siemens-flange-mounting-motor": [
+    "https://www.innomotics.com/hub/en/portfolio/products/low-voltage-motors/general-purpose-motors"
+  ],
+  "siemens-flameproof-motors": [
+    "https://www.innomotics.com/hub/en/portfolio/products/low-voltage-motors/explosion-proof-motors"
+  ],
+  "meknoid-helical-gearbox": [
+    "https://www.premium-transmission.com/standard-helical/"
+  ],
+  "meknoid-bevel-helical-gearbox": [
+    "https://www.premium-transmission.com/bevel-helical-geared-motor/"
+  ],
+  "meknoid-crane-duty-gearbox": [
+    "https://www.premium-transmission.com/bevel-helical-geared-motor/"
+  ],
+  "meknoid-altra-gearbox": [],
+  "meknoid-metalwork-pneumatic-cylinder": [
+    "https://www.metalwork.it/media/Doc/MW_Pneumatica-macchine-utensili_EN-w.pdf",
+    "https://www.metalwork.it/media/Download_Bro_Cat/9910701%20MW_compatto_en.pdf"
+  ],
+  "meknoid-metalwork-frl-unit": [
+    "https://www.metalwork.it/pneumatic-components/metal-work-frl-units-0066085.html"
+  ],
+  "meknoid-metalwork-pneumatic-fittings": [
+    "https://www.metalwork.it/pneumatic-components/Fittings-0066049.html"
+  ],
+  "metal-work-valve-island": [
+    "https://www.metalwork.it/media/Doc/MW_Pneumatica-macchine-utensili_EN-w.pdf"
+  ],
+  "metal-work-solenoid-valve": [
+    "https://www.metalwork.it/componenti-pneumatici/Valves-0005578.html"
+  ],
+  "jumo-ph-sensor": [
+    "https://www.jumo.group/de/en/products/productdetails/201020"
+  ],
+  "jumo-jumo-aquis-touch": [
+    "https://www.jumo.group/de/en/products/productdetails/202581"
+  ],
+  "jumo-jumo-cti-750": [
+    "https://www.jumo.group/de/en/products/productdetails/202756"
+  ],
+  "jumo-flowmeters": [
+    "https://www.jumo.group/ua/uk/products/productdetails/406015"
+  ],
+  "jumo-paperless-recorders": [
+    "https://www.jumo.group/de/en/products/productdetails/706581"
+  ],
+  "jumo-flowtrans-mag-h20": [
+    "https://www.jumo.group/de/en/products/productdetails/406065",
+    "https://www.jumo.group/ba/en/about-us/news/press/2023/2314"
+  ],
+  "jumo-dtrans-as-02": [
+    "https://www.jumo.group/cz/en/products/productdetails/202553"
+  ],
+  "jumo-logoscreen-700": [
+    "https://www.jumo.group/fr/en/products/productdetails/706530"
+  ],
+  "jumo-thermocouples": [
+    "https://www.jumo.net/attachments/JUMO/attachmentdownload?filename=PR_90024_EN.pdf&id=4349"
+  ]
+}

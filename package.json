@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "dev": "concurrently -k -n API,WEB \"npm run dev -w server\" \"npm run dev -w client\"",
-    "build": "npm run build -w client && npm run build -w server",
+    "build": "npm run build -w client && npm run build -w server && node scripts/prerender.mjs",
     "start": "npm run start -w server",
     "test": "npm run test -w server && npm run test -w client && npm run test:images",
     "typecheck": "npm run typecheck --workspaces && tsc -p scripts/tsconfig.json",

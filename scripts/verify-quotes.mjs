@@ -79,7 +79,7 @@ try {
   for (const width of [1440, 375]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto(base + '/products');
-    await expect(page.locator('.product-card')).toHaveCount(9);
+  await expect(page.locator('.product-card')).toHaveCount(products.length);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
@@ -138,6 +138,17 @@ try {
     'Quantity and selected product saved correctly',
     'No uncaught browser errors or mobile receipt overflow',
   );
+  await page.goto(base + '/contact');
+  await page.getByLabel(/Full name/).fill('QA Contact Customer');
+  await page.getByLabel(/Phone number/).fill('+971123456789');
+  await page.getByLabel(/Email address/).fill('contact@example.invalid');
+  await page.getByLabel(/Company name/).fill('QA Company');
+  await page.getByLabel(/How can we help/).fill('Local contact regression check for equipment enquiry.');
+  await page.getByRole('button', {name:'Call Back',exact:true}).click();
+  await expect(page.getByText('Thank you. Your request is received.')).toBeVisible();
+  expect((await db.query('select public_reference from public.quote_requests')).rows).toHaveLength(2);
+  expect(errors).toEqual([]);
+  checks.push('Contact form records a separate request in isolated PostgreSQL and displays its receipt');
   await mkdir('.qa', { recursive: true });
   await page.screenshot({ path: '.qa/quote-confirmation-mobile.png', fullPage: false });
   await writeFile(
