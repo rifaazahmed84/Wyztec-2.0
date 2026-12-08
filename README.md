@@ -257,3 +257,27 @@ Verification on this workstation: the client/API suites passed 14 tests; browser
 | Unit / API / browser / accessibility / performance checks                     | Test files and `scripts`                                          |
 
 Before launch, supply **approved photography, official logos, actual datasheets, verified product specifications, SMTP credentials, official social URLs, and a confirmed exact office map location**. Complete a real email-delivery test on the deployed host.
+
+## IndexNow and search account setup (December 2026)
+
+Google Search Console sitemap success was confirmed by the owner on December 9. Do not add duplicate analytics tags or replace the existing sitemap. Bing Webmaster Tools still needs the owner to sign in and verify/import the site, then submit `https://www.wyztec.com/sitemap.xml`. Optional OpenSEO account access is separate from website code and is not required for IndexNow.
+
+IndexNow uses `scripts/indexnow-config.json` and its matching public verification file under `client/public/`. This is a domain-ownership proof intended to be hosted publicly, not an email password, Supabase credential or Google token. It must be deployed before any notification can succeed. No npm packages were added.
+
+Commands:
+
+```sh
+npm run test:indexnow       # isolated mocks; no network submissions
+npm run indexnow:check      # read-only production crawl and proposed notification count
+npm run indexnow:submit     # verify live key, then submit changed canonical URLs
+```
+
+The script compares content hashes with `.qa/indexnow/state.json`, validates sitemap/manifest agreement and checks status, canonical and noindex directives. It fails before submitting if any current page is redirected, unavailable or nonindexable. Removed URLs are notified only after a confirmed 404/410. HTTP 200 from IndexNow means received; 202 means ownership verification is pending and does not advance the deduplication state. Neither response proves indexing. Retries after 202 or errors must follow the provider's response; do not repeatedly submit unchanged pages.
+
+The workflow `.github/workflows/indexnow.yml` supports a manual dry-run on `main`. Automatic submissions are disabled until the repository Actions variable `INDEXNOW_ENABLED` is set to `true`. Once enabled, successful Vercel commit statuses trigger a check against both current `main` and the public build manifest's revision. Preview/old commits cannot submit. Set Vercel's existing system environment-variable exposure on if the revision is missing; the script fails closed instead of guessing. No personal information or form payload enters a notification.
+
+After deploying this setup, run the workflow manually with submission off, then with submission on. Confirm the run result before enabling the repository variable. GitHub Actions cache preserves acknowledged hashes; if it is evicted, one complete batch can be sent again. An old deployment status arriving after `main` advances is skipped; use a manual run once current production is live. Notifications never run in the Vercel build, so an IndexNow failure cannot block or roll back the site.
+
+IndexNow serves participating engines, not Google's normal product-page indexing. Continue URL Inspection in Search Console for the outstanding crawled-but-not-indexed pages. Search crawler access and AI-training policy are separate; robots.txt was not changed by this integration.
+
+References: [IndexNow protocol](https://www.indexnow.org/documentation), [Google sitemap submission](https://support.google.com/webmasters/answer/7451001), [GitHub status events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#status).

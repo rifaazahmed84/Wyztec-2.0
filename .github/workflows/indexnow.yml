@@ -1,0 +1,63 @@
+name: Notify IndexNow after production deployment
+on:
+  status:
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: Send notifications (otherwise dry-run only)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+jobs:
+  notify:
+    # Automatic notifications are opt-in; never run from pull-request code.
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (vars.INDEXNOW_ENABLED == 'true' && github.event.state == 'success' && github.event.context == 'Vercel')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Confirm the event belongs to current production source
+        id: gate
+        env:
+          EVENT_SHA: ${{ github.event.sha || github.sha }}
+        run: |
+          if [ "$(git rev-parse HEAD)" = "$EVENT_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping an old commit or preview branch."
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.current == 'true'
+        with:
+          node-version: '22'
+      - uses: actions/cache/restore@v4
+        if: steps.gate.outputs.current == 'true'
+        with:
+          path: .qa/indexnow/state.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+      - name: Validate live pages and optionally notify IndexNow
+        if: steps.gate.outputs.current == 'true'
+        env:
+          INDEXNOW_EXPECTED_COMMIT: ${{ github.event.sha || github.sha }}
+          SUBMIT: ${{ github.event_name == 'status' || inputs.submit }}
+        run: |
+          if [ "$SUBMIT" = "true" ]; then
+            node scripts/indexnow.mjs --submit
+          else
+            node scripts/indexnow.mjs --dry-run
+          fi
+      - uses: actions/cache/save@v4
+        if: success() && steps.gate.outputs.current == 'true' && (github.event_name == 'status' || inputs.submit)
+        with:
+          path: .qa/indexnow/state.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}

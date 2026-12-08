@@ -38,5 +38,6 @@ for (const route of [...routes, '/404']) {
 }
 await writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route => `<url><loc>${origin}${route}</loc></url>`).join('')}</urlset>`);
 await writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
-await writeFile(path.join(out, 'seo-build-manifest.json'), JSON.stringify({generatedAt:new Date().toISOString(), origin, productCount:products.length, routes}, null, 2));
+const revision = /^[a-f0-9]{40}$/.test(process.env.VERCEL_GIT_COMMIT_SHA || '') ? process.env.VERCEL_GIT_COMMIT_SHA : null;
+await writeFile(path.join(out, 'seo-build-manifest.json'), JSON.stringify({generatedAt:new Date().toISOString(), revision, origin, productCount:products.length, routes}, null, 2));
 console.log(`Prerendered ${routes.length} indexable routes plus 404; ${products.length} public products. No database writes.`);

@@ -7,6 +7,9 @@
     "server"
   ],
   "scripts": {
+    "indexnow:check": "node scripts/indexnow.mjs --dry-run",
+    "indexnow:submit": "node scripts/indexnow.mjs --submit",
+    "test:indexnow": "node --test scripts/indexnow.test.mjs",
     "dev": "concurrently -k -n API,WEB \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client && npm run build -w server && node scripts/prerender.mjs",
     "start": "npm run start -w server",
