@@ -51,6 +51,7 @@ try{
   for(const href of meta.links){
    if(!href.startsWith('/')||href.startsWith('//'))continue;
    const u=new URL(href,base); if(u.pathname.startsWith('/images/')||u.pathname.startsWith('/documents/'))continue;
+   if(u.pathname.startsWith('/downloads/')){assert.equal((await fetch(base+u.pathname)).status,200,'download exists');continue;}
    const target=u.pathname.replace(/\/$/,'')||'/';
    assert(incoming.has(target),route+' broken route '+href);
    if(target!==route)incoming.get(target).add(route);

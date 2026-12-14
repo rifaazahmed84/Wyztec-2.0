@@ -29,6 +29,20 @@ const events = () => browser.dataLayer || [];
 const views = () =>
   events().filter((entry) => 'event' in entry && entry.event === 'wyztec_page_view');
 
+it('tracks only approved guide slugs after consent and only confirmed guide leads',async()=>{
+  const ga=await setup();const slug='industrial-equipment-rfq-checklist-gcc';
+  expect(ga.trackGuide('guide_view',slug)).toBe(false);
+  ga.setConsent('granted');
+  expect(ga.trackGuide('guide_view','private@example.com')).toBe(false);
+  expect(ga.trackGuide('guide_view',slug)).toBe(true);
+  expect(ga.trackGuide('quote_request_from_guide',slug)).toBe(false);
+  const receipt='WYZ-'+'B'.repeat(32);
+  expect(ga.trackGuide('quote_request_from_guide',slug,receipt)).toBe(true);
+  expect(ga.trackGuide('quote_request_from_guide',slug,receipt)).toBe(false);
+  expect(JSON.stringify(events())).not.toContain(receipt);
+  ga.setConsent('denied');expect(ga.trackGuide('checklist_download',slug)).toBe(false);
+});
+
 it('counts only confirmed leads, deduplicates receipts and excludes customer fields', async () => {
   const ga = await setup();
   const receipt = 'WYZ-' + 'A'.repeat(32);

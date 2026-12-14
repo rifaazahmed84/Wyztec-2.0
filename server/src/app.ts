@@ -136,7 +136,7 @@ app.get('/sitemap.xml', async (_req, res, next) => {
     res
       .type('xml')
       .send(
-        `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${base}${u}</loc></url>`).join('')}</urlset>`,
+        `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => {const modified=seoPages.find(p=>p.path===u)?.dateModified; return `<url><loc>${base}${u}</loc>${/^\d{4}-\d{2}-\d{2}$/.test(modified || '') ? `<lastmod>${modified}</lastmod>` : ''}</url>`;}).join('')}</urlset>`,
       );
   } catch (error) {
     next(error);

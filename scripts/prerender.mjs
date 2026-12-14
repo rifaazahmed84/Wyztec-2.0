@@ -36,7 +36,7 @@ for (const route of [...routes, '/404']) {
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, document);
 }
-await writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route => `<url><loc>${origin}${route}</loc></url>`).join('')}</urlset>`);
+await writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route => {const modified=pages.find(p=>p.path===route)?.dateModified; return `<url><loc>${origin}${route}</loc>${/^\d{4}-\d{2}-\d{2}$/.test(modified || '') ? `<lastmod>${modified}</lastmod>` : ''}</url>`;}).join('')}</urlset>`);
 await writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 const revision = /^[a-f0-9]{40}$/.test(process.env.VERCEL_GIT_COMMIT_SHA || '') ? process.env.VERCEL_GIT_COMMIT_SHA : null;
 await writeFile(path.join(out, 'seo-build-manifest.json'), JSON.stringify({generatedAt:new Date().toISOString(), revision, origin, productCount:products.length, routes}, null, 2));

@@ -1,0 +1,808 @@
+[
+  {
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "reviewedBy": "[REVIEWER NAME, TITLE]",
+    "reviewStatus": "Technical review pending",
+    "slug": "ie2-ie3-ie4-motor-efficiency-gcc",
+    "title": "IE2 vs IE3 vs IE4 Motors: UAE and GCC Buying Guide",
+    "description": "Compare motor efficiency classes, calculate an illustrative payback and prepare the technical questions for an industrial motor quotation in the UAE and GCC.",
+    "category": "electric-motors",
+    "tags": [
+      "electric-motors",
+      "rfq"
+    ],
+    "products": [
+      "siemens-ie4-motor",
+      "meknoid-marathon-ie3-motor",
+      "meknoid-marathon-ie4-motor"
+    ],
+    "imageAlt": "Motor efficiency class ladder from IE1 to IE5; class labels do not represent fixed efficiency percentages",
+    "summary": "Choose an efficiency class only after confirming the destination requirements, operating duty and physical fit. Compare model-specific losses at your actual load, then calculate the value of saved energy. This guide separates an IEC efficiency classification from local approval and shows an illustrative AED payback calculation for a GCC procurement decision.",
+    "sections": [
+      {
+        "id": "classes",
+        "title": "What does an IE efficiency class tell the buyer?",
+        "paragraphs": [
+          "An IE class gives a framework for comparing motor efficiency. It is not a single efficiency percentage that applies to every motor. Ask for the rated output, pole count, frequency, declared efficiency and test basis together. A class label without the operating point is an incomplete comparison. Keep the manufacturer's technical schedule with the quotation so the purchasing team can check what was actually offered.",
+          "IEC 60034-30-1:2025 replaces the 2014 edition and adds IE5 limits. Its published scope covers specified single-speed motors supplied at 50 Hz, 60 Hz or both; the stated ranges include 0.12 to 1,000 kW and 50 to 1,000 V, with two, four, six or eight poles. This is a classification scope, not proof that every configuration is available or approved for your destination.",
+          "Treat the ladder below as names, not a percentage calculator. Do not compare a small eight-pole motor with a large two-pole motor simply because both are marked IE3. Ask the supplier for like-for-like technical schedules and identify any exceptions. An unusual duty, integrated assembly or hazardous-area construction needs its own scope check before a purchaser writes a blanket requirement into an order."
+        ],
+        "headers": [
+          "Class",
+          "Conventional class name",
+          "Procurement interpretation"
+        ],
+        "rows": [
+          [
+            "IE1",
+            "Standard",
+            "Check destination eligibility; no approval implied"
+          ],
+          [
+            "IE2",
+            "High",
+            "Compare against actual project requirements"
+          ],
+          [
+            "IE3",
+            "Premium",
+            "Request model-specific efficiency data"
+          ],
+          [
+            "IE4",
+            "Super-premium",
+            "Assess fit and application economics"
+          ],
+          [
+            "IE5",
+            "Ultra-premium",
+            "Added to the 2025 classification; confirm exact product scope"
+          ]
+        ]
+      },
+      {
+        "id": "regional",
+        "title": "What must a UAE or Saudi buyer verify?",
+        "paragraphs": [
+          "Separate the technical classification from permission to place a motor on the destination market. A European product statement does not establish UAE or Saudi compliance, and a GCC delivery address does not identify one uniform set of requirements. Give the supplier the end-use country, importer details and the exact motor configuration. Ask which current regulation applies and what evidence accompanies that order code.",
+          "For Saudi enquiries, SASO's official efficiency-label information identifies rotating electrical machines under SASO 2893. That is a useful starting point, but it does not by itself settle every exemption, registration or shipment requirement. Request a written assessment of the current scope and conformity route from the responsible importer or conformity specialist. Do not treat a generic catalogue logo as a shipment certificate.",
+          "For UAE enquiries, have the importer check the applicable motor regulation, including whether UAE.S 5051:2023 applies to the proposed unit. This guide deliberately does not state a universal current minimum class or effective date: the current complete scope has not been established here. Resolve that point before purchase approval, rather than asking the warehouse to solve a documentation gap when the goods arrive.",
+          "Keep compliance questions in a separate RFQ column. Record the authority, document title, revision, affected order code, responsible party and any outstanding qualification. If the buyer and supplier are referring to different editions, stop and reconcile them. Price comparison is meaningful only when the offers address the same technical and documentation requirements."
+        ]
+      },
+      {
+        "id": "payback",
+        "title": "How do you calculate whether an upgrade pays back?",
+        "paragraphs": [
+          "Use the difference in electrical input at the same useful shaft output. Input power equals output power divided by efficiency expressed as a decimal. Annual energy savings equal the input-power difference multiplied by operating hours. Multiply saved kilowatt-hours by the applicable energy tariff, then compare the result with the incremental installed cost. All efficiencies, tariffs, hours and prices in the following example are hypothetical assumptions, not product ratings or utility quotations.",
+          "Assume a machine continuously needs 15 kW at its shaft. Compare assumed efficiencies of 0.90 and 0.93 at that operating point. The inputs are 15 / 0.90 = 16.667 kW and 15 / 0.93 = 16.129 kW. The difference is about 0.538 kW. At an assumed 6,000 hours per year, that is approximately 3,226 kWh annually.",
+          "At an illustrative AED 0.30 per kWh, the annual saving is about AED 968. If the incremental installed cost is assumed to be AED 2,000, simple payback is approximately 2.07 years. These numbers do not assign 90% to IE2 or 93% to IE4. Replace both efficiencies with verified data for the same output, speed and operating point before using the worksheet for a real purchase.",
+          "Run a second case for fewer operating hours and a third for the measured typical load. Include installation labour, coupling changes and commissioning in the incremental cost. Keep downtime, finance and maintenance assumptions visible rather than hiding them inside the energy saving. Where the tariff has demand charges or several time bands, ask the facility energy team to assess the actual billing impact."
+        ]
+      },
+      {
+        "id": "system",
+        "title": "Does a better motor guarantee a more efficient system?",
+        "paragraphs": [
+          "No: a motor-only comparison does not measure the whole driven system. The IEC publication explicitly excludes converter losses from this motor classification. For a variable-speed application, ask for motor and drive compatibility and a system assessment, rather than adding an assumed VFD saving to the motor efficiency saving. Avoid counting the same reduction twice in a business case.",
+          "Check the actual full-load speed of each replacement. ABB's pump-upgrade guidance explains that a more efficient replacement can have lower slip and run faster, which can change pump flow, pressure and loading. The practical purchasing question is whether the process still needs the same operating point. Compare the new speed with the pump or fan requirement before accepting a nominally equivalent motor.",
+          "Also document starting method, permissible starts, operating speed range and the cooling arrangement. A fixed-speed installation and a speed-controlled installation should not receive an identical shortlist without review. Send the existing drive details, cable information and process duty to the supplier. Obtain the proposed operating limits in writing and keep them with the commissioning instructions."
+        ]
+      },
+      {
+        "id": "fit",
+        "title": "What else must match before you choose IE4?",
+        "paragraphs": [
+          "Check the complete outline drawing rather than assuming that equal kilowatts mean equal dimensions. Photograph the installation, measure the available envelope and compare mounting holes, shaft dimensions, terminal-box orientation and access for maintenance. A replacement that requires a new baseplate or coupling may still be worthwhile, but those changes belong in the cost and outage plan.",
+          "Record the highest expected ambient conditions at the motor, not just the weather forecast for the city. Enclosures, direct sun, nearby process heat and ventilation restrictions can make the installation different from the reference conditions used for an efficiency declaration. Ask for a rating that covers the actual environment and altitude. The efficiency reference condition is not a universal permission to operate any motor at a higher ambient.",
+          "Confirm insulation, ingress protection, hazardous-area requirements where applicable, and any accessories such as heaters or temperature sensors. Do not infer those properties from an IE label. Likewise, a higher efficiency class is not a promise of quieter operation, lower purchase price or immediate availability. Have each important requirement appear in the offered technical schedule."
+        ]
+      },
+      {
+        "id": "nameplate",
+        "title": "How should you compare nameplates and quotations?",
+        "paragraphs": [
+          "Create a side-by-side schedule using the existing plate, measured installation and supplier offer. Mark unknown entries explicitly; a blank cell can be mistaken for an accepted requirement. Include kW, rated speed, voltage, frequency, connection, current, efficiency, duty, mounting and environmental conditions. Attach a legible photograph of the entire plate rather than transcribing only the largest numbers.",
+          "Ask the supplier to identify the offered manufacturer, model and complete order code, plus the drawing and efficiency-data revision. Record any deviation against the requested specification. If the alternative requires changed protection settings, a different mounting adapter or drive commissioning, assign responsibility before ordering. Retain the accepted schedule for the receiving inspection.",
+          "A useful decision record has three conclusions: whether the motor is eligible for the destination, whether it is suitable for the machine, and whether the economic case meets the buyer's threshold. A strong result in one column does not compensate for a failed result in another. Have the plant engineer approve suitability and the responsible purchasing team approve the commercial assumptions."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I replace an IE2 motor directly with an IE3 motor?",
+        "answer": "Possibly, but class alone does not establish interchangeability. Compare the full outline, shaft, mounting, electrical ratings, speed, duty, starting method and destination requirements before approving the replacement."
+      },
+      {
+        "question": "Do more efficient motors always run faster?",
+        "answer": "Not always. Compare the declared full-load speeds. ABB identifies lower slip and higher operating speed as a possible pump-upgrade issue; assess the effect on the driven load rather than assuming identical performance."
+      },
+      {
+        "question": "Does IE4 include the efficiency of my variable-speed drive?",
+        "answer": "No. A motor efficiency class is not a combined motor-and-converter efficiency guarantee. Request the appropriate drive and system information for the proposed operating range."
+      },
+      {
+        "question": "Is IE5 now included in IEC 60034-30-1?",
+        "answer": "Yes. The IEC description of the 2025 second edition says it introduces IE5 efficiency limits. That does not establish product availability or a local legal minimum."
+      },
+      {
+        "question": "Can the example tell me the actual saving on my site?",
+        "answer": "No. It demonstrates arithmetic using explicit assumptions. Replace them with manufacturer data at the actual load, measured running hours, your tariff and the incremental installed cost."
+      }
+    ],
+    "sources": [
+      {
+        "label": "IEC 60034-30-1:2025: scope, exclusions and IE5 revision",
+        "url": "https://webstore.iec.ch/en/publication/91195"
+      },
+      {
+        "label": "ABB: motor upgrades and pump system efficiency",
+        "url": "https://library.e.abb.com/public/3069ec5dfae34f3599f9c899f66a8ea6/BR483.pdf"
+      },
+      {
+        "label": "SASO: official efficiency-label standards list",
+        "url": "https://saso.gov.sa/en/about/sectors/certificates/efficiency_card/Pages/default.aspx"
+      }
+    ]
+  },
+  {
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "reviewedBy": "[REVIEWER NAME, TITLE]",
+    "reviewStatus": "Technical review pending",
+    "slug": "industrial-motor-replacement-checklist",
+    "title": "Motor Replacement Checklist for UAE and GCC Buyers",
+    "description": "Check motor nameplate data, mounting, shaft fit, voltage, frequency and operating conditions before requesting a replacement motor quotation for your GCC site.",
+    "category": "electric-motors",
+    "tags": [
+      "electric-motors",
+      "rfq"
+    ],
+    "products": [
+      "siemens-induction-motor",
+      "siemens-flange-mounting-motor",
+      "meknoid-marathon-ie3-motor"
+    ],
+    "imageAlt": "Motor replacement review: nameplate, mechanical fit, electrical supply and operating conditions",
+    "summary": "A replacement motor must match the machine, electrical supply and operating environment, not just its kilowatt rating. Collect the nameplate, installation dimensions and duty information before requesting an offer. Use this checklist to record differences, agree necessary changes and give the commissioning team an approved specification for the UAE or GCC site.",
+    "sections": [
+      {
+        "id": "record",
+        "title": "What should you record before removing the old motor?",
+        "paragraphs": [
+          "Start with evidence while the original installation is intact. Photograph the nameplate, shaft connection, base, terminal box and any accessories. Record the equipment tag and the process that the motor drives. If the motor has failed, include the symptoms and maintenance history without assuming that the original specification was correct. Repeating an unsuitable selection can repeat the same failure.",
+          "Transcribe every readable nameplate field and retain the photograph as the source. Include manufacturer, type, serial number, rated power, speed, current, voltage and frequency. Capture connection symbols, duty, efficiency marking, insulation class and IP rating where shown. If the plate is damaged, write unknown and request a drawing or asset record; do not fill gaps with a similar motor found elsewhere in the plant.",
+          "Record who collected each measurement and how it was obtained. Separate plate data from site measurements and engineering requirements. That distinction matters when the existing motor has been rewound, modified or run from a drive. The supplier should be able to see which entries describe the old unit and which describe the replacement you actually need."
+        ],
+        "headers": [
+          "Check",
+          "Evidence to send",
+          "Acceptance question"
+        ],
+        "rows": [
+          [
+            "Identity",
+            "Complete plate photograph and equipment tag",
+            "Is the exact model or an engineered alternative required?"
+          ],
+          [
+            "Mechanical",
+            "Outline, shaft and mounting dimensions",
+            "Will it fit without unapproved modifications?"
+          ],
+          [
+            "Electrical",
+            "Voltage, frequency, connection and starter details",
+            "Is the offered rating suitable for this supply?"
+          ],
+          [
+            "Duty",
+            "Load profile, starts and speed range",
+            "Does the rating cover the actual cycle?"
+          ],
+          [
+            "Environment",
+            "Ambient, dust, moisture and area classification",
+            "Are construction and documentation suitable?"
+          ],
+          [
+            "Documentation",
+            "Drawing, test and conformity requirements",
+            "Which documents accompany the actual order code?"
+          ]
+        ]
+      },
+      {
+        "id": "mechanical",
+        "title": "How do you check the mechanical fit?",
+        "paragraphs": [
+          "Compare the shaft diameter, usable length, keyway, shoulder and coupling arrangement. Include the distance to neighbouring equipment and the clearance needed to install or remove the coupling. The overall body, terminal box and lifting points may differ even when some mounting dimensions are standardised. ABB's replacement guidance identifies dimensions, speed, torque, duty and shaft loads as separate selection criteria.",
+          "Specify the frame and mounting designation shown in the installation records. Common requests refer to foot mounting, flange mounting or vertical arrangements, often with codes such as B3, B5, B14 or V1. Do not choose a code from memory alone. Send the existing outline and ask the supplier to confirm the complete mounting designation against the actual orientation and fixing dimensions.",
+          "Check centre height, bolt spacing, flange register, flange holes and available shaft engagement. State whether the motor is directly coupled, belt driven or connected through a gearbox. Provide any known radial or axial loading for review. For a vertical machine, explain the load arrangement and ask who verifies the bearing configuration. Record adapter requirements as a deviation rather than silently accepting them.",
+          "Plan maintenance access as well as initial installation. The terminal box needs working space, the cooling path needs clearance and the motor must be removable without dismantling unrelated equipment. Ask for the final offered outline drawing before purchase approval. If the drawing changes after approval, repeat the interface check rather than treating the revision as administrative."
+        ]
+      },
+      {
+        "id": "electrical",
+        "title": "Which voltage, frequency and starting details matter?",
+        "paragraphs": [
+          "Use the site's confirmed supply and control information. A request stating only three phase is incomplete. For a UAE project, confirm whether the equipment is specified for 400 V and 50 Hz rather than assuming that from the country name. For a Saudi project, explicitly check the required 60 Hz rating and the actual voltage. Special networks, imported machines and drive outputs need their own checks.",
+          "Photograph the connection diagram and identify whether the existing starter is direct-on-line, star-delta, a soft starter or a variable-frequency drive. Have the electrical engineer confirm the proposed winding connection, starting characteristics, protection and cable arrangement. Do not use this purchasing guide as an instruction to move links in a terminal box or energise an unfamiliar motor.",
+          "For a drive-fed application, send the drive model, supply, output range, cable length and any existing filtering. Ask for written compatibility, permitted operating range and any cooling or insulation provisions. An IE class does not answer those questions. Identify brakes, encoders, temperature sensors, space heaters and auxiliary supply requirements separately so an apparently equivalent replacement does not omit a necessary accessory."
+        ]
+      },
+      {
+        "id": "duty",
+        "title": "How do speed and duty affect replacement selection?",
+        "paragraphs": [
+          "Match the process duty, not only the largest number on the plate. Record normal and peak operating periods, starts, reversals, overload events and speed range. Preserve the original duty designation, including any S1 to S10 marking, but ask the responsible engineer to interpret it against the actual cycle. A motor that has been operating successfully for a short trial is not thereby confirmed for continuous production.",
+          "Compare full-load speed as well as pole count. A four-pole description does not guarantee identical shaft speed across designs and operating points. For pumps and fans, assess the process effect of a change in speed. The purchasing schedule should state the acceptable operating point and any control changes; do not rely on the word equivalent to capture this requirement.",
+          "Explain the driven load and any starting difficulty. A conveyor starting loaded, a high-inertia fan and a lightly loaded auxiliary pump present different questions for the supplier. Provide available load or process records and identify what is unknown. If the duty requires engineering calculations, request them before approval rather than selecting a larger motor simply to create an unspecified margin."
+        ]
+      },
+      {
+        "id": "environment",
+        "title": "What must be checked for heat, dust and hazardous areas?",
+        "paragraphs": [
+          "Describe the location around the motor. Record expected ambient temperature, altitude, ventilation, exposure to sun, water, dust and corrosive material. Where possible, use plant records or measurements rather than a regional weather average. A shaded indoor installation and an enclosed process skid in the same city can have different operating conditions.",
+          "Ask the supplier to state the rating at those conditions and to identify any derating or construction change. Treat ingress protection as a specific requirement, not a substitute for cooling, chemical compatibility or maintenance planning. Confirm seals, coatings and accessories against the environment. For a replacement after contamination or overheating, include the failure evidence so the proposed solution addresses the cause.",
+          "If the area is classified as hazardous, use the site's approved classification and the applicable certificate requirements. Do not infer hazardous-area suitability from a robust housing or a previous supplier's general catalogue. Obtain review by the site's responsible specialist and verify that the offered configuration and documentation cover the application. This checklist helps collect information; it does not certify a hazardous installation."
+        ]
+      },
+      {
+        "id": "approval",
+        "title": "How do you approve the offer and plan commissioning?",
+        "paragraphs": [
+          "Use a deviation register for the replacement. For each changed dimension, rating, accessory or document, record the supplier proposal, engineering decision and responsible person. Obtain the final order code and drawing revision. Ask the importer or conformity specialist to confirm destination requirements; a factory test report and an import approval are different documents and should not be treated as interchangeable.",
+          "Prepare a receiving checklist before delivery. Compare the supplied plate and identification with the accepted offer, inspect transport condition and check that required accessories and documents are present. Keep any discrepancy open until the responsible engineer resolves it. Do not conceal a deviation by changing the asset record to match the delivered unit.",
+          "Commissioning should follow the manufacturer's instructions and the site's safe-work procedures under qualified personnel. The plan should cover isolation, mechanical alignment, protective settings, appropriate electrical testing and rotation verification. Specify who witnesses the checks and records the baseline. This guide deliberately does not give live electrical test steps or substitute for the equipment manual.",
+          "After commissioning, retain the accepted datasheet, wiring information, settings, inspection record and asset photographs together. Record observed operation against the intended duty and arrange the maintenance tasks specified by the manufacturer. A well-documented replacement makes the next purchase easier and helps the team distinguish a product selection problem from a change in the process."
+        ]
+      },
+      {
+        "id": "mistakes",
+        "title": "Which common mistakes cause avoidable rework?",
+        "paragraphs": [
+          "The most common purchasing shortcut is ordering by kilowatts and brand alone. Another is assuming a terminal box, shaft or flange will match because the frame looks familiar. Avoid these shortcuts by asking the supplier to fill the same comparison schedule used by the plant engineer. Differences should be visible before the purchase order is released.",
+          "Do not copy a 50 Hz operating point into a 60 Hz enquiry, overlook an accessory supply, or assume a drive-fed duty is identical to line operation. Do not promise a commissioning date before the offer confirms availability and delivery. Finally, separate the requested date from any supplier commitment: an urgent RFQ still needs an agreed technical scope and a realistic installation plan."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is matching kilowatts enough?",
+        "answer": "No. Mechanical interfaces, electrical ratings, speed, duty, environment and accessories must also be checked. Compare the proposed drawing and technical schedule with the actual installation."
+      },
+      {
+        "question": "Can a 50 Hz motor be used on a 60 Hz site?",
+        "answer": "Do not assume so. Ask the manufacturer to confirm the exact voltage, frequency, output, speed and duty rating for that motor and have the driven equipment assessed."
+      },
+      {
+        "question": "Should I always order the original frame size?",
+        "answer": "Record it, but verify the complete outline and interfaces. A stated frame does not replace a shaft, mounting, envelope and terminal-box review."
+      },
+      {
+        "question": "Who should approve a hazardous-area replacement?",
+        "answer": "The responsible site specialist should check the area classification, offered configuration and applicable certificates. A purchasing checklist is not a hazardous-area approval."
+      },
+      {
+        "question": "What if the old nameplate is unreadable?",
+        "answer": "Provide photographs, asset records, drawings and measured interfaces. Identify unknown data explicitly and request technical review rather than guessing a rating."
+      }
+    ],
+    "sources": [
+      {
+        "label": "ABB: replacement selection criteria",
+        "url": "https://www.abb.com/global/en/areas/motion/services/replacements"
+      },
+      {
+        "label": "ABB: pump motor upgrade considerations",
+        "url": "https://library.e.abb.com/public/3069ec5dfae34f3599f9c899f66a8ea6/BR483.pdf"
+      },
+      {
+        "label": "IEC: motor efficiency classification scope",
+        "url": "https://webstore.iec.ch/en/publication/91195"
+      },
+      {
+        "label": "SASO: efficiency-label standards",
+        "url": "https://saso.gov.sa/en/about/sectors/certificates/efficiency_card/Pages/default.aspx"
+      }
+    ]
+  },
+  {
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "reviewedBy": "[REVIEWER NAME, TITLE]",
+    "reviewStatus": "Technical review pending",
+    "slug": "helical-vs-bevel-helical-gearbox-selection",
+    "title": "Helical vs Bevel-Helical Gearbox Selection for GCC",
+    "description": "Compare gearbox layouts, calculate an illustrative output torque and check service factor, thermal capacity, mounting and shaft loads before requesting a quote.",
+    "category": "gearboxes",
+    "tags": [
+      "gearboxes",
+      "rfq"
+    ],
+    "products": [
+      "meknoid-helical-gearbox",
+      "meknoid-bevel-helical-gearbox",
+      "meknoid-crane-duty-gearbox"
+    ],
+    "imageAlt": "Conceptual gearbox layouts showing parallel input and output axes versus right-angle axes",
+    "summary": "Choose the gearbox layout around the machine interfaces, then verify torque, ratio, service duty and thermal capacity for the exact unit. Helical and bevel-helical describe gearing arrangements, not a complete rating. This guide shows a transparent sizing example and the questions a GCC buyer should resolve before approving a gearbox quotation.",
+    "sections": [
+      {
+        "id": "layout",
+        "title": "Which shaft arrangement suits your machine?",
+        "paragraphs": [
+          "Start with a drawing of the input and output axes. A helical arrangement can provide inline or parallel-offset shafts depending on the design. A bevel-helical arrangement is used where a right-angle relationship is required. Do not select from a product photograph alone: identify the output direction, available envelope and connection to the driven machine on the offered drawing.",
+          "A right-angle unit may solve a layout constraint, but it does not automatically fit the existing foundation or shaft. Compare the centreline, output height, mounting points, torque reaction arrangement and maintenance access. Where space is restricted, show the supplier the permitted envelope rather than describing the installation as compact. Include space for guards, lubrication points and removal of the drive.",
+          "The comparison below is a screening tool. Noise, cost and mounting flexibility depend on the exact model, size and installation. Request comparable offers before concluding that one type is cheaper or quieter. For a retrofit, the cost of changing the machine interface can be more important than a small difference in the gearbox purchase price."
+        ],
+        "headers": [
+          "Question",
+          "Helical layout",
+          "Bevel-helical layout"
+        ],
+        "rows": [
+          [
+            "Shaft relationship",
+            "Inline or parallel offset, depending on design",
+            "Right-angle arrangement"
+          ],
+          [
+            "Machine envelope",
+            "Confirm axis positions and overall dimensions",
+            "Confirm which side receives the motor and output"
+          ],
+          [
+            "Efficiency",
+            "Use the exact catalogue and stage count",
+            "Use the exact catalogue and stage count"
+          ],
+          [
+            "Typical selection discussion",
+            "Conveyor, mixer or other driven-load requirements",
+            "Similar duties where a right-angle layout is needed"
+          ],
+          [
+            "Cost and noise",
+            "Compare offered units; no universal ranking",
+            "Compare offered units; no universal ranking"
+          ],
+          [
+            "Mounting",
+            "Verify approved position and lubrication",
+            "Verify approved position and lubrication"
+          ]
+        ]
+      },
+      {
+        "id": "ratio",
+        "title": "How do you establish ratio, speed and torque?",
+        "paragraphs": [
+          "Write down the required output speed and the actual input speed before choosing a ratio. The nominal relationship is input speed divided by output speed. Use the available catalogue ratio and calculate the resulting output speed; a rounded ratio in an RFQ may not produce the exact speed requested. Ask the process owner to define an acceptable tolerance.",
+          "For steady rotation, torque in newton-metres can be estimated as 9,550 multiplied by mechanical power in kilowatts divided by speed in revolutions per minute. State whether the power is measured at the input or required at the output. If input power is used, account for the assumed transmission efficiency before estimating delivered output torque. Keep starting and peak requirements separate from this steady-state estimate.",
+          "Send the load description, operating hours, starts, reversals and shock events to the supplier. Include an existing output-torque record or process calculation where available. A motor's nameplate rating is not necessarily the machine's absorbed power. Sizing from an oversized old motor without checking the process may lead to a different selection than sizing from the actual load."
+        ]
+      },
+      {
+        "id": "example",
+        "title": "What does a preliminary sizing example look like?",
+        "paragraphs": [
+          "Consider a fictional drive with 7.5 kW mechanical input at 1,450 rpm and a desired output close to 50 rpm. The target ratio is 1,450 / 50 = 29. Assume a candidate ratio of exactly 29 for this calculation and a running efficiency of 0.97. These are explicit example assumptions, not a Premium Transmission model specification or a recommendation for an existing machine.",
+          "Estimated output power is 7.5 ? 0.97 = 7.275 kW. At 50 rpm, estimated running output torque is 9,550 ? 7.275 / 50 = 1,389.5 Nm. If an illustrative service factor of 1.5 is applied to that load, the screening requirement becomes approximately 2,084.3 Nm. The real service factor must come from the selected manufacturer's application and selection method.",
+          "Do not stop at that number. Check the available ratio, allowable starting and peak torques, shaft loads, mounting position and thermal capacity. Obtain the supplier's final selection calculation and make sure its service-factor definition matches the one used in your request. Do not apply an additional multiplier blindly if the supplier has already included the same duty allowance.",
+          "Finally, verify that the assumed efficiency is appropriate for the proposed unit and operating point. The calculation is intentionally simple enough to audit. It is useful for detecting a missing unit or misunderstood power location, but it cannot validate bearings, housing, lubrication, temperature rise or a complete machine safety function."
+        ]
+      },
+      {
+        "id": "duty",
+        "title": "Why are service factor and thermal capacity separate checks?",
+        "paragraphs": [
+          "Service factor represents an allowance within a manufacturer's selection method. Daily hours, starts and the nature of the load are important inputs, but the chosen value must be justified for the application. Ask the supplier to show the applicable table or calculation. State unusual events such as jams, emergency stops or reversals instead of assuming that a generic heavy-duty label covers them.",
+          "Thermal capacity asks a different question: can the unit operate under the specified conditions without exceeding its permissible thermal limits? SEW's guidance explicitly calls for thermal-rating assessment. A gearbox may pass a mechanical torque screening and still require a separate thermal review for the mounting position, speed, duty and environment. Never replace that review with a larger service factor.",
+          "Provide the expected ambient at the gearbox, ventilation, adjacent heat sources and any enclosure. For a GCC installation, record site-specific conditions rather than using a country-wide temperature assumption. Ask the supplier which cooling arrangement, lubricant and operating restrictions apply to the proposed unit. Do not copy an oil-temperature limit from another manufacturer's catalogue.",
+          "Review external shaft loads and bearing requirements separately. Belt tension, overhung sprockets, axial forces or a misaligned connection can introduce conditions that are not represented by nominal transmitted torque alone. Supply drawings showing where the forces act. Have the responsible engineer confirm the support and coupling arrangement before the supplier finalises the selection."
+        ]
+      },
+      {
+        "id": "efficiency",
+        "title": "How should you compare efficiency and worm alternatives?",
+        "paragraphs": [
+          "Use manufacturer-specific figures. SEW publishes gearing efficiencies of approximately 98%, 97% and 96% for its referenced one-, two- and three-stage helical, parallel-shaft and helical-bevel arrangements. Those figures illustrate why stage count matters; they are not declared efficiencies for every Premium Transmission product. Ask for the relevant catalogue figure rather than assigning a universal percentage to a gearbox type.",
+          "Also distinguish running efficiency from starting behaviour. SEW notes that starting efficiency is lower than efficiency at operating speed, especially for the worm-related arrangements discussed in its guidance. If the application starts under load, request a starting check rather than relying entirely on a steady-running energy estimate.",
+          "A helical-worm alternative may meet a particular layout or ratio requirement, but it should be compared on the actual offered performance, heat dissipation and installed cost. Do not assume a low purchase price makes it economical at long operating hours. Equally, do not promise that changing gearbox type will permit a smaller motor without reassessing the whole load and starting requirement."
+        ]
+      },
+      {
+        "id": "mounting",
+        "title": "What do mounting position and shaft options change?",
+        "paragraphs": [
+          "Specify the mounting position on a drawing and ask for the corresponding lubrication instructions. The approved position can affect oil quantity, breather location and lubrication arrangements. Rotating a unit on site to make it fit is not an administrative change. Obtain manufacturer confirmation before using a position different from the accepted selection.",
+          "Identify the required shaft arrangement: solid shaft, hollow shaft or a specified locking connection such as a shrink disc. Supply the mating shaft details and intended assembly method for review. Check access for installation, tightening and future removal. A connection that appears suitable on an outline drawing may be difficult to maintain once guards and neighbouring equipment are installed.",
+          "Where positioning accuracy matters, specify the permitted backlash and the conditions under which it is measured. Where noise matters, define an acceptance requirement instead of asking for a silent gearbox. Keep those requirements distinct from torque and ratio. The supplier needs measurable criteria to assess whether the offered configuration meets the machine's purpose."
+        ]
+      },
+      {
+        "id": "maintenance",
+        "title": "What should the purchase and maintenance handover include?",
+        "paragraphs": [
+          "Ask for the complete model designation, serial identification, outline drawing, mounting code, lubricant specification, fill instructions and maintenance schedule. Use the manufacturer's intervals for the actual lubricant and operating conditions; this guide does not set a universal oil-change period. State any monitoring or spare-parts documentation required by the maintenance team.",
+          "At receipt, compare the supplied unit with the approved drawing and check transport condition and supplied accessories. Before commissioning, have qualified personnel follow the manufacturer's installation instructions and the site's procedures. Record the initial operating observations and preserve the accepted selection calculation with the asset record. Investigate abnormal operation rather than assuming that bedding-in explains every symptom.",
+          "For a replacement RFQ, send the existing plate and installation photographs together with the required output and duty. WyZtec's gearbox catalogue provides a starting point for the enquiry, not automatic confirmation that a listed family suits a particular load. Request the actual proposed configuration and keep all exceptions visible until the technical and commercial approvals are complete."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is bevel-helical always more efficient than helical?",
+        "answer": "No general ranking follows from the names alone. Compare the exact models, stages and operating conditions using manufacturer data."
+      },
+      {
+        "question": "Can I select a gearbox by motor power alone?",
+        "answer": "No. Establish ratio, output speed, running and peak loads, duty, shaft loads, mounting and thermal conditions. Motor nameplate power may differ from absorbed process power."
+      },
+      {
+        "question": "Does service factor replace a thermal check?",
+        "answer": "No. Mechanical selection and thermal suitability are separate questions. Request both checks for the actual application."
+      },
+      {
+        "question": "Can I change mounting position after delivery?",
+        "answer": "Obtain manufacturer approval and the corresponding lubrication instructions first. Orientation is part of the accepted configuration."
+      },
+      {
+        "question": "Is the worked example a product recommendation?",
+        "answer": "No. It is an arithmetic illustration with assumed efficiency, ratio and service factor. It does not select a model or validate the installation."
+      }
+    ],
+    "sources": [
+      {
+        "label": "SEW: efficiency by gear stages",
+        "url": "https://download.sew-eurodrive.com/download/html/33346739/en-EN/891277287548168610059.html"
+      },
+      {
+        "label": "SEW: starting and running efficiency",
+        "url": "https://download.sew-eurodrive.com/download/html/31986080/en-EN/3665330049155662434955.html"
+      },
+      {
+        "label": "SEW: thermal rating must be checked",
+        "url": "https://download.sew-eurodrive.com/download/html/31981496/en-EN/8587696651.html"
+      },
+      {
+        "label": "SEW: project-planning calculation examples",
+        "url": "https://download.sew-eurodrive.com/download/pdf_u/30592232.pdf"
+      }
+    ]
+  },
+  {
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "reviewedBy": "[REVIEWER NAME, TITLE]",
+    "reviewStatus": "Technical review pending",
+    "slug": "pneumatic-cylinder-selection-guide",
+    "title": "Pneumatic Cylinder Sizing: Bore, Stroke & Pressure",
+    "description": "Calculate theoretical cylinder force and check bore, stroke, working pressure, mounting, cushioning and air preparation for a Metal Work pneumatic enquiry.",
+    "category": "pneumatics",
+    "tags": [
+      "pneumatics",
+      "rfq"
+    ],
+    "products": [
+      "meknoid-metalwork-pneumatic-cylinder",
+      "meknoid-metalwork-frl-unit",
+      "metal-work-solenoid-valve"
+    ],
+    "imageAlt": "Cylinder cross-section showing pressure on the piston face and the smaller effective area on the rod side",
+    "summary": "Select a pneumatic cylinder using the required motion and force at the cylinder, then check stroke, mounting, cushioning and the complete air circuit. Bore alone does not confirm suitability. The calculation below estimates theoretical push and pull forces; final selection needs manufacturer review of losses, dynamic loads, rod stability and operating conditions.",
+    "sections": [
+      {
+        "id": "motion",
+        "title": "What information defines the cylinder application?",
+        "paragraphs": [
+          "Describe the motion before choosing a catalogue size. Record the required travel, movement direction, load, cycle time and how the load is supported. State whether force is needed while extending, retracting or both. Include the position at which the maximum force is required. A horizontal transfer, vertical lift and clamping task should not receive the same selection merely because their loads have the same mass.",
+          "Separate the external force requirement from the cylinder's theoretical output. Acceleration, friction in the mechanism and process resistance may change the required force. Provide available drawings and measurements to the machine designer or supplier. For lifting or holding applications, identify the safety requirements and what must happen if pressure is lost; do not rely on this force calculator to design a safe holding system.",
+          "State whether the cylinder must provide position feedback and whether the load needs external guidance. Avoid using the piston rod as an unspecified guide for side loads. Show the mounting and load path so the supplier can assess the arrangement. An accurate enquiry explains how the cylinder works in the machine, not only the desired bore and stroke."
+        ]
+      },
+      {
+        "id": "standard",
+        "title": "What does ISO 15552 establish?",
+        "paragraphs": [
+          "ISO 15552:2018 addresses basic, mounting and accessory dimensions for detachable-mounting pneumatic cylinders in its 10 bar series, covering bores from 32 to 320 mm. ISO's listing says this edition was reviewed and confirmed in 2025. Its dimensional purpose supports interface comparison, but it is not a blanket guarantee that every manufacturer's options or operating limits are identical.",
+          "Use the standard designation as one part of the enquiry. Confirm the complete series, bore, stroke, rod arrangement, mounting accessories and sensor provision. For a replacement, compare the actual outline and accessory dimensions against the existing installation. Do not assume that sharing a standard number removes the need to check port position, envelope, seals or sensing arrangement.",
+          "Distinguish a standard's series description from the permitted working conditions of the selected product. Ask for the model-specific pressure and temperature limits and the applicable installation instructions. A dimensional-standard reference is not permission to operate a cylinder at a chosen pressure, speed or ambient temperature without reviewing the actual datasheet."
+        ]
+      },
+      {
+        "id": "force",
+        "title": "How do you calculate theoretical push and pull force?",
+        "paragraphs": [
+          "The basic relationship is force equals pressure multiplied by effective piston area. Use consistent units: one bar is 100,000 pascals, and bore dimensions must be converted to metres when area is expressed in square metres. For a circular piston, area is pi multiplied by bore squared divided by four. This ideal calculation excludes friction, exhaust back-pressure and dynamic effects.",
+          "For a 63 mm bore at an assumed 6 bar working pressure, the piston area is pi ? 0.063? / 4 = approximately 0.003117 square metres. The theoretical push force is 600,000 ? 0.003117 = approximately 1,870 N. The pressure is an example input, not a claim about the air available at your installation or a universal setting for all cylinders.",
+          "For retraction, subtract the rod cross-sectional area from the piston area: pull force = pressure ? pi ? (bore? ? rod?) / 4. Metal Work's pneumatics manual lists a 20 mm rod with its 63 mm bore theoretical-force example. Using those dimensions at 6 bar gives approximately 1,682 N theoretical pull. Confirm the actual rod diameter in the selected model's datasheet; this manual example does not establish every variant's dimensions.",
+          "The calculator uses the same formulas and runs entirely in your browser. No entered dimension or pressure is collected. Its results are theoretical, not a permitted working load. Enter only dimensions and conditions supported by the proposed product, and have the manufacturer or machine designer assess the final size. An invalid or impossible rod-to-bore combination produces no result."
+        ]
+      },
+      {
+        "id": "margin",
+        "title": "How much force margin should you allow?",
+        "paragraphs": [
+          "Use a margin justified by the application and manufacturer sizing guidance. The theoretical result is not all available for useful work after losses and dynamic demands. Instead of applying a universal percentage, provide the motion profile, load, friction estimate, pressure variation and required reliability. Ask the supplier to document the chosen cylinder and the assumptions used to select it.",
+          "Check working pressure during movement, not just the compressor or regulator setting with no flow. Restrictions in valves, fittings and tubing can affect pressure available at the cylinder. Exhaust conditions can also influence the force and motion. Have the complete circuit considered when a cylinder moves slowly, stalls or behaves differently during extension and retraction.",
+          "Avoid solving every uncertainty by choosing a much larger bore. A larger cylinder changes the air demand and may affect the rest of the circuit and machine behaviour. Resolve the missing application data first, then check whether the selected valve, tubing and supply support the required motion. Keep the approved pressure and flow assumptions with the equipment record."
+        ]
+      },
+      {
+        "id": "stroke",
+        "title": "How do stroke, rod stability and mounting interact?",
+        "paragraphs": [
+          "Specify the actual required travel and the mechanical end positions. Explain how the machine stops and whether the cylinder's end position is intended to be the process stop. Include installation tolerances and any adjustment requirement. Do not add an arbitrary extra stroke without checking what the mechanism can physically accommodate.",
+          "For long strokes or compressive loading, ask for a rod stability or buckling assessment using the manufacturer's method and the actual mounting arrangement. The unsupported length and support conditions matter. A bore selected from force alone does not establish an acceptable rod length. Provide a sketch showing where the load acts and how the cylinder is restrained.",
+          "Select mounting accessories around the load path and alignment. Foot, flange, trunnion and clevis arrangements are not interchangeable solutions to a misaligned machine. The table identifies discussion points, not an approved mounting design. Ask for accessory order codes, mating dimensions and installation requirements together with the cylinder quotation."
+        ],
+        "headers": [
+          "Mounting option",
+          "Typical discussion",
+          "What to verify"
+        ],
+        "rows": [
+          [
+            "Foot",
+            "Fixed cylinder body",
+            "Axis alignment and load support"
+          ],
+          [
+            "Front or rear flange",
+            "Fixed interface to a machine plate",
+            "Register, fixings and force path"
+          ],
+          [
+            "Trunnion",
+            "Cylinder body pivots with the mechanism",
+            "Pivot position and permitted loading"
+          ],
+          [
+            "Clevis",
+            "Articulated connection",
+            "Pin, bearing and angular movement"
+          ],
+          [
+            "Rod-end connection",
+            "Connects rod to the mechanism",
+            "Thread, articulation and alignment"
+          ]
+        ]
+      },
+      {
+        "id": "speed",
+        "title": "What determines speed, cushioning and sensor requirements?",
+        "paragraphs": [
+          "State the required travel time, moving mass and cycle frequency. Ask the supplier to assess flow capacity and cushioning for the actual movement. A cylinder that can produce enough static force may still be unsuitable for the requested cycle. Do not infer a permissible impact speed from the presence of a cushioning adjustment.",
+          "Describe how the machine controls deceleration and what happens at the end of travel. If additional external stopping or damping is required, include it in the machine design and quotation scope. Have the responsible designer assess kinetic energy and the manufacturer's permitted conditions. This guide does not prescribe a universal speed limit or adjustment setting.",
+          "If position indication is required, specify the sensing task, sensor type and electrical interface. Confirm whether the cylinder configuration includes the necessary magnetic piston and whether the selected sensor fits the series. Ask for the sensor and cable order codes rather than assuming they are included. Keep position detection separate from any safety function that requires an independently assessed design."
+        ]
+      },
+      {
+        "id": "air",
+        "title": "How do seals, environment and air preparation affect selection?",
+        "paragraphs": [
+          "Record ambient temperature, dust, moisture, chemical exposure and cleaning conditions at the machine. Gulf weather is not a substitute for this installation record. Ask for seals and construction suitable for the stated conditions and confirm the limitations in the actual product documentation. Do not copy a temperature range from a different cylinder series or seal material.",
+          "Identify the required air quality and lubrication practice from the manufacturer's instructions. Review filtration, regulation and any lubrication requirement as part of the circuit. A filter-regulator-lubricator family in a catalogue does not mean that every cylinder should receive lubricated air. Confirm the selected combination and preserve the instructions for the maintenance team.",
+          "Send the valve, tubing, fittings and existing air-preparation details with the RFQ when replacing a troublesome actuator. Include photographs and explain whether the problem occurs on extension, retraction, start-up or after prolonged operation. That evidence can help distinguish a cylinder selection issue from an upstream supply or control issue.",
+          "Before ordering, agree the final cylinder code, mounting accessories, rod-end parts, sensors and documentation. Record whether an exact replacement is required or an engineered alternative is acceptable. Check the supplied unit against the approved schedule and have qualified personnel install and commission it under the manufacturer's instructions and the site's procedures."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is 1,870 N the usable force of every 63 mm cylinder?",
+        "answer": "No. It is the ideal push force at an assumed 6 bar. Real force and suitability depend on the product, pressure during motion, losses and application."
+      },
+      {
+        "question": "Why is the pull force lower?",
+        "answer": "For a conventional single-rod cylinder, the rod occupies part of the piston area on the rod side. The effective area used in the pull calculation is therefore smaller."
+      },
+      {
+        "question": "Does ISO 15552 guarantee an exact replacement?",
+        "answer": "No. Compare the complete model, outline, accessories, ports, seals, sensors and operating limits. The standard addresses dimensional interfaces within its scope."
+      },
+      {
+        "question": "Can I use the calculator to approve a lifting application?",
+        "answer": "No. It does not assess load holding, loss of pressure, dynamic behaviour, buckling or machine safety. Those require application-specific engineering review."
+      },
+      {
+        "question": "Should I always add a lubricator?",
+        "answer": "Follow the selected cylinder and valve manufacturers? air-quality and lubrication instructions. Do not assume that lubrication is required because an FRL unit is available."
+      }
+    ],
+    "sources": [
+      {
+        "label": "ISO 15552:2018: scope and confirmation status",
+        "url": "https://www.iso.org/standard/66921.html"
+      },
+      {
+        "label": "Metal Work: pneumatics manual, theoretical forces and cylinder guidance",
+        "url": "https://www.metalwork.it/media/Download_Bro_Cat/D_Pneumatics_manual_en.pdf"
+      },
+      {
+        "label": "Metal Work: ISO 15552 cylinder family configurator",
+        "url": "https://ecommerce.metalwork.it/store/mw/it/Catalogo/Attuatori/Cilindri/Cilindri-serie-ISO-15552/Configuratore-Cilindri-serie-ISO-15552-serie-3/Cilindri-serie-ISO-15552-serie-3/p/ZHY_MTCO0152"
+      }
+    ]
+  },
+  {
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "reviewedBy": "[REVIEWER NAME, TITLE]",
+    "reviewStatus": "Technical review pending",
+    "slug": "industrial-equipment-rfq-checklist-gcc",
+    "title": "Industrial Equipment RFQ Checklist for UAE and GCC",
+    "description": "Prepare a complete industrial equipment RFQ with technical details, quantities, delivery requirements and documentation. Download the practical GCC checklist.",
+    "category": "all",
+    "tags": [
+      "rfq",
+      "electric-motors",
+      "gearboxes",
+      "pneumatics",
+      "instrumentation"
+    ],
+    "products": [
+      "siemens-induction-motor",
+      "meknoid-helical-gearbox",
+      "meknoid-metalwork-pneumatic-cylinder"
+    ],
+    "imageAlt": "RFQ workflow from application details to technical clarification, offer comparison and purchase approval",
+    "summary": "A useful equipment RFQ defines the item, application, quantity, destination and acceptance requirements. Give suppliers enough evidence to identify the right configuration and show any deviations. Use the checklist to separate technical facts from preferences, clarify delivery responsibilities and compare offers without mistaking an enquiry for a confirmed order or delivery promise.",
+    "sections": [
+      {
+        "id": "scope",
+        "title": "What makes an RFQ complete enough to assess?",
+        "paragraphs": [
+          "A complete request makes the purchasing decision visible. State whether the item is an exact replacement, a repair-related requirement or part of a new project. Identify the equipment tag and the operating problem it must solve. If alternatives are acceptable, say which requirements are fixed and which can be reviewed. A supplier cannot reliably interpret equivalent without that boundary.",
+          "Include a contact who can answer technical questions and one who can confirm commercial details. Provide the company name, delivery destination, requested quantity and required date. Distinguish a site shutdown deadline from a preferred delivery date. The requested date is a buyer requirement, not evidence that a supplier can achieve it; availability and delivery need confirmation in the offer.",
+          "Keep technical attachments organised. Use readable filenames, revision references and a simple list describing what each document shows. A nameplate photograph, installation drawing and process duty note usually answer different questions. Do not send conflicting revisions without explaining which is current. If a field is unknown, identify who can resolve it instead of filling it with an assumption."
+        ]
+      },
+      {
+        "id": "checklist",
+        "title": "Which fields belong in every industrial equipment RFQ?",
+        "paragraphs": [
+          "Use the following table as the core of the enquiry. The downloadable PDF contains the same checklist so the team can complete it before sending a request. Record factual values and attach evidence where available. Mark preferences separately from mandatory requirements and identify any item that needs supplier recommendation.",
+          "For multiple line items, give each one a reference and quantity. Avoid combining several similar motors or cylinders into a single description if their mounting, voltage, stroke or accessories differ. Ask the supplier to preserve your line references in the offer. This makes technical clarifications, purchase orders and receiving checks easier to reconcile.",
+          "Keep sensitive information to what the transaction needs. A technical nameplate or equipment drawing may be sufficient without disclosing an entire plant layout. Use the company's agreed document-sharing process for confidential material. The on-page calculator and checklist download do not require you to submit your technical data."
+        ],
+        "headers": [
+          "Field group",
+          "Information to provide"
+        ],
+        "rows": [
+          [
+            "Buyer and destination",
+            "Company, contact, delivery location, quantity, required date; replacement or new project"
+          ],
+          [
+            "Identity",
+            "Brand preference, model/part number, nameplate photo, datasheet, drawing and alternatives acceptable: yes/no"
+          ],
+          [
+            "Motors",
+            "kW, poles/rpm, voltage/frequency, current, frame, mounting, IE class, IP, duty and ambient"
+          ],
+          [
+            "Gearboxes",
+            "Ratio, input/output speeds, torque, duty/service-factor basis, mounting and shaft arrangement"
+          ],
+          [
+            "Pneumatics",
+            "Bore, stroke, working pressure, mounting, rod end, motion, sensors and air preparation"
+          ],
+          [
+            "Instrumentation",
+            "Medium, range, process connection, output signal and required accuracy"
+          ],
+          [
+            "Cables and switchgear",
+            "Voltage, rating, installation conditions and applicable project standards"
+          ],
+          [
+            "Documentation",
+            "Required test, material or conformity documents; document language and inspection requirements"
+          ],
+          [
+            "Commercial",
+            "Requested delivery term and named place, payment terms, packaging, warranty and quotation validity"
+          ],
+          [
+            "Logistics",
+            "Site, port or warehouse address; proposed transport mode; receiving and unloading constraints"
+          ],
+          [
+            "Tax and import information",
+            "Relevant buyer VAT/TRN details and destination-specific documentation confirmed by the importer"
+          ],
+          [
+            "Acceptance",
+            "Mandatory requirements, permitted alternatives, deviation approval and final technical sign-off"
+          ]
+        ]
+      },
+      {
+        "id": "category",
+        "title": "What extra detail does each product family need?",
+        "paragraphs": [
+          "For a motor, attach the complete plate and the installation outline. Include the starter or drive arrangement, driven load and operating environment. Ask for the full offered order code rather than only a brand and power rating. If the motor replaces an existing unit, record whether the new outline and speed must match exactly or whether an engineered change is acceptable.",
+          "For a gearbox, identify the required output speed and torque, the input arrangement and the mounting position. State how the load changes and whether there are starts, reversals or shocks. Include the shaft connection and any external load information. A ratio on its own is not sufficient to confirm torque, thermal suitability or mechanical fit.",
+          "For pneumatics, describe the motion and working pressure at the actuator. Include bore and stroke if already specified, plus mounting, rod-end connection and sensor requirements. If the supplier is expected to size the cylinder, provide the load, movement and cycle information. Add existing valve, tubing and air-preparation details when investigating a replacement after poor performance.",
+          "For instruments, state the medium, measuring range, process temperature and pressure, connection and required output. Distinguish an instrument replacement from a new measurement task. For cables and switchgear, use the project's approved ratings and installation requirements, and request technical review where the scope is incomplete. Do not use a generic RFQ checklist as a substitute for an electrical design."
+        ]
+      },
+      {
+        "id": "examples",
+        "title": "What does a weak request look like compared with a useful one?",
+        "paragraphs": [
+          "Weak fictional example: Please quote one 15 kW motor urgently, same as before. This leaves the supplier to guess the voltage, frequency, speed, mounting, duty, environment and delivery point. Even if a price arrives quickly, it may not refer to a configuration that fits the machine or meets the project's documentation requirements.",
+          "Stronger fictional example: Please quote one replacement motor for asset P-104. The attached existing plate identifies 15 kW and the attached drawing records the mounting and shaft dimensions. Confirm the offered voltage, frequency, full-load speed and connection against the attached site schedule. The installation is a pump application; engineering approval is required for any speed or dimensional difference. Alternatives may be proposed with a deviation list.",
+          "Continue that example with the delivery destination, requested date and document list: Delivery is requested to the named UAE warehouse; please state the proposed delivery term, availability basis, packing, warranty and required documentation. The date is requested, not an agreed promise. Any missing technical field is marked for clarification. This version asks for a reviewable offer without inventing the supplier's stock, lead time or compliance status.",
+          "A strong RFQ does not need elegant prose. A clear table and legible attachments can be more useful than a long message. Before sending it, ask a colleague unfamiliar with the machine whether they can identify the item, purpose and open questions. Correct ambiguities that would otherwise lead two suppliers to price different scopes."
+        ]
+      },
+      {
+        "id": "delivery",
+        "title": "How should GCC delivery and commercial responsibilities be stated?",
+        "paragraphs": [
+          "Write the destination precisely: a named port, warehouse or site, including the country and receiving constraints. If a delivery term is requested, identify the rule, named place and edition. ICC's guidance explains that Incoterms allocate responsibilities, costs and risk; they do not replace the rest of the commercial agreement. Confirm the proposed term in the quotation instead of relying on a short message saying delivery included.",
+          "Agree payment, inspection, warranty, documentation and acceptance separately. Do not assume those matters are settled by an Incoterms abbreviation. Ask the supplier to state exclusions and dependencies so the buyer can compare the total scope. Where a quotation contains an alternative delivery arrangement, record it as a commercial deviation for approval.",
+          "Ask which transport options can be quoted for the actual item and destination. Air, sea or courier options depend on the consignment and service availability; mentioning DHL or a port in an RFQ does not mean WyZtec has committed to that route. State packaging, lifting or receiving constraints and ask who is responsible for the relevant stages.",
+          "Have the responsible importer confirm tax and conformity-document requirements for the specific goods and destination. Provide relevant VAT or TRN details when needed for the transaction, but do not assume one registration covers every GCC destination. For a Saudi shipment, ask the importer to determine whether SASO/SABER procedures apply; this guide does not assert a universal certificate requirement for every product category."
+        ]
+      },
+      {
+        "id": "next",
+        "title": "What should happen after an RFQ is sent?",
+        "paragraphs": [
+          "Use a staged review rather than an unconfirmed response-time promise. First, establish that the request has reached the intended supplier. Next, resolve missing technical details and identify the configuration being assessed. Then compare the written offer against the approved requirements, including any deviations. Purchase approval and order acknowledgement are separate from sending an enquiry.",
+          "Maintain one clarification record for the enquiry. When a requirement changes, identify the affected line item, revision and recipient. Ask for an updated offer if the change affects the selection or commercial scope. Avoid treating a discussion about an alternative as approval to substitute it; the responsible buyer and engineer should record the decision.",
+          "Before issuing the order, reconcile the quotation, drawings, quantities, document list and delivery terms. Confirm who provides any outstanding approval or information. Keep the accepted package available to receiving and commissioning personnel. The same checklist can then be used to identify discrepancies at delivery rather than recreating the specification from emails.",
+          "WyZtec has not committed to a universal response time in this guide. Request confirmation of the next step and expected timing for your enquiry. The form's successful receipt indicates that the request was recorded; it is not a confirmation of price, stock, suitability or delivery. Those points require an accepted technical and commercial offer."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I request an alternative brand?",
+        "answer": "Yes, state that alternatives may be proposed and list the requirements that must remain unchanged. Review the proposed configuration and deviations before accepting a substitution."
+      },
+      {
+        "question": "Do I need a complete part number?",
+        "answer": "Provide it if available. Otherwise send the nameplate, application and relevant drawings, identifying missing information for clarification rather than guessing the code."
+      },
+      {
+        "question": "Does submitting an RFQ reserve stock or confirm delivery?",
+        "answer": "No. An enquiry receipt does not confirm availability, pricing or delivery. Those require a written offer and the appropriate order process."
+      },
+      {
+        "question": "Should I include compliance documents in the request?",
+        "answer": "List the documents required by the project and have the importer confirm destination obligations for the exact goods. Ask the supplier to state which documents accompany the offered configuration."
+      },
+      {
+        "question": "Does downloading the checklist send an enquiry?",
+        "answer": "No. The PDF is a preparation tool. Submit the completed requirement through the enquiry form or the agreed company contact channel."
+      }
+    ],
+    "sources": [
+      {
+        "label": "ICC: Incoterms and commercial contracts",
+        "url": "https://library.iccwbo.org/clp/clp-incoterms-qa-2020.htm?AGENT=ICC_UK"
+      },
+      {
+        "label": "ICC: matters outside Incoterms, including payment and ownership",
+        "url": "https://academy.iccwbo.org/incoterms/article/incoterms-and-contract-of-sale/"
+      },
+      {
+        "label": "SASO: official efficiency-label information",
+        "url": "https://saso.gov.sa/en/about/sectors/certificates/efficiency_card/Pages/default.aspx"
+      }
+    ]
+  }
+]

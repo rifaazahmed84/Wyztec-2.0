@@ -11,7 +11,7 @@
     "indexnow:submit": "node scripts/indexnow.mjs --submit",
     "test:indexnow": "node --test scripts/indexnow.test.mjs",
     "dev": "concurrently -k -n API,WEB \"npm run dev -w server\" \"npm run dev -w client\"",
-    "build": "npm run build -w client && npm run build -w server && node scripts/prerender.mjs",
+    "build": "node scripts/check-guides.mjs && npm run build -w client && npm run build -w server && node scripts/prerender.mjs",
     "start": "npm run start -w server",
     "test": "npm run test -w server && npm run test -w client && npm run test:images",
     "typecheck": "npm run typecheck --workspaces && tsc -p scripts/tsconfig.json",
@@ -29,7 +29,10 @@
     "images:responsive": "node scripts/responsive-images.mjs",
     "test:seo": "node scripts/verify-seo.mjs",
     "test:seo:performance": "node scripts/seo-performance.mjs",
-    "test:analytics:browser": "node scripts/verify-analytics.mjs"
+    "test:analytics:browser": "node scripts/verify-analytics.mjs",
+    "guides:assets": "node scripts/guide-assets.mjs",
+    "test:guides": "node scripts/verify-guides.mjs",
+    "test:guides:performance": "node scripts/lighthouse-investigate.mjs --case=priority-guides-current --pages=guides --runs=3 --enforce-guide-budgets"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2, LoaderCircle } from 'lucide-react';
 import { api, ApiError } from '../api';
 import type { EnquiryItem } from '../types';
-import { track } from '../analytics';
+import { track, trackGuide } from '../analytics';
 import { submissionKey } from '../submissionKey';
 type Fields = {
   name: string;
@@ -18,12 +18,16 @@ export default function ContactForm({
   onReset,
   productName,
   compact = false,
+  initialMessage,
+  guideSlug,
 }: {
   items?: EnquiryItem[];
   onSuccess?: () => void;
   onReset?: () => void;
   productName?: string;
   compact?: boolean;
+  initialMessage?: string;
+  guideSlug?: string;
 }) {
   const id = useId();
   const [values, setValues] = useState<Fields>({
@@ -31,7 +35,7 @@ export default function ContactForm({
     phone: '',
     email: '',
     company: '',
-    message: productName ? `Please send a quotation for ${productName}.` : '',
+    message: initialMessage || (productName ? `Please send a quotation for ${productName}.` : ''),
     website: '',
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -100,6 +104,7 @@ export default function ContactForm({
       }
       attempt.current = undefined;
       track('enquiry_submit', { type: items ? 'products' : 'callback' }, result.reference);
+      if (guideSlug) trackGuide('quote_request_from_guide', guideSlug, result.reference);
       onSuccess?.();
     } catch (error) {
       setFailure(error instanceof Error ? error.message : 'Please try again.');
@@ -260,7 +265,7 @@ export default function ContactForm({
             </>
           ) : failure ? (
             'Retry request'
-          ) : productName ? (
+          ) : productName || guideSlug ? (
             'Request a quote'
           ) : items ? (
             'Send enquiry'

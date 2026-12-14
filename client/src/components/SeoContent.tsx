@@ -31,6 +31,7 @@ export function ProductSeoContent({ product }: { product: Product }) {
   const links = (references as Record<string, string[]>)[product.slug] || [];
   const buying = productBuyingContent(product);
   return <section className="seo-product-context">
+    <RelatedGuides tags={[productCategory(product)]} />
     <section className="product-buying-guide"><h2>Selection and quotation guidance</h2>{buying.paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</section>
     <h2>Explore this product family</h2><div className="seo-links">
       {category && <Link to={category.path}>{category.label} selection and products</Link>}
@@ -40,4 +41,10 @@ export function ProductSeoContent({ product }: { product: Product }) {
     <FAQSection items={buying.faqs} />
     <ManufacturerReferences items={links.map((url, i) => ({url,label:`${product.brand} ${product.name} — reference ${i+1}`}))} />
   </section>;
+}
+
+export function RelatedGuides({tags}:{tags:string[]}) {
+  const guides=landingPages.filter(g=>g.priorityGuide && g.tags?.some(tag=>tags.includes(tag)));
+  if(!guides.length)return null;
+  return <section><h2>Need help choosing?</h2><p>Use these buying guides to prepare your technical requirements.</p><ul>{guides.map(g=><li key={g.path}><Link to={g.path}>{g.label}</Link></li>)}</ul></section>;
 }

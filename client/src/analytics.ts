@@ -154,6 +154,7 @@ export function setConsent(next: Choice) {
     }
     pageView(currentPath);
   }
+  window.dispatchEvent(new Event('wyztec:analytics-consent'));
 }
 
 export function pageView(pathname: string) {
@@ -168,6 +169,16 @@ export function pageView(pathname: string) {
 }
 
 const reportedReceipts = new Set<string>();
+const guideReceipts = new Set<string>();
+export function trackGuide(event: 'guide_view' | 'checklist_download' | 'quote_request_from_guide', slug: string, receipt?: string) {
+  if (!['guide_view','checklist_download','quote_request_from_guide'].includes(event) || !landingPages.some(g=>g.priorityGuide && g.key===slug)) return false;
+  if (!enabledEnvironment() || choice !== 'granted' || readConsent() !== 'granted') return false;
+  if (event === 'quote_request_from_guide' && (!receipt || !/^WYZ-[A-F0-9]{32}$/.test(receipt) || guideReceipts.has(receipt))) return false;
+  if (!initialize()) return false;
+  command('event',event,{send_to:measurementId,...safePage(`/resources/${slug}`),guide_slug:slug});
+  if (event === 'quote_request_from_guide' && receipt) guideReceipts.add(receipt);
+  return true;
+}
 // Only these enum values are sent; caller properties, URLs and form values are never spread.
 export function track(event: string, properties?: Record<string, string | number>, receipt?: string) {
   if (!enabledEnvironment() || choice !== 'granted' || readConsent() !== 'granted') return;

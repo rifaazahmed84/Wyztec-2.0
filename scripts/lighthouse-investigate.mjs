@@ -30,7 +30,7 @@ const server=createServer((req,res)=>{
 }).listen(0,'127.0.0.1');
 await new Promise(resolve=>server.once('listening',resolve));
 const origin=`http://127.0.0.1:${server.address().port}`;
-const routes=['/','/products/siemens-induction-motor','/categories/electric-motors'];
+const routes=arg('pages','all')==='guides' ? JSON.parse(await readFile('client/src/data/priority-guides.json','utf8')).map(g=>`/resources/${g.slug}`) : ['/','/products/siemens-induction-motor','/categories/electric-motors'];
 const results=[];
 let chrome;
 try {
@@ -55,7 +55,7 @@ try {
    await page.close();
   }
  } finally {await navigationBrowser.close();await writeFile(path.join(directory,'browser-navigation.json'),JSON.stringify(navigationChecks,null,2));}
- const pages=arg('pages','all')==='all'?routes:[routes[0]];
+ const pages=arg('pages','all')==='home'?[routes[0]]:routes;
  for(const route of pages) for(let run=1;run<=Number(arg('runs','3'));run++) {
   const name=(route==='/'?'home':route.slice(1).replaceAll('/','-'))+`-${run}`;
   const out=path.join(directory,name);await mkdir(out,{recursive:true});
@@ -108,6 +108,10 @@ const medians=routes.map(route=>{
 await writeFile(path.join(directory,'medians.json'),JSON.stringify(medians,null,2));
 console.log(JSON.stringify({medians}));
 if(results.some(r=>!r.valid))process.exitCode=1;
+if(process.argv.includes('--enforce-guide-budgets')) {
+ const failed=medians.filter(row=>row.successfulRuns!==3 || row.metrics['largest-contentful-paint']>=2500 || row.metrics['cumulative-layout-shift']>=0.1 || row.metrics['total-blocking-time']>=200);
+ if(failed.length){console.error('Guide performance targets not met:',JSON.stringify(failed.map(row=>({route:row.route,metrics:row.metrics}))));process.exitCode=1;}
+}
 if(process.argv.includes('--enforce-budgets')) {
  await mkdir('.qa/seo',{recursive:true});
  await writeFile('.qa/seo/performance.json',JSON.stringify(medians,null,2));

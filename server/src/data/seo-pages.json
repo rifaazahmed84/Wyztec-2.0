@@ -415,5 +415,88 @@
     ],
     "references": [],
     "status": "published"
+  },
+  {
+    "path": "/resources/ie2-ie3-ie4-motor-efficiency-gcc",
+    "kind": "resource",
+    "key": "ie2-ie3-ie4-motor-efficiency-gcc",
+    "label": "IE2 vs IE3 vs IE4 Motors: UAE and GCC Buying Guide",
+    "status": "published",
+    "title": "IE2 vs IE3 vs IE4 Motors: UAE and GCC Buying Guide",
+    "description": "Compare motor efficiency classes, calculate an illustrative payback and prepare the technical questions for an industrial motor quotation in the UAE and GCC.",
+    "intro": "Choose an efficiency class only after confirming the destination requirements, operating duty and physical fit. Compare model-specific losses at your actual load, then calculate the value of saved energy. This guide separates an IEC efficiency classification from local approval and shows an illustrative AED payback calculation for a GCC procurement decision.",
+    "dateModified": "2026-12-14",
+    "priorityGuide": true,
+    "tags": [
+      "electric-motors",
+      "rfq"
+    ]
+  },
+  {
+    "path": "/resources/industrial-motor-replacement-checklist",
+    "kind": "resource",
+    "key": "industrial-motor-replacement-checklist",
+    "label": "Motor Replacement Checklist for UAE and GCC Buyers",
+    "status": "published",
+    "title": "Motor Replacement Checklist for UAE and GCC Buyers",
+    "description": "Check motor nameplate data, mounting, shaft fit, voltage, frequency and operating conditions before requesting a replacement motor quotation for your GCC site.",
+    "intro": "A replacement motor must match the machine, electrical supply and operating environment, not just its kilowatt rating. Collect the nameplate, installation dimensions and duty information before requesting an offer. Use this checklist to record differences, agree necessary changes and give the commissioning team an approved specification for the UAE or GCC site.",
+    "dateModified": "2026-12-14",
+    "priorityGuide": true,
+    "tags": [
+      "electric-motors",
+      "rfq"
+    ]
+  },
+  {
+    "path": "/resources/helical-vs-bevel-helical-gearbox-selection",
+    "kind": "resource",
+    "key": "helical-vs-bevel-helical-gearbox-selection",
+    "label": "Helical vs Bevel-Helical Gearbox Selection for GCC",
+    "status": "published",
+    "title": "Helical vs Bevel-Helical Gearbox Selection for GCC",
+    "description": "Compare gearbox layouts, calculate an illustrative output torque and check service factor, thermal capacity, mounting and shaft loads before requesting a quote.",
+    "intro": "Choose the gearbox layout around the machine interfaces, then verify torque, ratio, service duty and thermal capacity for the exact unit. Helical and bevel-helical describe gearing arrangements, not a complete rating. This guide shows a transparent sizing example and the questions a GCC buyer should resolve before approving a gearbox quotation.",
+    "dateModified": "2026-12-14",
+    "priorityGuide": true,
+    "tags": [
+      "gearboxes",
+      "rfq"
+    ]
+  },
+  {
+    "path": "/resources/pneumatic-cylinder-selection-guide",
+    "kind": "resource",
+    "key": "pneumatic-cylinder-selection-guide",
+    "label": "Pneumatic Cylinder Sizing: Bore, Stroke & Pressure",
+    "status": "published",
+    "title": "Pneumatic Cylinder Sizing: Bore, Stroke & Pressure",
+    "description": "Calculate theoretical cylinder force and check bore, stroke, working pressure, mounting, cushioning and air preparation for a Metal Work pneumatic enquiry.",
+    "intro": "Select a pneumatic cylinder using the required motion and force at the cylinder, then check stroke, mounting, cushioning and the complete air circuit. Bore alone does not confirm suitability. The calculation below estimates theoretical push and pull forces; final selection needs manufacturer review of losses, dynamic loads, rod stability and operating conditions.",
+    "dateModified": "2026-12-14",
+    "priorityGuide": true,
+    "tags": [
+      "pneumatics",
+      "rfq"
+    ]
+  },
+  {
+    "path": "/resources/industrial-equipment-rfq-checklist-gcc",
+    "kind": "resource",
+    "key": "industrial-equipment-rfq-checklist-gcc",
+    "label": "Industrial Equipment RFQ Checklist for UAE and GCC",
+    "status": "published",
+    "title": "Industrial Equipment RFQ Checklist for UAE and GCC",
+    "description": "Prepare a complete industrial equipment RFQ with technical details, quantities, delivery requirements and documentation. Download the practical GCC checklist.",
+    "intro": "A useful equipment RFQ defines the item, application, quantity, destination and acceptance requirements. Give suppliers enough evidence to identify the right configuration and show any deviations. Use the checklist to separate technical facts from preferences, clarify delivery responsibilities and compare offers without mistaking an enquiry for a confirmed order or delivery promise.",
+    "dateModified": "2026-12-14",
+    "priorityGuide": true,
+    "tags": [
+      "rfq",
+      "electric-motors",
+      "gearboxes",
+      "pneumatics",
+      "instrumentation"
+    ]
   }
 ]

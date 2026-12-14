@@ -21,6 +21,7 @@ jobs:
       - run: npm run typecheck && npm run lint && npm test && npm run test:indexnow
       - run: npm run build
       - run: npm run test:seo
+      - run: npm run test:guides
       - run: npm run test:quotes:browser
       - run: npm run test:analytics:browser
       - run: npm run test:seo:performance
@@ -30,6 +31,7 @@ jobs:
           name: seo-evidence
           path: |
             .qa/seo/
+            .qa/guides/
             .qa/quote-workflow.json
             .qa/lighthouse-investigation/
             !.qa/lighthouse-investigation/**/profile-*/**

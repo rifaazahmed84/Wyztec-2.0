@@ -1,4 +1,21 @@
 .seo-page { padding-top: 2rem; padding-bottom: 4rem; }
+.priority-guide { max-width: 1080px; }
+.priority-guide h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; }
+.priority-guide h2 { scroll-margin-top: 7rem; }
+.priority-guide section[id] { scroll-margin-top: 7rem; }
+.guide-body-section { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+@media print { .guide-body-section { content-visibility: visible; contain-intrinsic-size: none; } }
+.priority-guide a { text-decoration: underline; text-underline-offset: .2em; }
+.priority-guide figure { margin: 2rem 0; }
+.priority-guide figure img { width: 100%; height: auto; }
+.priority-guide figcaption { font-size: .9rem; }
+.guide-summary { font-size: 1.2rem; }
+.guide-toc, .guide-calculator { border: 1px solid #ccd9ce; padding: 1.5rem; border-radius: .5rem; }
+.guide-calculator-fields { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.guide-calculator-fields label { display: grid; gap: .5rem; }
+.guide-calculator-fields input { width: 100%; min-width: 0; padding: .7rem; border: 1px solid #667769; border-radius: .3rem; }
+.priority-guide :focus-visible { outline: 3px solid #236334; outline-offset: 4px; }
+@media(max-width:680px) { .guide-calculator-fields { grid-template-columns: 1fr; } }
 .seo-page section, .seo-product-context { margin: 2.5rem 0; }
 .seo-page p, .seo-faq p { max-width: 78ch; }
 .seo-page li { margin: .75rem 0; }

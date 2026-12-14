@@ -7,12 +7,19 @@ import { landingPages, relevantProducts, productTitle, marketAlternates } from '
 import { company } from '../config';
 import SEO from '../components/SEO';
 import ProductCard from '../components/ProductCard';
-import { Breadcrumbs, FAQSection, ManufacturerReferences, RequestQuoteCTA } from '../components/SeoContent';
+import { Breadcrumbs, FAQSection, ManufacturerReferences, RequestQuoteCTA, RelatedGuides } from '../components/SeoContent';
 import NotFound from './NotFound';
 import type { Thing } from 'schema-dts';
 import '../seo.css';
+import { priorityGuides } from '../data/priority-guides';
+import PriorityGuide from './PriorityGuide';
 
 export default function LandingPage() {
+  const { pathname } = useLocation();
+  const guide = priorityGuides.find(g => `/resources/${g.slug}` === pathname.replace(/\/$/, ''));
+  return guide ? <PriorityGuide key={guide.slug} guide={guide} /> : <StandardLandingPage />;
+}
+function StandardLandingPage() {
   const { pathname } = useLocation();
   const definition = landingPages.find(p => p.path === pathname.replace(/\/$/, ''));
   const snapshot = useCatalogSnapshot();
@@ -62,6 +69,7 @@ export default function LandingPage() {
       {p.kind === 'market' && <section><h2>Explore our GCC markets</h2><div className="seo-links">{landingPages.filter(page => page.kind === 'market' && !page.secondary && page.path !== p.path).map(page => <Link key={page.path} to={page.path}>{page.label}</Link>)}</div></section>}
       <section><h2>Continue your selection</h2><div className="seo-links"><Link to="/categories">Equipment categories</Link><Link to="/brands">Brands in the catalogue</Link><Link to="/products">Complete product catalogue</Link><Link to="/markets">GCC supply enquiries</Link><Link to="/resources/motor-quotation-checklist">Motor quotation checklist</Link></div></section>
       <RequestQuoteCTA />
+      {p.kind === 'category' && <RelatedGuides tags={[p.key]} />}
     </div>
   </>;
 }
