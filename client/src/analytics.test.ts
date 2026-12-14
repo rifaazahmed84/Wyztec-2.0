@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
+import type { Metric } from 'web-vitals';
+vi.mock('./webVitals', () => ({ startWebVitals: vi.fn() }));
 const browser = window as Window & {
   dataLayer?: (ArrayLike<unknown> | Record<string, unknown>)[];
   gtag?: unknown;
@@ -26,6 +28,57 @@ afterEach(() => {
 const events = () => browser.dataLayer || [];
 const views = () =>
   events().filter((entry) => 'event' in entry && entry.event === 'wyztec_page_view');
+
+it('counts only confirmed leads, deduplicates receipts and excludes customer fields', async () => {
+  const ga = await setup();
+  const receipt = 'WYZ-' + 'A'.repeat(32);
+  ga.track('enquiry_submit', {type:'products'}, receipt);
+  expect(events()).toEqual([]);
+  ga.setConsent('granted');
+  const count = events().length;
+  ga.track('enquiry_submit', {type:'products'});
+  ga.track('enquiry_submit', {type:'products'}, 'invalid');
+  expect(events().length).toBe(count);
+  ga.track('enquiry_submit', {type:'products',email:'private@example.invalid'}, receipt);
+  expect(Array.from(events().at(-1) as ArrayLike<unknown>)).toEqual(['event','generate_lead',expect.objectContaining({lead_type:'quote'})]);
+  ga.track('enquiry_submit', {type:'products'}, receipt);
+  expect(events().length).toBe(count+1);
+  expect(JSON.stringify(events())).not.toContain(receipt);
+  expect(JSON.stringify(events())).not.toContain('private@');
+  ga.track('phone_click', {phone:'private'});
+  expect(Array.from(events().at(-1) as ArrayLike<unknown>)[1]).toBe('phone_click');
+  ga.track('whatsapp_click', {message:'private'});
+  expect(Array.from(events().at(-1) as ArrayLike<unknown>)[1]).toBe('whatsapp_click');
+  ga.setConsent('denied');
+  const denied = events().length;
+  ga.track('phone_click');
+  expect(events().length).toBe(denied);
+});
+
+it('sends numeric Web Vitals only with current consent and strips query data', async () => {
+  const ga = await setup();
+  const metric: Metric = { name: 'LCP', value: 1200, delta: 1200, rating: 'good', id: 'test', entries: [], navigationType: 'navigate', navigationId: 1 };
+  ga.reportWebVital(metric, '/contact?email=private@example.invalid');
+  expect(events()).toEqual([]);
+  ga.setConsent('granted');
+  const before = events().length;
+  ga.reportWebVital(metric, '/contact?email=private@example.invalid');
+  const sent = Array.from(events().at(-1) as ArrayLike<unknown>);
+  expect(sent).toEqual(['event', 'web_vitals', expect.objectContaining({metric_name:'LCP',metric_value:1200,page_location:'https://wyztec.com/contact',send_to:ga.measurementId})]);
+  expect(JSON.stringify(sent)).not.toContain('private@');
+  expect(events().length).toBe(before + 1);
+  ga.reportWebVital({...metric, value: Number.NaN}, '/');
+  expect(events().length).toBe(before + 1);
+  ga.setConsent('denied');
+  const deniedCount = events().length;
+  ga.reportWebVital(metric, '/');
+  expect(events().length).toBe(deniedCount);
+  ga.setConsent('granted');
+  vi.stubEnv('PROD', false);
+  const localCount = events().length;
+  ga.reportWebVital(metric, '/');
+  expect(events().length).toBe(localCount);
+});
 async function setup() {
   const ga = await import('./analytics');
   ga.registerGtmLoader(() => {

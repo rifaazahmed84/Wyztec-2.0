@@ -93,7 +93,9 @@ try {
     );
     await expect(page.getByLabel('Quantity', { exact: false })).toBeInViewport();
     const image = page.locator('.gallery-main img');
-    await expect(image).toHaveJSProperty('naturalWidth', 1200);
+    await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expect(image).toHaveAttribute('srcset', /400w/);
+    await expect(image).toHaveAttribute('fetchpriority', 'high');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );

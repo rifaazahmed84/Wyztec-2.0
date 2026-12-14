@@ -1,0 +1,36 @@
+name: SEO and storefront checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chrome
+      - run: npm run typecheck && npm run lint && npm test && npm run test:indexnow
+      - run: npm run build
+      - run: npm run test:seo
+      - run: npm run test:quotes:browser
+      - run: npm run test:analytics:browser
+      - run: npm run test:seo:performance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-evidence
+          path: |
+            .qa/seo/
+            .qa/quote-workflow.json
+            .qa/lighthouse-investigation/
+            !.qa/lighthouse-investigation/**/profile-*/**
+          retention-days: 14

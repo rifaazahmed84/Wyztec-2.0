@@ -1,5 +1,6 @@
 import productPaths from './analytics-product-paths.json';
 import { landingPages } from './data/seo';
+import type { Metric } from 'web-vitals';
 
 export const measurementId = 'G-GFDN7SXCXR';
 const consentKey = 'wyztec.analytics-consent.v1';
@@ -10,6 +11,7 @@ type AnalyticsWindow = Window & {
   gtag?: (...args: unknown[]) => void;
 };
 const browser = (typeof window === 'undefined' ? {} : window) as AnalyticsWindow;
+const documentPath = typeof location === 'undefined' ? '/' : location.pathname;
 let initialized = false;
 let choice: Choice | null = readConsent();
 let currentPath = '/';
@@ -97,7 +99,25 @@ function initialize() {
     ...safePage(currentPath),
   });
   loadContainer();
+  void import('./webVitals').then(({ startWebVitals }) => {
+    startWebVitals(metric => reportWebVital(metric, documentPath));
+  }).catch(() => { /* Optional measurement must never interrupt the website. */ });
   return true;
+}
+
+/** Send only approved numeric metrics through the existing, consented Google tag. */
+export function reportWebVital(metric: Metric, documentPath: string) {
+  if (!enabledEnvironment() || !initialized || choice !== 'granted' || readConsent() !== 'granted') return;
+  if (!['LCP', 'INP', 'CLS'].includes(metric.name) || !Number.isFinite(metric.value) || !Number.isFinite(metric.delta)) return;
+  command('event', 'web_vitals', {
+    send_to: measurementId,
+    ...safePage(documentPath),
+    metric_name: metric.name,
+    metric_value: metric.value,
+    metric_delta: metric.delta,
+    metric_rating: ['good', 'needs-improvement', 'poor'].includes(metric.rating) ? metric.rating : 'unknown',
+    non_interaction: true,
+  });
 }
 
 function clearCookies() {
@@ -147,7 +167,33 @@ export function pageView(pathname: string) {
   lastPath = page.page_location;
 }
 
-// Form and enquiry data are deliberately never forwarded to Google Analytics.
-export function track(_event: string, _properties?: Record<string, string | number>) {
-  /* intentionally inactive */
+const reportedReceipts = new Set<string>();
+// Only these enum values are sent; caller properties, URLs and form values are never spread.
+export function track(event: string, properties?: Record<string, string | number>, receipt?: string) {
+  if (!enabledEnvironment() || choice !== 'granted' || readConsent() !== 'granted') return;
+  let name: string;
+  let leadType: string;
+  if (event === 'enquiry_submit') {
+    if (!receipt || !/^WYZ-[A-F0-9]{32}$/.test(receipt) || reportedReceipts.has(receipt)) return;
+    if (!['products', 'callback'].includes(String(properties?.type))) return;
+    name = 'generate_lead';
+    leadType = properties?.type === 'products' ? 'quote' : 'contact';
+  } else if (event === 'whatsapp_click' || event === 'phone_click') {
+    name = event;
+    leadType = event === 'phone_click' ? 'phone' : 'whatsapp';
+  } else return;
+  if (!initialize()) return;
+  command('event', name, { send_to: measurementId, ...safePage(currentPath), lead_type: leadType });
+  if (receipt) reportedReceipts.add(receipt);
+}
+
+export function trackContactClick(event: MouseEvent) {
+  if (!(event.target instanceof Element)) return;
+  const anchor = event.target.closest('a[href]');
+  if (!anchor) return;
+  const href = anchor.getAttribute('href') || '';
+  if (href.startsWith('tel:')) track('phone_click');
+  else {
+    try { if (new URL(href, location.origin).hostname === 'wa.me') track('whatsapp_click'); } catch { /* Invalid links are not analytics input. */ }
+  }
 }

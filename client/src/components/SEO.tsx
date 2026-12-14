@@ -1,6 +1,19 @@
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { company } from '../config';
+import type { Graph, Thing, WithContext } from 'schema-dts';
+
+export interface SeoMetadata {
+  title: string;
+  description: string;
+  jsonLd?: WithContext<Thing> | Graph;
+  noindex?: boolean;
+  canonicalPath?: string;
+  image?: string;
+  breadcrumbs?: {name: string; path: string}[];
+  faqs?: {question: string; answer: string}[];
+  alternates?: {language: string; path: string}[];
+}
 export default function SEO({
   title,
   description,
@@ -9,26 +22,21 @@ export default function SEO({
   canonicalPath,
   image,
   breadcrumbs,
-}: {
-  title: string;
-  description: string;
-  jsonLd?: object;
-  noindex?: boolean;
-  canonicalPath?: string;
-  image?: string;
-  breadcrumbs?: {name: string; path: string}[];
-}) {
+  faqs,
+  alternates,
+}: SeoMetadata) {
   const { pathname } = useLocation();
   const canonical = company.url + ((canonicalPath || pathname).replace(/\/$/, '') || '/');
   const socialImage = new URL(image || '/images/industrial-hero.webp', company.url).href;
-  const supplied = jsonLd as { '@graph'?: object[]; '@type'?: string } | undefined;
-  const extra = supplied?.['@graph'] || (supplied && supplied['@type'] !== 'Organization' ? [supplied] : []);
-  const graph = [
+  const extra: readonly Thing[] = jsonLd && '@graph' in jsonLd ? jsonLd['@graph'] : jsonLd && '@type' in jsonLd && jsonLd['@type'] !== 'Organization' ? [jsonLd] : [];
+  const graph: Thing[] = [
     {'@type':'Organization','@id':`${company.url}/#organization`,name:company.name,url:company.url,telephone:company.tel,email:company.email,address:{'@type':'PostalAddress',streetAddress:'P.O. Box 16111, Al Hamra Industrial Zone-FZ',addressLocality:'Ras Al Khaimah',addressCountry:'AE'}},
     {'@type':'WebSite','@id':`${company.url}/#website`,url:company.url,name:'WyZtec',publisher:{'@id':`${company.url}/#organization`}},
+    {'@type':'LocalBusiness','@id':`${company.url}/#ras-al-khaimah`,name:company.name,url:company.url,telephone:company.tel,email:company.email,parentOrganization:{'@id':`${company.url}/#organization`},address:{'@type':'PostalAddress',streetAddress:'Al Hamra Industrial Zone-FZ',postOfficeBoxNumber:'16111',addressLocality:'Ras Al Khaimah',addressCountry:'AE'},areaServed:['United Arab Emirates','Saudi Arabia','Qatar','Oman','Kuwait','Bahrain']},
     {'@type':'WebPage','@id':`${canonical}#webpage`,url:canonical,name:title,description,isPartOf:{'@id':`${company.url}/#website`}},
     ...extra,
-    ...(breadcrumbs ? [{'@type':'BreadcrumbList',itemListElement:breadcrumbs.map((item,i)=>({'@type':'ListItem',position:i+1,name:item.name,item:company.url+item.path}))}] : []),
+    ...(faqs?.length ? [{'@type':'FAQPage' as const,'@id':`${canonical}#faq`,mainEntity:faqs.map(faq=>({'@type':'Question' as const,name:faq.question,acceptedAnswer:{'@type':'Answer' as const,text:faq.answer}}))}] : []),
+    ...(breadcrumbs ? [{'@type':'BreadcrumbList' as const,itemListElement:breadcrumbs.map((item,i)=>({'@type':'ListItem' as const,position:i+1,name:item.name,item:company.url+item.path}))}] : []),
   ];
   return (
     <Helmet>
@@ -44,7 +52,9 @@ export default function SEO({
       <meta name="twitter:title" content={`${title} | Wyztec`} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={socialImage} />
+      <meta name="twitter:image:alt" content={title} />
       <link rel="canonical" href={canonical} />
+      {alternates?.map(item=><link key={item.language} rel="alternate" hrefLang={item.language} href={company.url+item.path} />)}
       {noindex && <meta name="robots" content="noindex,follow" />}
       {!noindex && (
         <script type="application/ld+json">

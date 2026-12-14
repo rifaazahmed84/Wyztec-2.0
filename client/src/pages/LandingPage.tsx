@@ -3,12 +3,13 @@ import { Link, useLocation } from 'react-router-dom';
 import { api } from '../api';
 import type { Product } from '../types';
 import { useCatalogSnapshot } from '../context/CatalogSnapshot';
-import { landingPages, relevantProducts, productTitle } from '../data/seo';
+import { landingPages, relevantProducts, productTitle, marketAlternates } from '../data/seo';
 import { company } from '../config';
 import SEO from '../components/SEO';
 import ProductCard from '../components/ProductCard';
 import { Breadcrumbs, FAQSection, ManufacturerReferences, RequestQuoteCTA } from '../components/SeoContent';
 import NotFound from './NotFound';
+import type { Thing } from 'schema-dts';
 import '../seo.css';
 
 export default function LandingPage() {
@@ -31,12 +32,16 @@ export default function LandingPage() {
   const parent = landingPages.find(p => p.path === parentPath);
   const children = landingPages.filter(item => item.path.startsWith(p.path + '/') && item.path.split('/').length === p.path.split('/').length+1);
   const crumbs = p.path === parentPath ? [{label:p.label}] : [{label:parent?.label || '',path:parentPath},{label:p.label}];
-  const schema = [
+  const schema: Thing[] = [
     {'@type':'BreadcrumbList',itemListElement:[{name:'Home',url:company.url},...crumbs.map(c=>({name:c.label,url:company.url+(c.path || p.path)}))].map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,item:c.url}))},
-    ...(p.kind !== 'index' && p.kind !== 'resource' ? [{'@type':'ItemList',itemListElement:selected.map((item,i)=>({'@type':'ListItem',position:i+1,url:`${company.url}/products/${item.slug}`,name:productTitle(item)}))}] : []),
+    ...(p.kind !== 'index' && p.kind !== 'resource' ? [{'@type':'ItemList' as const,itemListElement:selected.map((item,i)=>({'@type':'ListItem' as const,position:i+1,url:`${company.url}/products/${item.slug}`,name:productTitle(item)}))}] : []),
+  ];
+  const faqs = p.kind === 'index' ? [] : [
+    {question:`How do I request a quotation for ${p.kind === 'resource' ? 'a motor' : p.label.toLowerCase()}?`,answer:'Share the product or application, required configuration, quantity and delivery destination. Include the existing nameplate or installation drawing when requesting a replacement.'},
+    {question:'Are family specifications a guarantee for every configuration?',answer:'No. Ratings, dimensions and options depend on the selected order code. Use the model-specific manufacturer documentation and confirm the operating conditions before ordering.'},
   ];
   return <>
-    <SEO title={p.title!} description={p.description!} jsonLd={{'@context':'https://schema.org','@graph':schema}} />
+    <SEO title={p.title!} description={p.description!} faqs={faqs} alternates={marketAlternates.some(item=>item.path===p.path) ? marketAlternates : undefined} jsonLd={{'@context':'https://schema.org','@graph':schema}} />
     <div className="container"><Breadcrumbs items={crumbs} /></div>
     <section className="page-header"><div className="container"><span className="eyebrow">WYZTEC · INDUSTRIAL SUPPLIES</span><h1>{p.title}</h1><p>{p.intro}</p></div></section>
     <div className="container seo-page">
@@ -50,10 +55,7 @@ export default function LandingPage() {
           <div className="product-grid">{selected.map(item=><ProductCard key={item.id} product={item} />)}</div>
         </section>
         {p.kind === 'category' && <section><h2>Selection comparison</h2><div className="seo-table-scroll"><table className="spec-table"><caption>Product scope and selection guidance</caption><thead><tr><th scope="col">Product</th><th scope="col">Selection focus</th></tr></thead><tbody>{selected.map(item=><tr key={item.id}><th scope="row"><Link to={`/products/${item.slug}`}>{productTitle(item)}</Link></th><td>{item.selectionGuide}</td></tr>)}</tbody></table></div></section>}
-        <FAQSection items={[
-          {question:`How do I request a quotation for ${p.kind === 'resource' ? 'a motor' : p.label.toLowerCase()}?`,answer:'Share the product or application, required configuration, quantity and delivery destination. Include the existing nameplate or installation drawing when requesting a replacement.'},
-          {question:'Are family specifications a guarantee for every configuration?',answer:'No. Ratings, dimensions and options depend on the selected order code. Use the model-specific manufacturer documentation and confirm the operating conditions before ordering.'},
-        ]} />
+        <FAQSection items={faqs} />
         <ManufacturerReferences items={p.references || []} />
         {['brand', 'category'].includes(p.kind) && <section><h2>{p.label} supply for Saudi Arabia and the GCC</h2><p>WyZtec supplies these product families from the UAE to buyers in Saudi Arabia, Qatar, Oman, Kuwait and Bahrain. Include your delivery destination, quantity and technical requirements when requesting a quotation.</p><div className="seo-links"><Link to="/markets/saudi-arabia">Equipment supply to Saudi Arabia</Link><Link to="/markets">Supply enquiries across the GCC</Link></div></section>}
       </>}

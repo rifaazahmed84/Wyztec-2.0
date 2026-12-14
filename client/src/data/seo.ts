@@ -6,6 +6,12 @@ export type Landing = {
   checks?: string[]; references?: { label: string; url: string }[]; reason?: string;
 };
 export const landingPages = (definitions as Landing[]).filter(p => p.status === 'published');
+export const marketAlternates = [
+  {language:'en-AE',path:'/markets/uae'}, {language:'en-SA',path:'/markets/saudi-arabia'},
+  {language:'en-QA',path:'/markets/qatar'}, {language:'en-OM',path:'/markets/oman'},
+  {language:'en-KW',path:'/markets/kuwait'}, {language:'en-BH',path:'/markets/bahrain'},
+  {language:'x-default',path:'/markets'},
+];
 export function productBrand(p: Product) {
   const key = p.brand.toLowerCase().replace(/\s/g, '');
   return key === 'altra' || key === 'premiumtransmission' ? 'premium-transmission' :
@@ -19,8 +25,10 @@ export function productCategory(p: Product) {
   return 'instrumentation';
 }
 export function productTitle(p: Product) {
-  const name = p.name.replace(/\s+-\s+JUMO$/i, '').replace(/^Industrial Transmitter - JUMO /, 'Industrial Transmitter - ').replace(/^Paperless Recorder - JUMO /, 'Paperless Recorder - ');
-  return name.toLowerCase().startsWith(p.brand.toLowerCase() + ' ') ? name : `${p.brand} ${name}`;
+  let name = p.name.replace(/\s+-\s+JUMO$/i, '').replace(/^Industrial Transmitter - JUMO /, 'Industrial Transmitter - ').replace(/^Paperless Recorder - JUMO /, 'Paperless Recorder - ');
+  if (name === name.toUpperCase()) name = name.split(' ').map(word => /^(IE[234]|TEFC|FRL|ALTRA)$/.test(word) ? word : word.charAt(0)+word.slice(1).toLowerCase()).join(' ');
+  const brand = ({MARATHON:'Marathon','METAL WORK':'Metal Work','PREMIUM TRANSMISSION':'Premium Transmission'} as Record<string,string>)[p.brand] || p.brand;
+  return name.toLowerCase().startsWith(brand.toLowerCase() + ' ') ? name : `${brand} ${name}`;
 }
 export function relevantProducts(page: Landing, products: Product[]) {
   if (page.kind === 'brand') return products.filter(p => productBrand(p) === page.key);

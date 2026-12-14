@@ -17,3 +17,4 @@ client/public/images/incoming/*
 !client/public/images/incoming/.gitkeep
 
 .prerender/
+client/public/images/responsive/

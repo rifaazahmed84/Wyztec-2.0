@@ -98,8 +98,22 @@ try {
       assert.equal(JSON.stringify(await views()).includes('private'), false);
       assert.equal(JSON.stringify(await views()).includes('secret'), false);
       assert.equal(googleRequests, 1);
+      const clickContacts = async () => page.evaluate(() => {
+        for (const selector of ['a[href^="tel:"]','a[href*="wa.me/"]']) {
+          const link = document.querySelector(selector);
+          if (!link) throw new Error('Missing contact link: '+selector);
+          link.addEventListener('click', event => event.preventDefault(), {once:true});
+          link.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
+        }
+      });
+      const contactEvents = async () => page.evaluate(() => (window.dataLayer || []).filter(x=>x[0]==='event'&&['phone_click','whatsapp_click'].includes(x[1])).map(x=>Array.from(x)));
+      await clickContacts();
+      assert.deepEqual((await contactEvents()).map(x=>x[1]),['phone_click','whatsapp_click']);
+      assert(!JSON.stringify(await contactEvents()).includes('971551264045'),'Do not send clicked phone numbers');
       await page.getByRole('button', { name: 'Analytics preferences' }).click();
       await page.getByRole('button', { name: 'Decline analytics' }).click();
+      await clickContacts();
+      assert.equal((await contactEvents()).length,2,'Consent withdrawal blocks click events');
       await navigate('/contact');
       assert.equal((await views()).length, 3);
       assert.equal(await page.evaluate(() => window['ga-disable-G-GFDN7SXCXR']), true);

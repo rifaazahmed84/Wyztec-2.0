@@ -1,0 +1,688 @@
+{
+  "/images/products/_placeholder.webp": [
+    {
+      "src": "/images/responsive/9999052a7999de66-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/9999052a7999de66-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/_placeholder.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/jumo-dtrans-as-02/1.webp": [
+    {
+      "src": "/images/responsive/7a9fda4631147e1c-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/7a9fda4631147e1c-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/jumo-dtrans-as-02/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/jumo-flowmeters/1.webp": [
+    {
+      "src": "/images/responsive/3499563a1f2b3cf9-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/3499563a1f2b3cf9-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/jumo-flowmeters/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/jumo-flowtrans-mag-h20/1.webp": [
+    {
+      "src": "/images/responsive/f1705bfefa50c29c-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/f1705bfefa50c29c-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/jumo-flowtrans-mag-h20/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/jumo-jumo-aquis-touch/1.webp": [
+    {
+      "src": "/images/responsive/5057b5f5aa32156c-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/5057b5f5aa32156c-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/jumo-jumo-aquis-touch/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/jumo-jumo-cti-750/1.webp": [
+    {
+      "src": "/images/responsive/230d887aebe87e3d-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/230d887aebe87e3d-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/jumo-jumo-cti-750/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/jumo-logoscreen-700/1.webp": [
+    {
+      "src": "/images/responsive/05fc0e739acd014f-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/05fc0e739acd014f-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/jumo-logoscreen-700/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/jumo-paperless-recorders/1.webp": [
+    {
+      "src": "/images/responsive/b082c0cc5ae894b2-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/b082c0cc5ae894b2-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/jumo-paperless-recorders/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/jumo-ph-sensor/1.webp": [
+    {
+      "src": "/images/responsive/f127f5f765001cba-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/f127f5f765001cba-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/jumo-ph-sensor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/jumo-thermocouples/1.webp": [
+    {
+      "src": "/images/responsive/5f07a3ea3205b986-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/5f07a3ea3205b986-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/jumo-thermocouples/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/jumo-thermocouples/2.webp": [
+    {
+      "src": "/images/responsive/46fa582cb4241f61-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/46fa582cb4241f61-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/jumo-thermocouples/2.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/marathon-axial-flow-fan/1.webp": [
+    {
+      "src": "/images/responsive/a3e9ca9ba15a1882-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/a3e9ca9ba15a1882-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/marathon-axial-flow-fan/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/marathon-centrifugal-fan/1.webp": [
+    {
+      "src": "/images/responsive/fff079c347ec2735-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/fff079c347ec2735-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/marathon-centrifugal-fan/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/marathon-crane-duty-motor/1.webp": [
+    {
+      "src": "/images/responsive/1ad451e5d9fa25e0-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/1ad451e5d9fa25e0-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/marathon-crane-duty-motor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/marathon-exhaust-fan/1.webp": [
+    {
+      "src": "/images/responsive/d41c175b654c22a2-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/d41c175b654c22a2-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/marathon-exhaust-fan/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/marathon-ie2-motor/1.webp": [
+    {
+      "src": "/images/responsive/ef7f98d120b5833d-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/ef7f98d120b5833d-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/marathon-ie2-motor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/marathon-ie3-motor/1.webp": [
+    {
+      "src": "/images/responsive/7bf410c148ae91e3-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/7bf410c148ae91e3-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/marathon-ie3-motor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/marathon-ie4-motor/1.webp": [
+    {
+      "src": "/images/responsive/1bc96e0825be5622-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/1bc96e0825be5622-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/marathon-ie4-motor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/marathon-slip-ring-motor/1.webp": [
+    {
+      "src": "/images/responsive/5ce063fc93744b30-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/5ce063fc93744b30-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/marathon-slip-ring-motor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/marathon-tefc-motor/1.webp": [
+    {
+      "src": "/images/responsive/270a3ca77bffae00-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/270a3ca77bffae00-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/marathon-tefc-motor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-altra-gearbox/1.webp": [
+    {
+      "src": "/images/responsive/742df1d2940540b5-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/742df1d2940540b5-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-altra-gearbox/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-bevel-helical-gearbox/1.webp": [
+    {
+      "src": "/images/responsive/3b97fc085f9bb3d9-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/3b97fc085f9bb3d9-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-bevel-helical-gearbox/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-crane-duty-gearbox/1.webp": [
+    {
+      "src": "/images/responsive/4ec6578d68a85e7b-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/4ec6578d68a85e7b-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-crane-duty-gearbox/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-helical-gearbox/1.webp": [
+    {
+      "src": "/images/responsive/80f0b078421a73c5-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/80f0b078421a73c5-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-helical-gearbox/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-marathon-axial-flow-fan/1.webp": [
+    {
+      "src": "/images/responsive/2dd55b2ac386511f-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/2dd55b2ac386511f-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-marathon-axial-flow-fan/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-marathon-centrifugal-fan/1.webp": [
+    {
+      "src": "/images/responsive/849030f3dd61ce2b-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/849030f3dd61ce2b-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-marathon-centrifugal-fan/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-marathon-crane-duty-motor/1.webp": [
+    {
+      "src": "/images/responsive/c6d05133ddf62bec-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/c6d05133ddf62bec-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-marathon-crane-duty-motor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-marathon-exhaust-fan/1.webp": [
+    {
+      "src": "/images/responsive/0dcdda5a0da47b1c-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/0dcdda5a0da47b1c-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-marathon-exhaust-fan/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-marathon-ie2-motor/1.webp": [
+    {
+      "src": "/images/responsive/319a3ae3f34199cc-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/319a3ae3f34199cc-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-marathon-ie2-motor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-marathon-ie3-motor/1.webp": [
+    {
+      "src": "/images/responsive/5d8ce2b942c99d5d-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/5d8ce2b942c99d5d-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-marathon-ie3-motor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-marathon-ie4-motor/1.webp": [
+    {
+      "src": "/images/responsive/e0d3ee006de94e31-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/e0d3ee006de94e31-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-marathon-ie4-motor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-marathon-slip-ring-motor/1.webp": [
+    {
+      "src": "/images/responsive/b3007fe4badc1699-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/b3007fe4badc1699-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-marathon-slip-ring-motor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-marathon-tefc-motor/1.webp": [
+    {
+      "src": "/images/responsive/6bb6e1568f7e3aa6-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/6bb6e1568f7e3aa6-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-marathon-tefc-motor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-metalwork-frl-unit/1.webp": [
+    {
+      "src": "/images/responsive/748891e985d4e0f5-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/748891e985d4e0f5-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-metalwork-frl-unit/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-metalwork-pneumatic-cylinder/1.webp": [
+    {
+      "src": "/images/responsive/9a9b41fd288a1999-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/9a9b41fd288a1999-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-metalwork-pneumatic-cylinder/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/meknoid-metalwork-pneumatic-fittings/1.webp": [
+    {
+      "src": "/images/responsive/3e790d6dd3b816ca-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/3e790d6dd3b816ca-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/meknoid-metalwork-pneumatic-fittings/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/metal-work-frl-unit/1.webp": [
+    {
+      "src": "/images/responsive/f7cb3d94df769321-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/f7cb3d94df769321-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/metal-work-frl-unit/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/metal-work-pneumatic-cylinder/1.webp": [
+    {
+      "src": "/images/responsive/9111e28b073e0319-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/9111e28b073e0319-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/metal-work-pneumatic-cylinder/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/metal-work-pneumatic-fittings/1.webp": [
+    {
+      "src": "/images/responsive/4be5eb10ba60e129-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/4be5eb10ba60e129-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/metal-work-pneumatic-fittings/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/metal-work-solenoid-valve/1.webp": [
+    {
+      "src": "/images/responsive/7e5b8ee3c79baeec-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/7e5b8ee3c79baeec-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/metal-work-solenoid-valve/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/metal-work-valve-island/1.webp": [
+    {
+      "src": "/images/responsive/5b85f483165bf4ac-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/5b85f483165bf4ac-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/metal-work-valve-island/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/premium-transmission-altra-gearbox/1.webp": [
+    {
+      "src": "/images/responsive/14d24247652f5d58-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/14d24247652f5d58-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/premium-transmission-altra-gearbox/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/premium-transmission-bevel-helical-gearbox/1.webp": [
+    {
+      "src": "/images/responsive/8f434c8e56006dd0-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/8f434c8e56006dd0-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/premium-transmission-bevel-helical-gearbox/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/premium-transmission-crane-duty-gearbox/1.webp": [
+    {
+      "src": "/images/responsive/3bea60cc5409df9d-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/3bea60cc5409df9d-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/premium-transmission-crane-duty-gearbox/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/premium-transmission-helical-gearbox/1.webp": [
+    {
+      "src": "/images/responsive/cb3f56327ce2720c-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/cb3f56327ce2720c-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/premium-transmission-helical-gearbox/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/siemens-flameproof-motors/1.webp": [
+    {
+      "src": "/images/responsive/5d30a8283d28fd46-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/5d30a8283d28fd46-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/siemens-flameproof-motors/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/siemens-flange-mounting-motor/1.webp": [
+    {
+      "src": "/images/responsive/a6272b3be2f4b38b-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/a6272b3be2f4b38b-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/siemens-flange-mounting-motor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/siemens-ie4-motor/1.webp": [
+    {
+      "src": "/images/responsive/0ac4f07ca059553c-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/0ac4f07ca059553c-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/siemens-ie4-motor/1.webp",
+      "width": 1200
+    }
+  ],
+  "/images/products/siemens-induction-motor/1.webp": [
+    {
+      "src": "/images/responsive/533cc76d87648e4d-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/533cc76d87648e4d-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/siemens-induction-motor/1.webp",
+      "width": 1200
+    }
+  ]
+}

@@ -7,11 +7,16 @@ import { useEnquiry } from '../context/Enquiry';
 import Overlay from './Overlay';
 import EnquiryDrawer from './EnquiryDrawer';
 import AnalyticsConsent from './AnalyticsConsent';
+import { trackContactClick } from '../analytics';
 export default function Layout() {
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { items, setOpen } = useEnquiry();
   const location = useLocation();
+  useEffect(() => {
+    document.addEventListener('click', trackContactClick);
+    return () => document.removeEventListener('click', trackContactClick);
+  }, []);
   useEffect(() => {
     setMenu(false);
     if (location.hash) {

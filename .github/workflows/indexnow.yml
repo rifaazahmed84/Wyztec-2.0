@@ -14,10 +14,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   notify:
-    # Automatic notifications are opt-in; never run from pull-request code.
+    # Notify only after successful deployment of current main; never from PR code.
     if: >-
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
-      (vars.INDEXNOW_ENABLED == 'true' && github.event.state == 'success' && github.event.context == 'Vercel')
+      (github.event.state == 'success' && github.event.context == 'Vercel')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -34,12 +34,19 @@ try{
   assert.equal(meta.graphs.length,1,route+' one JSON-LD graph');
   const graph=meta.graphs[0]['@graph'];
   assert.equal(graph.filter(x=>x['@type']==='Organization').length,1);
+  assert.equal(graph.filter(x=>x['@type']==='LocalBusiness').length,1);
+  for(const faq of graph.filter(x=>x['@type']==='FAQPage').flatMap(x=>x.mainEntity)) {
+   assert(meta.root.includes(faq.name),route+' visible FAQ question');
+   assert(meta.root.includes(faq.acceptedAnswer.text),route+' visible FAQ answer');
+  }
   assert(!graph.some(x=>x.offers||x.aggregateRating||x.review),route+' no invented commercial schema');
   if(route.startsWith('/products/')){
    const p=products.find(p=>'/products/'+p.slug===route);
    assert(meta.root.includes(p.overview),route+' overview in initial HTML');
    assert(p.specs.every(s=>meta.root.includes(s.value)),route+' specification values in initial HTML');
    assert.equal(graph.filter(x=>x['@type']==='Product').length,1);
+   assert.equal(graph.find(x=>x['@type']==='FAQPage').mainEntity.length,3,route+' three FAQs');
+   assert((await page.locator('.product-buying-guide').innerText()).split(/\s+/).length>=150,route+' 150-word description');
   }
   for(const href of meta.links){
    if(!href.startsWith('/')||href.startsWith('//'))continue;
@@ -50,11 +57,27 @@ try{
   }
   titles.add(meta.title);descriptions.add(meta.description);
   report.routes.push({route,status:200,title:meta.title,initialHtml:true});
+  if(['/markets','/markets/uae','/markets/saudi-arabia','/markets/qatar','/markets/oman','/markets/kuwait','/markets/bahrain'].includes(route)) {
+   const alternates=await page.locator('link[rel="alternate"][hreflang]').evaluateAll(nodes=>nodes.map(n=>({language:n.getAttribute('hreflang'),href:n.getAttribute('href')})));
+   assert.equal(alternates.length,7,route+' reciprocal GCC hreflang');
+   assert(alternates.some(a=>a.href===manifest.origin+route),route+' self hreflang');
+  }
  }
  report.orphanPages=[...incoming].filter(([,sources])=>!sources.size).map(([r])=>r);
  assert.equal(report.orphanPages.length,0);
  const sitemap=await (await fetch(base+'/sitemap.xml')).text();
  assert.deepEqual(new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])),new Set(manifest.routes.map(r=>manifest.origin+r)));
+ const robots=await (await fetch(base+'/robots.txt')).text();
+ assert.match(robots,/User-agent: \*/);assert.match(robots,/Allow: \//);assert(robots.includes(`Sitemap: ${manifest.origin}/sitemap.xml`));
+ const staticSitemap=await readFile('client/dist/sitemap.xml','utf8');
+ assert.deepEqual(new Set([...staticSitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])),new Set(manifest.routes.map(r=>manifest.origin+r)));
+ assert.equal(config.cleanUrls,true,'Vercel static clean URLs');
+ assert.deepEqual(config.rewrites.slice(0,2),[{source:'/api',destination:'/api/index'},{source:'/api/(.*)',destination:'/api/index'}],'API rewrites preserved');
+ for(const route of manifest.routes){
+  const html=await readFile(`client/dist/${route==='/'?'index':route.slice(1)}.html`,'utf8');
+  assert(html.includes('<h1'),route+' static CDN file exists');
+  for(const name of ['og:title','og:description','og:url','og:image','twitter:card','twitter:title','twitter:description','twitter:image']) assert(html.includes(`="${name}"`),route+' social '+name);
+ }
  for(const redirect of config.redirects){const r=await fetch(base+redirect.source,{redirect:'manual'});assert.equal(r.status,301);assert.equal(r.headers.get('location'),redirect.destination);report.redirects.push(redirect.source);}
  for(const route of ['/does-not-exist','/products/missing','/markets/not-a-market','/ar','/documents/missing.pdf']){const r=await page.goto(base+route);assert.equal(r.status(),404);assert.match(await page.locator('meta[name="robots"]').getAttribute('content'),/noindex/);}
  await context.close();
@@ -74,6 +97,8 @@ try{
  for(const route of manifest.routes.filter(route=>!samples.includes(route))){await mobile.goto(base+route);await mobile.locator('main h1').waitFor();await mobile.waitForTimeout(150);assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),route+' mobile overflow');report.mobile.push(route);}
  await mobile.goto(base+'/products?brand=Siemens');await mobile.waitForTimeout(500);
  assert.match(await mobile.locator('meta[name="robots"]').getAttribute('content'),/noindex/);
+ assert((await mobile.locator('.product-card').count())>0,'Brand filter has products');
+ assert((await mobile.locator('.product-card .eyebrow').allTextContents()).every(text=>/siemens/i.test(text)),'Brand filter excludes unrelated products');
  await mobile.goto(base+'/brands/siemens');await mobile.waitForTimeout(300);
  await mobile.locator('.product-card a').first().click();await mobile.waitForTimeout(500);
  assert.match(await mobile.locator('link[rel="canonical"]').getAttribute('href'),/\/products\/siemens-/);

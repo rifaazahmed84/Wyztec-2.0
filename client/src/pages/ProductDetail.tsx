@@ -14,6 +14,7 @@ import ProductModelTable from '../components/ProductModelTable';
 import { useCatalogSnapshot } from '../context/CatalogSnapshot';
 import { productTitle, productCategory, landingPages } from '../data/seo';
 import { ProductSeoContent } from '../components/SeoContent';
+import { productBuyingContent } from '../data/product-buying';
 export default function ProductDetail() {
   const { slug } = useParams();
   const { hash } = useLocation();
@@ -84,6 +85,7 @@ export default function ProductDetail() {
       </div>
     );
   const p = product;
+  const buying = productBuyingContent(p);
   const item = {
     productId: p.id,
     slug: p.slug,
@@ -96,8 +98,9 @@ export default function ProductDetail() {
   return (
     <>
       <SEO
-        title={`${productTitle(p)} supplier UAE`}
-        description={p.tagline}
+        title={buying.title}
+        description={buying.description}
+        faqs={buying.faqs}
         canonicalPath={`/products/${p.slug}`}
         image={p.images[0]?.src}
         breadcrumbs={[{name:'Home',path:'/'},{name:'Products',path:'/products'},{name:landingPages.find(page=>page.path===`/categories/${productCategory(p)}`)?.label || p.category,path:`/categories/${productCategory(p)}`},{name:p.name,path:`/products/${p.slug}`}]}
@@ -105,7 +108,7 @@ export default function ProductDetail() {
           '@context': 'https://schema.org',
           '@type': 'Product',
           name: p.name,
-          description: p.overview,
+          description: [p.overview, ...buying.paragraphs].join(' '),
           brand: { '@type': 'Brand', name: p.brand },
           sku: p.id,
           image: p.images.map((i) => company.url + i.src),
@@ -130,6 +133,8 @@ export default function ProductDetail() {
                 src={p.images[image].src}
                 alt={p.images[image].alt}
                 loading={image === 0 ? 'eager' : 'lazy'}
+                fetchPriority={image === 0 ? 'high' : 'auto'}
+                sizes="(max-width: 800px) calc(100vw - 40px), 50vw"
               />
               <TemporaryImageBadge lowRes={p.lowRes} />
             </div>
@@ -141,7 +146,7 @@ export default function ProductDetail() {
                   aria-label={`Show ${p.name} image ${index + 1}`}
                   aria-pressed={image === index}
                 >
-                  <ProductImage src={img.src} alt="" />
+                  <ProductImage src={img.src} alt={img.alt || `${p.name}, image ${index + 1}`} sizes="80px" />
                 </button>
               ))}
               <span>Product images · actual model may differ</span>

@@ -25,7 +25,11 @@
     "test:images": "vitest run --root scripts process-images.test.ts",
     "verify:images": "node scripts/verify-product-images.mjs",
     "db:catalog": "tsx server/src/scripts/import-products.ts",
-    "db:check": "tsx server/src/scripts/check-supabase.ts"
+    "db:check": "tsx server/src/scripts/check-supabase.ts",
+    "images:responsive": "node scripts/responsive-images.mjs",
+    "test:seo": "node scripts/verify-seo.mjs",
+    "test:seo:performance": "node scripts/seo-performance.mjs",
+    "test:analytics:browser": "node scripts/verify-analytics.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
@@ -35,7 +39,7 @@
     "eslint": "^9.20.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^15.15.0",
-    "lighthouse": "^13.6.0",
+    "lighthouse": "^13.7.0",
     "prettier": "^3.5.0",
     "sharp": "^0.35.5",
     "typescript": "~5.7.3",

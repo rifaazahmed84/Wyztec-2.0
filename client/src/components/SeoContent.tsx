@@ -3,6 +3,7 @@ import { useEnquiry } from '../context/Enquiry';
 import type { Product } from '../types';
 import { landingPages, productBrand, productCategory } from '../data/seo';
 import references from '../data/manufacturer-references.json';
+import { productBuyingContent } from '../data/product-buying';
 
 export function Breadcrumbs({ items }: { items: { label: string; path?: string }[] }) {
   return <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link>
@@ -28,16 +29,15 @@ export function ProductSeoContent({ product }: { product: Product }) {
   const brand = landingPages.find(p => p.path === `/brands/${productBrand(product)}`);
   const category = landingPages.find(p => p.path === `/categories/${productCategory(product)}`);
   const links = (references as Record<string, string[]>)[product.slug] || [];
+  const buying = productBuyingContent(product);
   return <section className="seo-product-context">
+    <section className="product-buying-guide"><h2>Selection and quotation guidance</h2>{buying.paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</section>
     <h2>Explore this product family</h2><div className="seo-links">
       {category && <Link to={category.path}>{category.label} selection and products</Link>}
       {brand && <Link to={brand.path}>{brand.label} catalogue</Link>}
       {productCategory(product) === 'electric-motors' && <Link to="/resources/motor-quotation-checklist">Prepare a motor quotation request</Link>}
     </div>
-    <FAQSection items={[
-      {question:`What information is needed to enquire about ${product.name}?`,answer:`Include the model or nameplate reference, quantity and operating requirements. ${product.selectionGuide || 'Confirm the required duty, connections and installation dimensions.'}`},
-      {question:'Do these specifications identify the exact unit offered?',answer:product.specificationNote || 'The listing describes a product family. Confirm the manufacturer order code and applicable documentation for the selected configuration.'},
-    ]} />
+    <FAQSection items={buying.faqs} />
     <ManufacturerReferences items={links.map((url, i) => ({url,label:`${product.brand} ${product.name} — reference ${i+1}`}))} />
   </section>;
 }
