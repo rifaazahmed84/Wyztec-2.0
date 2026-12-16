@@ -55,8 +55,9 @@ function StandardLandingPage() {
       {p.kind === 'index' ? <><section className="seo-hub-grid" aria-label={p.label}>{children.filter(child => !child.secondary).map(child=><article key={child.path}><h2><Link to={child.path}>{child.label}</Link></h2><p>{child.intro}</p><Link className="text-link" to={child.path}>Explore {child.label}</Link></article>)}</section>{children.some(child => child.secondary) && <p className="muted">Other destination enquiries: {children.filter(child => child.secondary).map(child => <Link key={child.path} to={child.path}>{child.label}</Link>)}</p>}</> : <>
         <section><h2>{p.kind === 'resource' ? 'Why the operating conditions matter' : 'Selection overview'}</h2><p>{p.technical}</p></section>
         <section><h2>{p.kind === 'resource' ? 'Motor RFQ checklist' : 'What to specify'}</h2><ol>{p.checks?.map(check=><li key={check}>{check}</li>)}</ol></section>
+        {p.sections?.map(section=><section key={section.title}><h2>{section.title}</h2>{section.paragraphs.map(paragraph=><p key={paragraph}>{paragraph}</p>)}<div className="seo-links">{section.links.map(link=><Link key={link.path} to={link.path}>{link.label}</Link>)}</div></section>)}
         {p.kind === 'market' && <section><h2>Contact in Ras Al Khaimah</h2><p>{company.name}<br />{company.address}</p><a href={`tel:${company.tel}`}>{company.phone}</a><p><a href={`mailto:${company.email}`}>{company.email}</a></p></section>}
-        <section><h2>{p.kind === 'resource' ? 'Motor families to explore' : 'Relevant products'}</h2>
+        <section><h2>{p.kind === 'resource' ? 'Motor families to explore' : p.kind === 'market' ? 'Equipment families to discuss' : 'Relevant products'}</h2>
           {error && <p role="status">Live catalogue updates are temporarily unavailable. Contact us to confirm the current selection.</p>}
           {!selected.length && <p role="status">{error?'Contact WyZtec for product information.':'Loading products…'}</p>}
           <div className="product-grid">{selected.map(item=><ProductCard key={item.id} product={item} />)}</div>

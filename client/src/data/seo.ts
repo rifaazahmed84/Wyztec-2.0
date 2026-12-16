@@ -4,6 +4,7 @@ export type Landing = {
   path: string; kind: string; key: string; label: string; status: string; secondary?: boolean; priorityGuide?: boolean; tags?: string[];
   title?: string; description?: string; intro?: string; technical?: string;
   checks?: string[]; references?: { label: string; url: string }[]; reason?: string;
+  sections?: {title:string; paragraphs:string[]; links:{label:string;path:string}[]}[];
 };
 export const landingPages = (definitions as Landing[]).filter(p => p.status === 'published');
 export const marketAlternates = [
@@ -25,6 +26,14 @@ export function productCategory(p: Product) {
   return 'instrumentation';
 }
 export function productTitle(p: Product) {
+  const modelNames: Record<string,string> = {
+    'jumo-jumo-aquis-touch':'JUMO AQUIS touch',
+    'jumo-jumo-cti-750':'JUMO CTI-750',
+    'jumo-logoscreen-700':'JUMO LOGOSCREEN 700',
+    'jumo-flowtrans-mag-h20':'JUMO flowTRANS MAG H20',
+    'jumo-dtrans-as-02':'JUMO dTRANS AS 02',
+  };
+  if(modelNames[p.slug])return modelNames[p.slug];
   let name = p.name.replace(/\s+-\s+JUMO$/i, '').replace(/^Industrial Transmitter - JUMO /, 'Industrial Transmitter - ').replace(/^Paperless Recorder - JUMO /, 'Paperless Recorder - ');
   if (name === name.toUpperCase()) name = name.split(' ').map(word => /^(IE[234]|TEFC|FRL|ALTRA)$/.test(word) ? word : word.charAt(0)+word.slice(1).toLowerCase()).join(' ');
   const brand = ({MARATHON:'Marathon','METAL WORK':'Metal Work','PREMIUM TRANSMISSION':'Premium Transmission'} as Record<string,string>)[p.brand] || p.brand;
@@ -34,5 +43,6 @@ export function relevantProducts(page: Landing, products: Product[]) {
   if (page.kind === 'brand') return products.filter(p => productBrand(p) === page.key);
   if (page.kind === 'category') return products.filter(p => productCategory(p) === page.key);
   if (page.kind === 'resource') return products.filter(p => productCategory(p) === 'electric-motors');
+  if (page.kind === 'market') return [...new Map(products.map(p=>[productCategory(p),p])).values()];
   return products;
 }

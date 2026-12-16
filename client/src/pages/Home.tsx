@@ -34,7 +34,7 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="Industrial equipment supplier UAE, Saudi Arabia & GCC"
+        title="Industrial Equipment Supplier UAE & GCC"
         description="UAE-based industrial equipment supplier serving Saudi Arabia and the GCC. Source motors, gearboxes, pneumatics, instrumentation and fans. Request a quote."
         jsonLd={{
           '@context': 'https://schema.org',

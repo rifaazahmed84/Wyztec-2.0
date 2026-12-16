@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, startTransition, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Product, EnquiryItem } from '../types';
 import { track } from '../analytics';
 type Basket = {
@@ -37,7 +37,11 @@ export function readBasket(): EnquiryItem[] {
 export function EnquiryProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<EnquiryItem[]>([]);
   const [loaded, setLoaded] = useState(false);
-  useEffect(() => { setItems(readBasket()); setLoaded(true); }, []);
+  useEffect(() => {
+    // Let the prerendered Suspense boundary hydrate before restoring basket context.
+    // Keep loaded and items together so the persistence effect cannot erase storage.
+    startTransition(() => { setItems(readBasket()); setLoaded(true); });
+  }, []);
   const [open, setOpen] = useState(false);
   const [notice, setNotice] = useState('');
   useEffect(() => {

@@ -46,13 +46,13 @@ export default function Layout() {
       </div>
       <header className="site-header">
         <div className="header-inner">
-          <Link to="/" aria-label="Wyztec home">
+          <Link to="/" aria-label="WyZtec home">
             <img
               src={logo}
               className="logo"
               width={216}
               height={54}
-              alt="Wyztec — Global Industrial Supplies"
+              alt="WyZtec — Global Industrial Supplies"
             />
           </Link>
           <nav aria-label="Main navigation">
@@ -120,7 +120,7 @@ export default function Layout() {
                 src={logo}
                 width={230}
                 height={57}
-                alt="Wyztec Global Industrial Supplies"
+                alt="WyZtec Global Industrial Supplies"
                 loading="lazy"
               />
             </Link>
@@ -172,7 +172,7 @@ export default function Layout() {
           </div>
         </div>
         <div className="container footer-bottom">
-          <small>© {new Date().getFullYear()} Wyztec Solutions FZ-LLC. All Rights Reserved.</small>
+          <small>© {new Date().getFullYear()} WyZtec Solutions FZ-LLC. All Rights Reserved.</small>
           <span>Built on trust. Driven by industry.</span>
           <div className="seo-links"><Link to="/brands">Brands</Link><Link to="/categories">Categories</Link><Link to="/markets">Markets</Link><Link to="/resources">Resources</Link></div>
           <AnalyticsConsent />

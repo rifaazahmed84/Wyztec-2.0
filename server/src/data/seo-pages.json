@@ -19,7 +19,31 @@
         "url": "https://www.innomotics.com/hub/en/portfolio/products/low-voltage-motors"
       }
     ],
-    "status": "published"
+    "status": "published",
+    "sections": [
+      {
+        "title": "Siemens motors and drives enquiries in the UAE",
+        "paragraphs": [
+          "For a motor replacement in Dubai, Sharjah or another UAE location, send the existing Siemens nameplate, mounting drawing and duty. WyZtec lists Siemens motor families with current INNOMOTICS references where applicable; the exact offered order code must be confirmed.",
+          "If your enquiry also concerns a drive, include its manufacturer, model, output ratings and operating speed range. The current online catalogue is a motor selection starting point, not a claim that a particular Siemens drive is stocked. Ask for compatibility and the scope of the proposed supply in the quotation."
+        ],
+        "links": [
+          {
+            "label": "Siemens induction motor",
+            "path": "/products/siemens-induction-motor"
+          },
+          {
+            "label": "Siemens IE4 motor",
+            "path": "/products/siemens-ie4-motor"
+          },
+          {
+            "label": "Motor replacement checklist",
+            "path": "/resources/industrial-motor-replacement-checklist"
+          }
+        ]
+      }
+    ],
+    "dateModified": "2026-12-15"
   },
   {
     "path": "/brands/jumo",
@@ -141,7 +165,31 @@
       "Shaft layout, mounting and lubrication orientation"
     ],
     "references": [],
-    "status": "published"
+    "status": "published",
+    "sections": [
+      {
+        "title": "Preparing a gearbox replacement enquiry in the UAE",
+        "paragraphs": [
+          "A gearbox quotation needs more than motor power and reduction ratio. Provide input and output speed, required torque, operating cycle and mounting position. Include the shaft arrangement and a drawing showing the driven-machine connection, especially where an existing unit must be replaced without modifying the installation.",
+          "For Premium Transmission enquiries, distinguish a helical, bevel-helical or crane-duty requirement and attach the installed plate where available. Ask for mechanical and thermal suitability to be checked separately. The offered size, lubrication arrangement and documentation must match the actual duty rather than the maximum values of a catalogue family."
+        ],
+        "links": [
+          {
+            "label": "Helical gearbox product family",
+            "path": "/products/meknoid-helical-gearbox"
+          },
+          {
+            "label": "Bevel-helical gearbox product family",
+            "path": "/products/meknoid-bevel-helical-gearbox"
+          },
+          {
+            "label": "Gearbox selection and worked torque example",
+            "path": "/resources/helical-vs-bevel-helical-gearbox-selection"
+          }
+        ]
+      }
+    ],
+    "dateModified": "2026-12-15"
   },
   {
     "path": "/categories/pneumatics",
@@ -158,15 +206,39 @@
       "Thread, tube, valve function and coil requirements"
     ],
     "references": [],
-    "status": "published"
+    "status": "published",
+    "sections": [
+      {
+        "title": "Pneumatic cylinders and solenoid valves for UAE machinery",
+        "paragraphs": [
+          "Define the movement and air circuit before requesting a pneumatic quotation. For cylinders, specify bore, stroke, mounting and pressure during operation. For solenoid valves, give the valve function, port thread, coil supply and control interface. A component with the right brand or thread may still perform a different function.",
+          "For replacement work, send photographs of the valve markings and connections, or the cylinder nameplate and mounting. Include the existing FRL and tubing details where a pressure or flow problem is involved. WyZtec can review the listed Metal Work families against the requirements you provide; final selection and availability belong in the quotation."
+        ],
+        "links": [
+          {
+            "label": "Metal Work solenoid valve enquiries",
+            "path": "/products/metal-work-solenoid-valve"
+          },
+          {
+            "label": "Pneumatic cylinder selection and force calculator",
+            "path": "/resources/pneumatic-cylinder-selection-guide"
+          },
+          {
+            "label": "Metal Work FRL units",
+            "path": "/products/meknoid-metalwork-frl-unit"
+          }
+        ]
+      }
+    ],
+    "dateModified": "2026-12-15"
   },
   {
     "path": "/categories/instrumentation",
     "kind": "category",
     "key": "instrumentation",
     "label": "Instrumentation",
-    "title": "Industrial flowmeter and instrumentation supplier in the UAE",
-    "description": "Compare industrial flowmeters, pH sensors, thermocouples and recorders for UAE process measurement. Request a quote with your medium, range and connection details.",
+    "title": "Industrial Instrumentation & Flowmeter Supplier UAE",
+    "description": "Compare flowmeters, pH sensors, thermocouples and recorders for UAE process measurement. Send your medium, measuring range and connections for a quote.",
     "intro": "Explore pH and conductivity measurement, flowmeters, thermocouples, transmitters and paperless recorders. Define the measured variable and process connection before comparing electronics.",
     "technical": "A family page describes a selection scope; a named model may offer configuration-dependent capabilities. Verify sensor materials and process limits separately from display and recording functions.",
     "checks": [
@@ -175,7 +247,8 @@
       "Connections, channels, supply and communications"
     ],
     "references": [],
-    "status": "published"
+    "status": "published",
+    "dateModified": "2026-12-15"
   },
   {
     "path": "/categories/industrial-fans",
@@ -183,7 +256,7 @@
     "key": "industrial-fans",
     "label": "Industrial fans",
     "title": "Industrial fan supplier in the UAE",
-    "description": "Source axial-flow, exhaust and centrifugal fans for UAE industrial ventilation. Compare product families and request a quote with your airflow and pressure requirements.",
+    "description": "Source axial-flow, exhaust and centrifugal fans for UAE industrial ventilation. Send your required airflow, pressure and installation details for a quote.",
     "intro": "Explore industrial fans supplied through WyZtec in the UAE, including axial-flow, exhaust and centrifugal fan families. Send the required airflow, static pressure and installation details to request a quotation matched to your operating point.",
     "technical": "Air volume and system resistance must be considered together. Family airflow and pressure maxima are not proof of simultaneous performance at one duty point.",
     "checks": [
@@ -192,7 +265,8 @@
       "Mounting, noise requirements and discharge arrangement"
     ],
     "references": [],
-    "status": "published"
+    "status": "published",
+    "dateModified": "2026-12-15"
   },
   {
     "path": "/brands",
@@ -261,14 +335,34 @@
       "Ask for the documentation needed for your project"
     ],
     "references": [],
-    "status": "published"
+    "status": "published",
+    "sections": [
+      {
+        "title": "Discuss a UAE requirement with our Ras Al Khaimah team",
+        "paragraphs": [
+          "WyZtec is based in Al Hamra Industrial Zone-FZ, Ras Al Khaimah. Give the actual destination when requesting supply within the UAE: a Dubai warehouse, a Sharjah workshop and a plant receiving point in another emirate are different delivery instructions. State whether the enquiry concerns a single replacement, maintenance spares or an equipment schedule for a new project.",
+          "For a replacement, send the plate and interface drawings before comparing alternatives. If the requirement spans motors, gearboxes and pneumatic components, separate the items and quantities so each offered configuration can be checked. Ask the quotation to identify the agreed receiving location and responsibilities; an address in the same country is not a delivery-time commitment."
+        ],
+        "links": [
+          {
+            "label": "Prepare a complete equipment quotation request",
+            "path": "/resources/industrial-equipment-rfq-checklist-gcc"
+          },
+          {
+            "label": "Compare equipment categories",
+            "path": "/categories"
+          }
+        ]
+      }
+    ],
+    "dateModified": "2026-12-15"
   },
   {
     "path": "/resources/motor-quotation-checklist",
     "kind": "resource",
     "key": "motor-quotation-checklist",
     "label": "Motor quotation checklist",
-    "title": "What information is needed for an industrial motor quotation?",
+    "title": "Industrial Motor Quotation Checklist for UAE Buyers",
     "description": "Prepare a motor RFQ with nameplate details, duty, electrical supply, mounting dimensions and quantity before requesting a replacement or new selection.",
     "intro": "A useful motor quotation request identifies the required output and speed, electrical supply, operating duty, mounting dimensions and quantity. For a replacement, include the existing nameplate and installation drawing.",
     "technical": "Nameplate power alone does not define a suitable replacement. Starting conditions, load inertia, control method, environmental conditions and the mechanical interface can change the selection. For a classified location, provide the site classification and required certification for the selected model.",
@@ -289,7 +383,8 @@
         "url": "https://www.marathonelectric.in/"
       }
     ],
-    "status": "published"
+    "status": "published",
+    "dateModified": "2026-12-15"
   },
   {
     "path": "/markets/saudi-arabia",
@@ -307,7 +402,27 @@
       "Provide any project-specific documentation and delivery responsibilities to be agreed in the quotation"
     ],
     "references": [],
-    "status": "published"
+    "status": "published",
+    "sections": [
+      {
+        "title": "Motor duty and receiving details for Saudi projects",
+        "paragraphs": [
+          "For a Saudi project, explicitly confirm the site voltage and frequency rather than copying an existing UAE equipment schedule. Include the motor and starter or drive information with the mechanical interface details. A proposed replacement needs approval for the actual operating point and the driven machine, even where the kilowatt rating is unchanged.",
+          "Name the delivery city and receiving point, such as a project site or warehouse in Riyadh, Jeddah, Dammam or Jubail. Identify the responsible importer and ask them to confirm the applicable documentation for the exact goods. The quotation should distinguish technical suitability, destination documentation and delivery responsibilities; none is established solely by a product-family listing."
+        ],
+        "links": [
+          {
+            "label": "Prepare a complete equipment quotation request",
+            "path": "/resources/industrial-equipment-rfq-checklist-gcc"
+          },
+          {
+            "label": "Compare equipment categories",
+            "path": "/categories"
+          }
+        ]
+      }
+    ],
+    "dateModified": "2026-12-15"
   },
   {
     "path": "/markets/qatar",
@@ -325,7 +440,27 @@
       "Share project documentation requirements and your target delivery date"
     ],
     "references": [],
-    "status": "published"
+    "status": "published",
+    "sections": [
+      {
+        "title": "Replacement records and site handover for Qatar enquiries",
+        "paragraphs": [
+          "For a Qatar replacement enquiry, identify the installed machine and the person who can confirm its interfaces. Send legible nameplates and current drawings, with the dimensions that must stay unchanged. For instrumentation, include the measured medium, range, connection and signal rather than relying on a photograph of the display.",
+          "State the receiving location in Qatar and whether the equipment is for installation during a planned outage or for spare stock. Separate your required date from any confirmed supply date. Include the documentation needed for site acceptance and identify who will approve a proposed alternative. This gives the technical and purchasing teams a common record when comparing offers."
+        ],
+        "links": [
+          {
+            "label": "Prepare a complete equipment quotation request",
+            "path": "/resources/industrial-equipment-rfq-checklist-gcc"
+          },
+          {
+            "label": "Compare equipment categories",
+            "path": "/categories"
+          }
+        ]
+      }
+    ],
+    "dateModified": "2026-12-15"
   },
   {
     "path": "/markets/oman",
@@ -343,7 +478,27 @@
       "List the documentation and requested delivery schedule for the offer"
     ],
     "references": [],
-    "status": "published"
+    "status": "published",
+    "sections": [
+      {
+        "title": "Operating conditions and installation information for Oman",
+        "paragraphs": [
+          "For an Oman enquiry, describe the driven machine or measurement task alongside the catalogue model. Record the actual ambient conditions, mounting and connections at the equipment. Do not substitute a national weather average for the conditions inside an enclosure or next to a process. Those details help the supplier identify the operating limits that need confirmation.",
+          "Provide the receiving address, quantities and whether an exact replacement or an alternative is being considered. Where several items are involved, attach an equipment schedule with individual references. Ask the offer to list deviations and the applicable drawings so the site team can approve installation suitability before ordering. Delivery arrangements remain subject to the written quotation."
+        ],
+        "links": [
+          {
+            "label": "Prepare a complete equipment quotation request",
+            "path": "/resources/industrial-equipment-rfq-checklist-gcc"
+          },
+          {
+            "label": "Compare equipment categories",
+            "path": "/categories"
+          }
+        ]
+      }
+    ],
+    "dateModified": "2026-12-15"
   },
   {
     "path": "/markets/kuwait",
@@ -361,7 +516,27 @@
       "State the delivery site in Kuwait and required supporting documents"
     ],
     "references": [],
-    "status": "published"
+    "status": "published",
+    "sections": [
+      {
+        "title": "Itemised equipment schedules for Kuwait procurement",
+        "paragraphs": [
+          "For a Kuwait equipment package, keep each motor, gearbox, valve or instrument on a separate RFQ line. Similar-looking components can differ in voltage, port connection, mounting or accessories. Include an item reference and quantity, and identify which manufacturer models are mandatory and where an alternative may be proposed.",
+          "Ask suppliers to retain those line references in their offers and list technical deviations against each item. Give the actual delivery address in Kuwait, the intended receiving team and the documents needed at handover. This makes it possible to compare the technical scope before comparing totals, and avoids treating a partial offer as a complete project package."
+        ],
+        "links": [
+          {
+            "label": "Prepare a complete equipment quotation request",
+            "path": "/resources/industrial-equipment-rfq-checklist-gcc"
+          },
+          {
+            "label": "Compare equipment categories",
+            "path": "/categories"
+          }
+        ]
+      }
+    ],
+    "dateModified": "2026-12-15"
   },
   {
     "path": "/markets/bahrain",
@@ -379,7 +554,27 @@
       "Include the required delivery date and project documentation list"
     ],
     "references": [],
-    "status": "published"
+    "status": "published",
+    "sections": [
+      {
+        "title": "Process connections and spare-equipment enquiries for Bahrain",
+        "paragraphs": [
+          "For a Bahrain instrumentation enquiry, specify the measuring task, medium, range and process connection. Include the current instrument code if this is a replacement, and state which signal or control-system interface must be retained. A device from the same family may require a different configuration to match the existing installation.",
+          "For rotating equipment, provide the duty, speed and mechanical interfaces instead. Identify whether the requirement is for an immediate replacement or a maintenance spare, and state the receiving destination in Bahrain. Ask for the exact offered configuration and its documentation to be identified in the quotation. The catalogue does not establish current stock or a universal delivery schedule."
+        ],
+        "links": [
+          {
+            "label": "Prepare a complete equipment quotation request",
+            "path": "/resources/industrial-equipment-rfq-checklist-gcc"
+          },
+          {
+            "label": "Compare equipment categories",
+            "path": "/categories"
+          }
+        ]
+      }
+    ],
+    "dateModified": "2026-12-15"
   },
   {
     "path": "/brands/meknoid",
@@ -414,7 +609,27 @@
       "Request confirmation of delivery arrangements and supporting documentation"
     ],
     "references": [],
-    "status": "published"
+    "status": "published",
+    "sections": [
+      {
+        "title": "Armenia enquiries are separate from GCC supply pages",
+        "paragraphs": [
+          "Armenia is outside the GCC. This page is retained for destination-specific enquiries and is not part of the GCC market group or its regional hreflang set. Describe the required equipment, installation conditions and receiving destination so the feasibility and scope of the proposed supply can be assessed separately.",
+          "Identify who is responsible for receiving the goods and confirming applicable import documentation. Ask for the delivery arrangement, responsibilities and offered product configuration to be recorded in writing. UAE or Saudi project requirements should not be assumed to apply to an Armenia enquiry. No local office, stockholding or standard transit time is implied by this page."
+        ],
+        "links": [
+          {
+            "label": "Prepare a complete equipment quotation request",
+            "path": "/resources/industrial-equipment-rfq-checklist-gcc"
+          },
+          {
+            "label": "Compare equipment categories",
+            "path": "/categories"
+          }
+        ]
+      }
+    ],
+    "dateModified": "2026-12-15"
   },
   {
     "path": "/resources/ie2-ie3-ie4-motor-efficiency-gcc",

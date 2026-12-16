@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Target,
   Eye,
@@ -47,7 +47,7 @@ export function AboutSection({ full = false }: { full?: boolean }) {
           />
           <div className="about-copy">
             <p className="lead">
-              Wyztec is a multi-brand distributor of products for the industry based in the United
+              WyZtec is a multi-brand distributor of products for the industry based in the United
               Arab Emirates.
             </p>
             <p>
@@ -63,7 +63,7 @@ export function AboutSection({ full = false }: { full?: boolean }) {
             </p>
             {!full && (
               <Link className="text-link" to="/about">
-                Get to know Wyztec
+                Get to know WyZtec
               </Link>
             )}
           </div>
@@ -150,9 +150,9 @@ export function WhySection() {
       <div className="container">
         <div className="why-top">
           <SectionTitle
-            eyebrow="The Wyztec difference"
+            eyebrow="The WyZtec difference"
             title="Built on quality. Backed by people."
-            description="Why choose Wyztec? Because the right component is only part of the solution."
+            description="Why choose WyZtec? Because the right component is only part of the solution."
           />
           <div>
             <p>
@@ -176,6 +176,7 @@ export function WhySection() {
   );
 }
 export function IndustrySection() {
+  const navigate = useNavigate();
   const [active, setActive] = useState(0);
   const selected = industries[active];
   const Icon = selected.icon;
@@ -241,12 +242,13 @@ export function IndustrySection() {
             <h3>{selected.name}</h3>
             <p className="lead">{selected.description}</p>
             <p>{selected.detail}</p>
-            <Link
+            <button
               className="button primary"
-              to={`/products?industry=${encodeURIComponent(selected.name)}`}
+              onClick={() => navigate(`/products?industry=${encodeURIComponent(selected.name)}`)}
             >
               View products for this industry
-            </Link>
+            </button>
+            <p><Link to="/categories">Browse equipment categories and product families</Link></p>
           </div>
         </div>
       </div>
@@ -270,7 +272,7 @@ export function SegmentsSection() {
               <h3>{name}</h3>
               <p>{description}</p>
               {query ? (
-                <Link className="text-link" to={`/products?q=${encodeURIComponent(query)}`}>
+                <Link className="text-link" to={query === 'Motor' ? '/categories/electric-motors' : query === 'JUMO' ? '/brands/jumo' : query === 'Sensor' ? '/categories/instrumentation' : '/categories/pneumatics'}>
                   Explore products
                 </Link>
               ) : (

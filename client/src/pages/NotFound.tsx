@@ -5,7 +5,7 @@ export default function NotFound() {
     <div className="container not-found">
       <SEO
         title="Page not found"
-        description="Find your way back to Wyztec’s industrial product catalog."
+        description="Find your way back to WyZtec’s industrial product catalog."
         noindex
       />
       <span className="eyebrow">404 · PAGE NOT FOUND</span>

@@ -9,19 +9,19 @@ import {
 } from '../components/Sections';
 import { company } from '../config';
 import { MapPin, Phone, Mail } from 'lucide-react';
-const metadata: Record<string, [string, string]> = {
-  about: ['About Wyztec industrial supplies in the UAE', 'Industrial supply. Personal commitment.'],
-  industries: ['Industries served by Wyztec', 'Industrial equipment applications'],
-  'market-segments': ['Industrial supply market segments', 'Equipment for industrial operations'],
-  contact: ['Contact Wyztec', 'Let’s move your project forward.'],
+const metadata: Record<string, [string, string, string]> = {
+  about: ['About WyZtec: Industrial Supplies in Ras Al Khaimah', 'Industrial supply. Personal commitment.', 'Meet WyZtec Solutions FZ-LLC in Ras Al Khaimah. Explore our industrial equipment catalogue and discuss technical supply requirements for UAE and GCC projects.'],
+  industries: ['Industrial Equipment Applications in UAE & GCC', 'Industrial equipment applications', 'Explore equipment applications in water treatment, packaging, material handling and other industries. Find motor, gearbox and pneumatic selection guidance.'],
+  'market-segments': ['Industrial Equipment and Components for UAE Buyers', 'Equipment for industrial operations', 'Browse motors, valves, pneumatic components and process instruments by equipment group. Discuss your specification and find relevant WyZtec product families.'],
+  contact: ['Contact WyZtec for Industrial Equipment Quotations', 'Let’s move your project forward.', 'Contact WyZtec in Ras Al Khaimah for an industrial equipment quotation. Share your model, technical requirements, quantity and UAE or GCC delivery destination.'],
 };
 export default function ContentPage({ page }: { page: string }) {
-  const [title, headline] = metadata[page];
+  const [title, headline, description] = metadata[page];
   return (
     <>
       <SEO
         title={title}
-        description={`${headline} Connect with Wyztec Solutions FZ-LLC, your multi-brand industrial supplies partner in the United Arab Emirates.`}
+        description={description}
       />
       <section className="page-header">
         <div className="container">

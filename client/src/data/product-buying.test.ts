@@ -7,6 +7,8 @@ it('provides distinct 150-word buying descriptions and three FAQs for every publ
   const titles = new Set<string>();
   for (const product of products) {
     const copy = productBuyingContent(product);
+    expect(copy.title.length + ' | WyZtec'.length,product.slug).toBeLessThanOrEqual(60);
+    expect(copy.description.length,product.slug).toBeLessThanOrEqual(160);
     const description = copy.paragraphs.join(' ');
     expect(description.split(/\s+/).length, product.slug).toBeGreaterThanOrEqual(150);
     expect(descriptions.has(description), product.slug).toBe(false);

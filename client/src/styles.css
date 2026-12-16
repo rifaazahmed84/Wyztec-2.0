@@ -1837,14 +1837,14 @@ select {
   flex-wrap: wrap;
   gap: 8px;
 }
-.industry-tags a {
+.industry-tags :is(a, button) {
   padding: 7px 12px;
   background: var(--soft);
   border: 1px solid var(--line);
   font-size: 0.75rem;
   border-radius: 3px;
 }
-.industry-tags a:hover {
+.industry-tags :is(a, button):hover {
   border-color: var(--green-text);
 }
 .application-list {
@@ -2827,7 +2827,7 @@ section[id] {
     padding: 14px;
     font-size: 0.6875rem;
   }
-  .industry-tags a {
+  .industry-tags :is(a, button) {
     font-size: 0.6875rem;
     padding: 6px 10px;
   }
@@ -3055,3 +3055,5 @@ section[id] {
   .supply-brands-heading { flex-direction: column; align-items: flex-start; gap: 16px; }
   .supply-brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.industry-tags button { font-family: inherit; color: inherit; cursor: pointer; }

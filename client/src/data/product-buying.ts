@@ -58,5 +58,5 @@ export function productBuyingContent(p: Product) {
     {question:`Do the listed ${name} specifications apply to every model?`,answer:p.specificationNote || 'This listing describes a product family. Confirm the manufacturer order code and applicable documentation for the selected configuration before ordering.'},
     {question:`Can I enquire about ${name} for delivery in Saudi Arabia or the GCC?`,answer:'Yes. WyZtec handles supply enquiries from the UAE for Saudi Arabia, Qatar, Oman, Kuwait and Bahrain. Include the delivery destination, quantity and required configuration. The quotation must confirm availability, lead time and delivery terms for the requested order.'},
   ];
-  return {paragraphs, faqs, title:`${name} supplier UAE`, description:`Request ${name} quotations for UAE and Saudi Arabia. Review specifications and selection guidance; send your model, quantity and GCC delivery location.`};
+  return {paragraphs, faqs, title:`${name}${name.length > 38 ? ' UAE' : ' supplier UAE'}`, description:`Request ${name} quotes for UAE and GCC projects. Check specifications; send your model, quantity and delivery location.`};
 }

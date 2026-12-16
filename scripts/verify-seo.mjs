@@ -29,6 +29,9 @@ try{
   assert.equal(meta.canonical,manifest.origin+route,route+' canonical');
   assert(meta.description&&!descriptions.has(meta.description),route+' unique description');
   assert(meta.title&&!titles.has(meta.title),route+' unique title');
+  assert(meta.title.length<=60,route+' title editorial length');
+  assert(meta.description.length<=160,route+' description editorial length');
+  assert(!meta.links.some(href=>href.startsWith('/products?')),route+' crawlable filter link');
   assert.equal(meta.robots,undefined,route+' indexable');
   assert.equal(meta.images,0,route+' image alternatives');
   assert.equal(meta.graphs.length,1,route+' one JSON-LD graph');
@@ -100,6 +103,16 @@ try{
  assert.match(await mobile.locator('meta[name="robots"]').getAttribute('content'),/noindex/);
  assert((await mobile.locator('.product-card').count())>0,'Brand filter has products');
  assert((await mobile.locator('.product-card .eyebrow').allTextContents()).every(text=>/siemens/i.test(text)),'Brand filter excludes unrelated products');
+ await mobile.goto(base+'/industries');
+ await mobile.getByRole('button',{name:'View products for this industry'}).click();
+ await mobile.waitForURL(/\/products\?industry=/);
+ await mobile.waitForTimeout(500);
+ assert.match(await mobile.locator('meta[name="robots"]').getAttribute('content'),/noindex/,'Interactive industry filtering remains noindex');
+ await mobile.goto(base+'/products/siemens-induction-motor');
+ const industry=await mobile.locator('.industry-tags button').first().textContent();
+ await mobile.locator('.industry-tags button').first().click();
+ await mobile.waitForURL(/\/products\?industry=/);
+ assert.equal(new URL(mobile.url()).searchParams.get('industry'),industry,'Product industry button preserves filter');
  await mobile.goto(base+'/brands/siemens');await mobile.waitForTimeout(300);
  await mobile.locator('.product-card a').first().click();await mobile.waitForTimeout(500);
  assert.match(await mobile.locator('link[rel="canonical"]').getAttribute('href'),/\/products\/siemens-/);
