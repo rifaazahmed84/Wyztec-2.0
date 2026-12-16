@@ -54,7 +54,7 @@ export default function Home() {
       <Hero />
       <TrustStrip />
       <BrandsSection />
-      <section className="container section"><h2>Industrial equipment supply across the GCC</h2><p>Based in the UAE, WyZtec supplies industrial equipment for buyers in Saudi Arabia and across the GCC. Explore motors, gearboxes, pneumatics, instrumentation and fans, then share your technical requirements and delivery destination for a quotation.</p><div className="seo-links"><Link to="/categories">Industrial equipment categories</Link><Link to="/brands">Brands in our catalogue</Link><Link to="/markets/uae">UAE supply enquiries</Link><Link to="/markets/saudi-arabia">Saudi Arabia supply enquiries</Link><Link to="/markets">GCC supply enquiries</Link><Link to="/resources">Procurement resources</Link></div></section>
+      <section className="container section"><h2>Industrial equipment supply across the GCC</h2><p>Based in the UAE, Wyztec supplies industrial equipment for buyers in Saudi Arabia and across the GCC. Explore motors, gearboxes, pneumatics, instrumentation and fans, then share your technical requirements and delivery destination for a quotation.</p><div className="seo-links"><Link to="/categories">Industrial equipment categories</Link><Link to="/brands">Brands in our catalogue</Link><Link to="/markets/uae">UAE supply enquiries</Link><Link to="/markets/saudi-arabia">Saudi Arabia supply enquiries</Link><Link to="/markets">GCC supply enquiries</Link><Link to="/resources">Procurement resources</Link></div></section>
       <section className="section home-products">
         <div className="container">
           <div className="section-heading-row">

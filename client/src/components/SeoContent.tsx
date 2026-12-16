@@ -15,7 +15,7 @@ export function RequestQuoteCTA() {
   return <section className="seo-cta"><h2>Discuss your equipment requirement</h2>
     <p>Share the model or application, operating conditions, quantity and destination. Confirm the selected configuration and documentation with the quotation.</p>
     <button className="button primary" onClick={() => setOpen(true)}>Request a quotation</button>
-    <Link className="text-link" to="/contact">Contact WyZtec</Link>
+    <Link className="text-link" to="/contact">Contact Wyztec</Link>
   </section>;
 }
 export function FAQSection({ items }: { items: { question: string; answer: string }[] }) {

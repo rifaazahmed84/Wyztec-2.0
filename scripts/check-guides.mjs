@@ -15,4 +15,4 @@ for(const g of guides){
  for(const ext of ['svg','png'])await readFile(`client/public/images/guides/${g.slug}.${ext}`);
 }
 assert((await readFile('client/public/downloads/wyztec-industrial-rfq-checklist.pdf')).subarray(0,4).toString()==='%PDF');
-console.log('Five guides: content, route metadata, source links and assets validated. Cross-site similarity excluded by owner: WyZtec-only scope.');
+console.log('Five guides: content, route metadata, source links and assets validated. Cross-site similarity excluded by owner: Wyztec-only scope.');

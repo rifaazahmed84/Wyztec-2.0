@@ -10,10 +10,10 @@ import {
 import { company } from '../config';
 import { MapPin, Phone, Mail } from 'lucide-react';
 const metadata: Record<string, [string, string, string]> = {
-  about: ['About WyZtec: Industrial Supplies in Ras Al Khaimah', 'Industrial supply. Personal commitment.', 'Meet WyZtec Solutions FZ-LLC in Ras Al Khaimah. Explore our industrial equipment catalogue and discuss technical supply requirements for UAE and GCC projects.'],
+  about: ['About Wyztec: Industrial Supplies in Ras Al Khaimah', 'Industrial supply. Personal commitment.', 'Meet Wyztec Solutions FZ-LLC in Ras Al Khaimah. Explore our industrial equipment catalogue and discuss technical supply requirements for UAE and GCC projects.'],
   industries: ['Industrial Equipment Applications in UAE & GCC', 'Industrial equipment applications', 'Explore equipment applications in water treatment, packaging, material handling and other industries. Find motor, gearbox and pneumatic selection guidance.'],
-  'market-segments': ['Industrial Equipment and Components for UAE Buyers', 'Equipment for industrial operations', 'Browse motors, valves, pneumatic components and process instruments by equipment group. Discuss your specification and find relevant WyZtec product families.'],
-  contact: ['Contact WyZtec for Industrial Equipment Quotations', 'Let’s move your project forward.', 'Contact WyZtec in Ras Al Khaimah for an industrial equipment quotation. Share your model, technical requirements, quantity and UAE or GCC delivery destination.'],
+  'market-segments': ['Industrial Equipment and Components for UAE Buyers', 'Equipment for industrial operations', 'Browse motors, valves, pneumatic components and process instruments by equipment group. Discuss your specification and find relevant Wyztec product families.'],
+  contact: ['Contact Wyztec for Industrial Equipment Quotations', 'Let’s move your project forward.', 'Contact Wyztec in Ras Al Khaimah for an industrial equipment quotation. Share your model, technical requirements, quantity and UAE or GCC delivery destination.'],
 };
 export default function ContentPage({ page }: { page: string }) {
   const [title, headline, description] = metadata[page];

@@ -47,7 +47,7 @@ export function AboutSection({ full = false }: { full?: boolean }) {
           />
           <div className="about-copy">
             <p className="lead">
-              WyZtec is a multi-brand distributor of products for the industry based in the United
+              Wyztec is a multi-brand distributor of products for the industry based in the United
               Arab Emirates.
             </p>
             <p>
@@ -63,7 +63,7 @@ export function AboutSection({ full = false }: { full?: boolean }) {
             </p>
             {!full && (
               <Link className="text-link" to="/about">
-                Get to know WyZtec
+                Get to know Wyztec
               </Link>
             )}
           </div>
@@ -150,9 +150,9 @@ export function WhySection() {
       <div className="container">
         <div className="why-top">
           <SectionTitle
-            eyebrow="The WyZtec difference"
+            eyebrow="The Wyztec difference"
             title="Built on quality. Backed by people."
-            description="Why choose WyZtec? Because the right component is only part of the solution."
+            description="Why choose Wyztec? Because the right component is only part of the solution."
           />
           <div>
             <p>

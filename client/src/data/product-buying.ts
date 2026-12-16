@@ -51,12 +51,12 @@ export function productBuyingContent(p: Product) {
     focus[p.slug] || `For ${name}, start with the application and complete manufacturer reference. ${selectionGuide}`,
     guidance[productCategory(p)],
     `The existing catalogue provides these selection references: ${p.specs.slice(0, 3).map(s => `${s.label}: ${s.value}`).join('; ')}. Use the full specification table on this page to review the remaining published information, and confirm which values apply to the configuration being quoted.`,
-    `${selectionGuide} For a quotation from WyZtec in Ras Al Khaimah, include the quantity and delivery destination in the UAE, Saudi Arabia or another GCC country. State whether this is a replacement, spare or new installation. Availability, lead time, documentation and the final specification must be confirmed in the quotation rather than inferred from this catalogue page.`,
+    `${selectionGuide} For a quotation from Wyztec in Ras Al Khaimah, include the quantity and delivery destination in the UAE, Saudi Arabia or another GCC country. State whether this is a replacement, spare or new installation. Availability, lead time, documentation and the final specification must be confirmed in the quotation rather than inferred from this catalogue page.`,
   ];
   const faqs = [
     {question:`What should I include in a quotation request for ${name}?`,answer:selectionGuide},
     {question:`Do the listed ${name} specifications apply to every model?`,answer:p.specificationNote || 'This listing describes a product family. Confirm the manufacturer order code and applicable documentation for the selected configuration before ordering.'},
-    {question:`Can I enquire about ${name} for delivery in Saudi Arabia or the GCC?`,answer:'Yes. WyZtec handles supply enquiries from the UAE for Saudi Arabia, Qatar, Oman, Kuwait and Bahrain. Include the delivery destination, quantity and required configuration. The quotation must confirm availability, lead time and delivery terms for the requested order.'},
+    {question:`Can I enquire about ${name} for delivery in Saudi Arabia or the GCC?`,answer:'Yes. Wyztec handles supply enquiries from the UAE for Saudi Arabia, Qatar, Oman, Kuwait and Bahrain. Include the delivery destination, quantity and required configuration. The quotation must confirm availability, lead time and delivery terms for the requested order.'},
   ];
   return {paragraphs, faqs, title:`${name}${name.length > 38 ? ' UAE' : ' supplier UAE'}`, description:`Request ${name} quotes for UAE and GCC projects. Check specifications; send your model, quantity and delivery location.`};
 }
