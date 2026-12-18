@@ -16,5 +16,6 @@ export const navigation = [
   ['Industries', '/industries'],
   ['Market Segments', '/market-segments'],
   ['Products', '/products'],
+  ['Siemens', '/brands/siemens'],
   ['Contact', '/contact'],
 ];

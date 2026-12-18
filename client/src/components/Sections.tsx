@@ -317,6 +317,8 @@ export function BrandsSection() {
   const brands = [...new Map(
     catalogBrands.map((name) => [brandKey(name), name]),
   ).values()].sort((a, b) => a.localeCompare(b));
+  const siemens = brands.find((brand) => brandKey(brand) === 'siemens');
+  const otherBrands = brands.filter((brand) => brandKey(brand) !== 'siemens');
   return (
     <section className="section supply-brands" id="brands" aria-labelledby="supply-brands-title">
       <div className="container">
@@ -324,12 +326,20 @@ export function BrandsSection() {
           <div>
             <span className="eyebrow">GLOBAL BRANDS. LOCAL EXPERTISE.</span>
             <h2 id="supply-brands-title">Brands We Supply</h2>
-            <p>Authorized dealers for leading industrial brands. Your single point of contact for sourcing and support.</p>
+            <p>Trusted industrial brands for UAE and GCC sourcing. Confirm the exact product scope and commercial terms in your quotation.</p>
           </div>
           <Link to="/products" className="button primary">Explore our products</Link>
         </div>
         <ul className="supply-brands-grid">
-          {brands.map((brand) => {
+          {siemens && <li className="siemens-brand-feature">
+            <Link to="/brands/siemens" aria-label="Explore Siemens and INNOMOTICS products">
+              <span className="eyebrow">FEATURED INDUSTRIAL BRAND</span>
+              <span className="brand-logo-frame"><img src="/images/brands/siemens.webp" alt="Siemens" width="220" height="110" loading="eager" /></span>
+              <strong>Siemens / INNOMOTICS motors</strong>
+              <small>Explore motors and request product information</small>
+            </Link>
+          </li>}
+          {otherBrands.map((brand) => {
             const logo = brandLogos[brandKey(brand)];
             return (
             <li key={brandKey(brand)}>

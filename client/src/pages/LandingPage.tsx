@@ -7,7 +7,7 @@ import { landingPages, relevantProducts, productTitle, marketAlternates } from '
 import { company } from '../config';
 import SEO from '../components/SEO';
 import ProductCard from '../components/ProductCard';
-import { Breadcrumbs, FAQSection, ManufacturerReferences, RequestQuoteCTA, RelatedGuides } from '../components/SeoContent';
+import { Breadcrumbs, FAQSection, ManufacturerReferences, RequestQuoteCTA, RelatedGuides, SiemensEnquiryCTA } from '../components/SeoContent';
 import NotFound from './NotFound';
 import type { Thing } from 'schema-dts';
 import '../seo.css';
@@ -47,8 +47,13 @@ function StandardLandingPage() {
     {question:`How do I request a quotation for ${p.kind === 'resource' ? 'a motor' : p.label.toLowerCase()}?`,answer:'Share the product or application, required configuration, quantity and delivery destination. Include the existing nameplate or installation drawing when requesting a replacement.'},
     {question:'Are family specifications a guarantee for every configuration?',answer:'No. Ratings, dimensions and options depend on the selected order code. Use the model-specific manufacturer documentation and confirm the operating conditions before ordering.'},
   ];
+  const siemensFaqs = [
+    { question: 'Which Siemens motor information should I send for a quotation?', answer: 'Send the complete order code or a clear nameplate, plus output, voltage, frequency, speed, frame, mounting, duty, quantity and delivery destination. A drawing helps when dimensions must remain unchanged.' },
+    { question: 'Do the listed Siemens motor pages confirm stock or authorisation for every model?', answer: 'No. They describe catalogue families and selection requirements. The proposed configuration, availability, documentation and any applicable commercial relationship must be confirmed in the written quotation.' },
+    { question: 'Can you review an older Siemens motor against current Innomotics references?', answer: 'Yes. Include the installed nameplate, dimensions, duty and operating conditions. A current cross-reference must be checked against the exact order code and installation requirements.' },
+  ];
   return <>
-    <SEO title={p.title!} description={p.description!} faqs={faqs} alternates={marketAlternates.some(item=>item.path===p.path) ? marketAlternates : undefined} jsonLd={{'@context':'https://schema.org','@graph':schema}} />
+    <SEO title={p.title!} description={p.description!} faqs={p.key === 'siemens' ? siemensFaqs : faqs} alternates={marketAlternates.some(item=>item.path===p.path) ? marketAlternates : undefined} jsonLd={{'@context':'https://schema.org','@graph':schema}} />
     <div className="container"><Breadcrumbs items={crumbs} /></div>
     <section className="page-header"><div className="container"><span className="eyebrow">WYZTEC · INDUSTRIAL SUPPLIES</span><h1>{p.title}</h1><p>{p.intro}</p></div></section>
     <div className="container seo-page">
@@ -63,13 +68,13 @@ function StandardLandingPage() {
           <div className="product-grid">{selected.map(item=><ProductCard key={item.id} product={item} />)}</div>
         </section>
         {p.kind === 'category' && <section><h2>Selection comparison</h2><div className="seo-table-scroll"><table className="spec-table"><caption>Product scope and selection guidance</caption><thead><tr><th scope="col">Product</th><th scope="col">Selection focus</th></tr></thead><tbody>{selected.map(item=><tr key={item.id}><th scope="row"><Link to={`/products/${item.slug}`}>{productTitle(item)}</Link></th><td>{item.selectionGuide}</td></tr>)}</tbody></table></div></section>}
-        <FAQSection items={faqs} />
+        <FAQSection items={p.key === 'siemens' ? siemensFaqs : faqs} />
         <ManufacturerReferences items={p.references || []} />
         {['brand', 'category'].includes(p.kind) && <section><h2>{p.label} supply for Saudi Arabia and the GCC</h2><p>Wyztec supplies these product families from the UAE to buyers in Saudi Arabia, Qatar, Oman, Kuwait and Bahrain. Include your delivery destination, quantity and technical requirements when requesting a quotation.</p><div className="seo-links"><Link to="/markets/saudi-arabia">Equipment supply to Saudi Arabia</Link><Link to="/markets">Supply enquiries across the GCC</Link></div></section>}
       </>}
       {p.kind === 'market' && <section><h2>Explore our GCC markets</h2><div className="seo-links">{landingPages.filter(page => page.kind === 'market' && !page.secondary && page.path !== p.path).map(page => <Link key={page.path} to={page.path}>{page.label}</Link>)}</div></section>}
       <section><h2>Continue your selection</h2><div className="seo-links"><Link to="/categories">Equipment categories</Link><Link to="/brands">Brands in the catalogue</Link><Link to="/products">Complete product catalogue</Link><Link to="/markets">GCC supply enquiries</Link><Link to="/resources/motor-quotation-checklist">Motor quotation checklist</Link></div></section>
-      <RequestQuoteCTA />
+      {p.key === 'siemens' ? <SiemensEnquiryCTA /> : <RequestQuoteCTA />}
       {p.kind === 'category' && <RelatedGuides tags={[p.key]} />}
     </div>
   </>;

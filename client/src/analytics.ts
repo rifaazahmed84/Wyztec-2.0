@@ -189,9 +189,9 @@ export function track(event: string, properties?: Record<string, string | number
     if (!['products', 'callback'].includes(String(properties?.type))) return;
     name = 'generate_lead';
     leadType = properties?.type === 'products' ? 'quote' : 'contact';
-  } else if (event === 'whatsapp_click' || event === 'phone_click') {
+  } else if (event === 'whatsapp_click' || event === 'phone_click' || event === 'siemens_enquiry_click') {
     name = event;
-    leadType = event === 'phone_click' ? 'phone' : 'whatsapp';
+    leadType = event === 'phone_click' ? 'phone' : event === 'whatsapp_click' ? 'whatsapp' : 'siemens';
   } else return;
   if (!initialize()) return;
   command('event', name, { send_to: measurementId, ...safePage(currentPath), lead_type: leadType });

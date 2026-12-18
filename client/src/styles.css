@@ -3047,6 +3047,12 @@ section[id] {
   outline-offset: 4px;
   background: #e8f4df;
 }
+.siemens-brand-feature { grid-column: span 2; }
+.siemens-brand-feature a { background: #e8f4df; border: 2px solid var(--green); color: #163c28; }
+.siemens-brand-feature a:hover { background: #f3faee; }
+.siemens-brand-feature .eyebrow { color: #3b6d39; font-size: .68rem; }
+.siemens-brand-feature strong { font-size: 1.15rem; }
+.siemens-cta { border-color: var(--green); }
 .supply-brands-note { margin: 24px 0 0; color: #d3dfd6; }
 @media (max-width: 1100px) {
   .supply-brands-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -3054,6 +3060,7 @@ section[id] {
 @media (max-width: 760px) {
   .supply-brands-heading { flex-direction: column; align-items: flex-start; gap: 16px; }
   .supply-brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .siemens-brand-feature { grid-column: span 2; }
 }
 
 .industry-tags button { font-family: inherit; color: inherit; cursor: pointer; }

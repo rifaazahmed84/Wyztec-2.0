@@ -4,6 +4,7 @@ import type { Product } from '../types';
 import { landingPages, productBrand, productCategory } from '../data/seo';
 import references from '../data/manufacturer-references.json';
 import { productBuyingContent } from '../data/product-buying';
+import { track } from '../analytics';
 
 export function Breadcrumbs({ items }: { items: { label: string; path?: string }[] }) {
   return <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link>
@@ -16,6 +17,16 @@ export function RequestQuoteCTA() {
     <p>Share the model or application, operating conditions, quantity and destination. Confirm the selected configuration and documentation with the quotation.</p>
     <button className="button primary" onClick={() => setOpen(true)}>Request a quotation</button>
     <Link className="text-link" to="/contact">Contact Wyztec</Link>
+  </section>;
+}
+export function SiemensEnquiryCTA() {
+  const { setOpen } = useEnquiry();
+  return <section className="seo-cta siemens-cta">
+    <span className="eyebrow">Siemens / INNOMOTICS enquiries</span>
+    <h2>Enquire about Siemens products</h2>
+    <p>Send the model, nameplate, duty, mounting details, quantity and UAE or GCC destination. We will confirm the proposed configuration and supply scope in the quotation.</p>
+    <button className="button primary" onClick={() => { track('siemens_enquiry_click'); setOpen(true); }}>Request Siemens quotation</button>
+    <Link className="text-link" to="/contact">Submit motor specifications</Link>
   </section>;
 }
 export function FAQSection({ items }: { items: { question: string; answer: string }[] }) {

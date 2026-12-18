@@ -4,9 +4,9 @@
     "kind": "brand",
     "key": "siemens",
     "label": "Siemens / INNOMOTICS",
-    "title": "Siemens / Innomotics motor supplier UAE",
-    "description": "Request Siemens / Innomotics motor quotes for UAE and Saudi Arabia. Compare induction, IE4, flange and flameproof selections with model-specific requirements.",
-    "intro": "Wyztec supplies Siemens industrial motor families for UAE equipment enquiries, including induction, IE4, flange-mounted and flameproof motors. Share the existing nameplate and operating requirements to discuss a replacement, with current INNOMOTICS references where applicable.",
+    "title": "Siemens Motors Supplier in UAE | Wyztec",
+    "description": "Explore Siemens and Innomotics industrial motors for UAE and GCC enquiries. Compare induction, IE4, flange and flameproof selections. Request a quotation.",
+    "intro": "Wyztec helps UAE and GCC buyers source Siemens and Innomotics motor families for replacement, maintenance and new-equipment enquiries. Compare induction, IE4, flange-mounted and flameproof selections, then send the nameplate, duty and installation requirements for a documented quotation.",
     "technical": "Siemens labels describe the existing catalogue. Current Innomotics references provide family context; they do not make every legacy Siemens order code interchangeable.",
     "checks": [
       "Rated output and supply frequency",
@@ -21,6 +21,23 @@
     ],
     "status": "published",
     "sections": [
+      {
+        "title": "Siemens motors for UAE and GCC industrial procurement",
+        "paragraphs": [
+          "The online catalogue covers four Siemens motor enquiry paths: induction, IE4, flange-mounted and flameproof motors. The listed pages are selection references rather than a blanket stock or authorisation statement. Use the exact nameplate, order code and installation drawing to identify the required configuration before an offer is prepared.",
+          "For Dubai, Sharjah, Ras Al Khaimah or another UAE location, include voltage, frequency, output, speed, frame, mounting and duty. Saudi Arabia, Oman, Qatar, Kuwait and Bahrain enquiries should also state the delivery destination and documentation requirements. Wyztec will confirm the proposed product scope, availability and commercial terms in the quotation."
+        ],
+        "links": [
+          {
+            "label": "Request Siemens product information",
+            "path": "/contact"
+          },
+          {
+            "label": "Prepare a motor quotation request",
+            "path": "/resources/industrial-motor-replacement-checklist"
+          }
+        ]
+      },
       {
         "title": "Siemens motors and drives enquiries in the UAE",
         "paragraphs": [
