@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useParams, useLocation } from 'react-router-dom';
 import { Check, Plus, Download, ChevronLeft, ChevronRight, Info } from 'lucide-react';
 import { api } from '../api';
 import type { Product } from '../types';
@@ -16,7 +16,6 @@ import { productTitle, productCategory, landingPages } from '../data/seo';
 import { ProductSeoContent } from '../components/SeoContent';
 import { productBuyingContent } from '../data/product-buying';
 export default function ProductDetail() {
-  const navigate = useNavigate();
   const { slug } = useParams();
   const { hash } = useLocation();
   const snapshot = useCatalogSnapshot();
@@ -242,9 +241,9 @@ export default function ProductDetail() {
               <h2>Applications & industries</h2>
               <div className="industry-tags">
                 {p.industries.map((ind) => (
-                  <button key={ind} onClick={() => navigate(`/products?industry=${encodeURIComponent(ind)}`)}>
+                  <Link key={ind} to="/industries">
                     {ind}
-                  </button>
+                  </Link>
                 ))}
               </div>
               <ul className="application-list">

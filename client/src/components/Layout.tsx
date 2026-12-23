@@ -3,6 +3,7 @@ import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
 import { Menu, Phone, ClipboardList, ArrowUp, MessageCircle, Mail, MapPin } from 'lucide-react';
 import logo from '../assets/logo.svg';
 import { company, navigation, socialLinks } from '../config';
+import { categoryPages } from '../data/seo';
 import { useEnquiry } from '../context/Enquiry';
 import Overlay from './Overlay';
 import EnquiryDrawer from './EnquiryDrawer';
@@ -136,6 +137,11 @@ export default function Layout() {
             {navigation.map(([name, path]) => (
               <Link key={path} to={path}>
                 {name}
+              </Link>
+            ))}
+            {categoryPages.map((page) => (
+              <Link key={page.path} to={page.path}>
+                {page.label}
               </Link>
             ))}
           </div>
