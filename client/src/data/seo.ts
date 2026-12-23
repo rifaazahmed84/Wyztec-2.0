@@ -7,6 +7,7 @@ export type Landing = {
   sections?: {title:string; paragraphs:string[]; links:{label:string;path:string}[]}[];
 };
 export const landingPages = (definitions as Landing[]).filter(p => p.status === 'published');
+export const categoryPages = landingPages.filter(p => p.kind === 'category');
 export const marketAlternates = [
   {language:'en-AE',path:'/markets/uae'}, {language:'en-SA',path:'/markets/saudi-arabia'},
   {language:'en-QA',path:'/markets/qatar'}, {language:'en-OM',path:'/markets/oman'},

@@ -165,6 +165,11 @@ describe('Catalog API', () => {
     expect((await request(app).get('/api/missing')).body.error.code).toBe('NOT_FOUND');
     await request(app).get('/api/products?sort=invalid').expect(400);
   });
+  it('retires legacy WordPress feed URLs with 410 responses', async () => {
+    await request(app).get('/feed/').expect(410);
+    await request(app).get('/comments/feed/').expect(410);
+    await request(app).get('/search/old-term/feed/rss2/').expect(410);
+  });
   it('allows only configured cross-origin browser access and sets security headers', async () => {
     const response = await request(app)
       .get('/api/health')

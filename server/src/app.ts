@@ -120,6 +120,14 @@ app.use('/api', (_req, res) =>
 app.get('/robots.txt', (_req, res) =>
   res.type('text').send(`User-agent: *\nAllow: /\nSitemap: ${config.siteUrl}/sitemap.xml`),
 );
+// These URLs are leftovers from the former WordPress site. Keep them out of
+// the crawlable surface instead of allowing an app-shell response.
+app.get(['/feed', '/feed/', '/comments/feed', '/comments/feed/'], (_req, res) =>
+  res.status(410).type('text').send('Gone'),
+);
+app.get(/^\/search\/[^/]+\/feed\/rss2\/?$/, (_req, res) =>
+  res.status(410).type('text').send('Gone'),
+);
 app.get('/sitemap.xml', async (_req, res, next) => {
   try {
     const urls = [

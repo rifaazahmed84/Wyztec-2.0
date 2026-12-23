@@ -17,6 +17,7 @@ import { api } from '../api';
 import { company } from '../config';
 import type { Product } from '../types';
 import { useCatalogSnapshot } from '../context/CatalogSnapshot';
+import { categoryPages } from '../data/seo';
 export default function Home() {
   const snapshot = useCatalogSnapshot();
   const [products, setProducts] = useState<Product[]>(snapshot.length >= 14 ? [snapshot[2], snapshot[8], snapshot[13]] : snapshot.slice(0,3));
@@ -54,7 +55,7 @@ export default function Home() {
       <Hero />
       <TrustStrip />
       <BrandsSection />
-      <section className="container section"><h2>Industrial equipment supply across the GCC</h2><p>Based in the UAE, Wyztec supplies industrial equipment for buyers in Saudi Arabia and across the GCC. Explore motors, gearboxes, pneumatics, instrumentation and fans, then share your technical requirements and delivery destination for a quotation.</p><div className="seo-links"><Link to="/categories">Industrial equipment categories</Link><Link to="/brands">Brands in our catalogue</Link><Link to="/markets/uae">UAE supply enquiries</Link><Link to="/markets/saudi-arabia">Saudi Arabia supply enquiries</Link><Link to="/markets">GCC supply enquiries</Link><Link to="/resources">Procurement resources</Link></div></section>
+      <section className="container section"><h2>Industrial equipment supply across the GCC</h2><p>Based in the UAE, Wyztec supplies industrial equipment for buyers in Saudi Arabia and across the GCC. Explore motors, gearboxes, pneumatics, instrumentation and fans, then share your technical requirements and delivery destination for a quotation.</p><div className="seo-links"><Link to="/categories">Industrial equipment categories</Link>{categoryPages.map(page => <Link key={page.path} to={page.path}>{page.label}</Link>)}<Link to="/brands">Brands in our catalogue</Link><Link to="/markets/uae">UAE supply enquiries</Link><Link to="/markets/saudi-arabia">Saudi Arabia supply enquiries</Link><Link to="/markets">GCC supply enquiries</Link><Link to="/resources">Procurement resources</Link></div></section>
       <section className="section home-products">
         <div className="container">
           <div className="section-heading-row">
