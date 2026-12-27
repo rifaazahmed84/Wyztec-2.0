@@ -130,11 +130,7 @@ function Counter({ value, suffix, label }: { value: number; suffix?: string; lab
   }, [seen, reduced, value]);
   return (
     <div ref={ref} className="stat">
-      <strong>
-        <span className="sr-only">
-          {value}
-          {suffix}
-        </span>
+      <strong aria-label={`${value}${suffix || ''} ${label}`}>
         <span aria-hidden="true">
           {count}
           {suffix}

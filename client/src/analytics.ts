@@ -65,7 +65,7 @@ export function safePage(path: string) {
     : undefined;
   const known = Object.prototype.hasOwnProperty.call(pageTitles, pathname);
   return {
-    page_location: `https://wyztec.com${product || (known ? pathname : '/not-found')}`,
+    page_location: `https://www.wyztec.com${product || (known ? pathname : '/not-found')}`,
     page_title: `${product ? 'Product' : known ? pageTitles[pathname] : 'Page not found'} | Wyztec`,
     page_referrer: '',
   };

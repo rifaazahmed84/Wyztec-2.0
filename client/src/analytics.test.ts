@@ -142,10 +142,10 @@ it('counts initial, client navigation and back visits exactly once', async () =>
 it('redacts unknown paths and uses only allowlisted product URLs', async () => {
   const ga = await setup();
   expect(ga.safePage('/products/private@example.com').page_location).toBe(
-    'https://wyztec.com/not-found',
+    'https://www.wyztec.com/not-found',
   );
   expect(ga.safePage('/contact?name=private#private')).toEqual({
-    page_location: 'https://wyztec.com/contact',
+    page_location: 'https://www.wyztec.com/contact',
     page_title: 'Contact | Wyztec',
     page_referrer: '',
   });
@@ -156,10 +156,10 @@ it('redacts unknown paths and uses only allowlisted product URLs', async () => {
 
 it('tracks published SEO routes without exposing drafts or query data', async () => {
   const ga = await setup();
-  expect(ga.safePage('/brands/siemens?email=private@example.com').page_location).toBe('https://wyztec.com/brands/siemens');
-  expect(ga.safePage('/markets/saudi-arabia').page_location).toBe('https://wyztec.com/markets/saudi-arabia');
-  expect(ga.safePage('/ar').page_location).toBe('https://wyztec.com/not-found');
-  expect(ga.safePage('/resources/private@example.com').page_location).toBe('https://wyztec.com/not-found');
+  expect(ga.safePage('/brands/siemens?email=private@example.com').page_location).toBe('https://www.wyztec.com/brands/siemens');
+  expect(ga.safePage('/markets/saudi-arabia').page_location).toBe('https://www.wyztec.com/markets/saudi-arabia');
+  expect(ga.safePage('/ar').page_location).toBe('https://www.wyztec.com/not-found');
+  expect(ga.safePage('/resources/private@example.com').page_location).toBe('https://www.wyztec.com/not-found');
 });
 
 it('withdraws consent and allows later opt-in without injecting a second tag', async () => {

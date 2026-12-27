@@ -19,6 +19,11 @@ import seoPages from './data/seo-pages.json' with { type: 'json' };
 import { productSlugAliases } from './data/product-replacements.js';
 export const app = express();
 app.disable('x-powered-by');
+app.use((req, res, next) => {
+  if (config.production && req.hostname.toLowerCase() === 'wyztec.com')
+    return res.redirect(308, `${config.siteUrl}${req.originalUrl}`);
+  next();
+});
 app.use(
   helmet({
     contentSecurityPolicy: {
