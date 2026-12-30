@@ -602,6 +602,38 @@
     "dateModified": "2026-12-15"
   },
   {
+    "path": "/brands/weg",
+    "kind": "brand",
+    "key": "weg",
+    "label": "WEG",
+    "title": "WEG Industrial Motors Supplier UAE | Wyztec",
+    "description": "Explore WEG W60, Master Line, WIN Series and W22Xec motor family references for UAE industrial enquiries. Send the exact motor details for a technical quotation.",
+    "intro": "Explore supplied WEG motor family references for high-power, standard industrial and hazardous-area enquiries. Wyztec can review the exact nameplate, order code, duty and delivery requirements before preparing a quotation.",
+    "technical": "The WEG ranges on this page are family references transcribed from the supplied product brief. Exact output, dimensions, efficiency, hazardous-area protection, certificates and compatibility must be confirmed against the selected model and current manufacturer documentation.",
+    "checks": [
+      "Send the exact nameplate, model or order code",
+      "Specify output, speed, voltage, frequency and mounting",
+      "For hazardous areas, include the site classification and certificate requirement",
+      "State quantity, duty, destination and required documentation"
+    ],
+    "references": [],
+    "status": "published",
+    "sections": [
+      {
+        "title": "WEG motor families to discuss",
+        "paragraphs": [
+          "The catalogue includes WEG W60 vertical, Master Line, WIN Series and W22Xec family references. Product ranges are starting points for an enquiry; they do not confirm stock, availability, certification or interchangeability.",
+          "For a replacement, provide the existing nameplate and mechanical drawing. For a new duty, include the load, starting method, operating cycle, site conditions and receiving location so the proposed configuration can be reviewed against the application."
+        ],
+        "links": [
+          {"label": "Browse WEG motor products", "path": "/products"},
+          {"label": "Prepare a motor quotation request", "path": "/resources/motor-quotation-checklist"}
+        ]
+      }
+    ],
+    "dateModified": "2026-12-30"
+  },
+  {
     "path": "/brands/meknoid",
     "kind": "brand",
     "key": "meknoid",

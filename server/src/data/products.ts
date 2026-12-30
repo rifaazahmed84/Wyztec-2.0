@@ -397,7 +397,44 @@ export const slugify = (value: string) =>
     .replace(/^-|-$/g, '');
 
 // Managed by scripts/process-images.ts. Keep all image metadata in this catalog file.
-const productImageOverrides: Record<string, Pick<Product, 'images' | 'lowRes'>> = {};
+const productImageOverrides: Record<string, Pick<Product, 'images' | 'lowRes'>> = {
+  "weg-master-line-motor": {
+    "images": [
+      {
+        "src": "/images/products/weg-master-line-motor/1.webp",
+        "alt": "WEG Master Line Motor — product view 1"
+      }
+    ],
+    "lowRes": false
+  },
+  "weg-w22xec-motor": {
+    "images": [
+      {
+        "src": "/images/products/weg-w22xec-motor/1.webp",
+        "alt": "WEG W22Xec Hazardous-Area Motor — product view 1"
+      }
+    ],
+    "lowRes": false
+  },
+  "weg-w60-vertical-line-motor": {
+    "images": [
+      {
+        "src": "/images/products/weg-w60-vertical-line-motor/1.webp",
+        "alt": "WEG HT Motor W60 Vertical Line — product view 1"
+      }
+    ],
+    "lowRes": false
+  },
+  "weg-win-series-motor": {
+    "images": [
+      {
+        "src": "/images/products/weg-win-series-motor/1.webp",
+        "alt": "WEG WIN Series Motor — product view 1"
+      }
+    ],
+    "lowRes": false
+  }
+};
 // TODO: Validate EVERY range, feature and option against the exact manufacturer model / datasheet.
 // These are application planning ranges, not guaranteed specifications or Wyztec stock claims.
 const originalProducts: Product[] = seeds.map((s, i) => {

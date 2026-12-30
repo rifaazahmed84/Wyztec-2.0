@@ -11,6 +11,38 @@ type ProductContent = Required<
 // PRODUCT-CONTENT-SOURCES.txt. Family entries do not imply a specific model,
 // certification, stock status, or guaranteed performance.
 export const productContent: Record<string, ProductContent> = {
+  'weg-w60-vertical-line-motor': {
+    tagline: 'High-voltage vertical motor family for large industrial drives.',
+    overview: 'The WEG HT Motor W60 Vertical Line is presented in the supplied material as a high-voltage vertical motor family for large industrial equipment. Share the driven machine, duty, supply, speed, mounting and nameplate or order code so the exact configuration can be reviewed.',
+    features: ['Vertical mounting arrangement in the supplied family reference.', 'High-voltage family reference for large rotating equipment.', 'Rated output, poles and frame selected by the exact motor configuration.', 'Electrical supply and operating frequency confirmed against the required order code.'],
+    applications: ['Large pump and water-treatment drives.', 'Oil and gas rotating equipment.', 'Heavy process and material-handling machinery.', 'Large industrial replacement motor enquiries.'],
+    industries: ['Oil & Gas', 'Water Treatment', 'Concrete Industries'],
+    selectionGuide: 'Send the complete nameplate or order code, driven-equipment duty, output, speed, voltage, frequency, frame, shaft details, vertical mounting drawing, quantity and delivery location.',
+  },
+  'weg-master-line-motor': {
+    tagline: 'High-power WEG motor family for demanding industrial rotating equipment.',
+    overview: 'WEG Master Line motors cover high-power industrial applications where output, speed, voltage, enclosure, rotor, insulation, bearings and mounting must be selected as one configuration. The ranges shown are family references, not a quotation for one specific motor.',
+    features: ['High-power family reference with IEC frame sizes in the supplied material.', 'Squirrel-cage rotor reference for the described family.', 'Horizontal or vertical mounting options depending on the selected design.', 'Protection, insulation, bearing and speed details confirmed by model.'],
+    applications: ['Large pump and compressor drives.', 'Industrial process lines.', 'Shipbuilding and heavy machinery.', 'High-power motor replacement projects.'],
+    industries: ['Oil & Gas', 'Shipbuilding', 'Concrete Industries'],
+    selectionGuide: 'Provide the required output, speed, voltage, frequency, starting method, frame, mounting orientation, enclosure, bearing arrangement, driven load and site conditions.',
+  },
+  'weg-win-series-motor': {
+    tagline: 'WEG WIN Series motors with selectable efficiency and standard industrial features.',
+    overview: 'The supplied WEG WIN Series reference describes standard motor features across several ratings and efficiency levels. Select the exact power, pole count, supply, cooling, insulation and mounting configuration for the driven equipment before requesting a quotation.',
+    features: ['Rated output range stated for the supplied WIN Series reference.', '2, 4, 6 and 8 pole selections listed in the supplied material.', 'IE2, IE3 and IE4 efficiency levels shown as family options.', 'TEFC cooling with IC411 and WISE insulation-system reference.'],
+    applications: ['Pumps and water-treatment equipment.', 'Conveyors and material-handling systems.', 'Packaging and production machinery.', 'General industrial motor replacements.'],
+    industries: ['Material Handling', 'Water Treatment', 'Packaging Industries'],
+    selectionGuide: 'Send the required power, speed or pole count, voltage, frequency, efficiency class, mounting, enclosure, duty cycle, starting method and existing nameplate if replacing a motor.',
+  },
+  'weg-w22xec-motor': {
+    tagline: 'WEG W22Xec hazardous-area motor family reference for gas and dust environments.',
+    overview: 'The WEG W22Xec material supplied identifies Ex ec increased-safety gas and Ex tc dust-protection references. Hazardous-area selection must be based on the site classification and exact certificate, not on the family name alone.',
+    features: ['Ex ec and Ex tc protection concepts stated in the supplied reference.', 'Gas Zone 2 and Dust Zone 22 references require site confirmation.', 'IE3 efficiency, IP55 enclosure and TEFC IC411 cooling are supplied family details.', 'Exact certificate, temperature class and gas or dust group remain model-specific.'],
+    applications: ['Hazardous-area pump drives.', 'Oil and gas auxiliary equipment.', 'Chemical and process plant machinery.', 'Replacement motor enquiries requiring area-classification review.'],
+    industries: ['Oil & Gas', 'Water Treatment'],
+    selectionGuide: 'Provide the hazardous-area classification, gas or dust group, temperature class, certificate requirement, power, speed, voltage, mounting, enclosure, duty and exact existing nameplate.',
+  },
   'meknoid-marathon-ie2-motor': {
     tagline: 'IE2 induction motors for everyday pumping, ventilation and conveying duties.',
     overview:

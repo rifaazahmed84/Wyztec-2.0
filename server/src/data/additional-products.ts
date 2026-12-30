@@ -147,6 +147,29 @@ const additions: Addition[] = [
   },
 ];
 
+additions.push(
+  {
+    ...base('WYZ-051', 'weg-w60-vertical-line-motor', 'HT Motor W60 Vertical Line', 'WEG', 'WEG Motors', 'High-voltage vertical motor family for large industrial drives. The supplied reference covers the W60 vertical line; exact rating, mounting details and order code must be confirmed for the application.', ['weg/weg-w60-vertical-line-motor.png']),
+    industries: ['Oil & Gas', 'Water Treatment', 'Concrete Industries'],
+    relatedSlugs: ['weg-master-line-motor', 'weg-win-series-motor', 'weg-w22xec-motor'],
+  },
+  {
+    ...base('WYZ-052', 'weg-master-line-motor', 'Master Line Motor', 'WEG', 'WEG Motors', 'WEG Master Line industrial motor family for high-power rotating equipment. Select the complete configuration from the required power, speed, electrical supply, enclosure and mounting information.', ['weg/weg-master-line-motor.png']),
+    industries: ['Oil & Gas', 'Shipbuilding', 'Concrete Industries'],
+    relatedSlugs: ['weg-w60-vertical-line-motor', 'weg-win-series-motor', 'weg-w22xec-motor'],
+  },
+  {
+    ...base('WYZ-053', 'weg-win-series-motor', 'WIN Series Motor', 'WEG', 'WEG Motors', 'WEG WIN Series motor family with standard industrial efficiency, cooling and insulation features. Confirm the selected rating, pole count, supply and mounting before quotation.', ['weg/weg-win-series-motor.png']),
+    industries: ['Material Handling', 'Water Treatment', 'Packaging Industries'],
+    relatedSlugs: ['weg-w60-vertical-line-motor', 'weg-master-line-motor', 'weg-w22xec-motor'],
+  },
+  {
+    ...base('WYZ-054', 'weg-w22xec-motor', 'W22Xec Hazardous-Area Motor', 'WEG', 'WEG Motors', 'WEG W22Xec motor family reference for hazardous-area applications. The supplied material identifies Ex ec and Ex tc protection concepts; the exact certificate, zone, gas or dust group and temperature class must be checked for the site.', ['weg/weg-w22xec-motor.png']),
+    industries: ['Oil & Gas', 'Water Treatment'],
+    relatedSlugs: ['weg-w60-vertical-line-motor', 'weg-master-line-motor', 'weg-win-series-motor'],
+  },
+);
+
 const meknoid: [name: string, brand: string, category: string, group: string, image: string][] = [
   ['IE2 MOTOR', 'MARATHON', 'Marathon Motors', 'MARATHON MOTOR', 'marathon-ie2-motor.jpeg'],
   ['IE3 MOTOR', 'MARATHON', 'Marathon Motors', 'MARATHON MOTOR', 'marathon-ie3-motor.png'],

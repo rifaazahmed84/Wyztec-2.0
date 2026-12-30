@@ -684,5 +684,61 @@
       "src": "/images/products/siemens-induction-motor/1.webp",
       "width": 1200
     }
+  ],
+  "/images/products/weg-master-line-motor/1.webp": [
+    {
+      "src": "/images/responsive/fdb63c19fe94ce85-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/fdb63c19fe94ce85-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/weg-master-line-motor/1.webp",
+      "width": 1280
+    }
+  ],
+  "/images/products/weg-w22xec-motor/1.webp": [
+    {
+      "src": "/images/responsive/5a14495d425f2cd7-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/5a14495d425f2cd7-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/weg-w22xec-motor/1.webp",
+      "width": 1280
+    }
+  ],
+  "/images/products/weg-w60-vertical-line-motor/1.webp": [
+    {
+      "src": "/images/responsive/63bc1116da53ecd9-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/63bc1116da53ecd9-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/weg-w60-vertical-line-motor/1.webp",
+      "width": 1280
+    }
+  ],
+  "/images/products/weg-win-series-motor/1.webp": [
+    {
+      "src": "/images/responsive/968c5c7b4b30b195-400.webp",
+      "width": 400
+    },
+    {
+      "src": "/images/responsive/968c5c7b4b30b195-800.webp",
+      "width": 800
+    },
+    {
+      "src": "/images/products/weg-win-series-motor/1.webp",
+      "width": 1280
+    }
   ]
 }

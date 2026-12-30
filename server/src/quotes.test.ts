@@ -100,13 +100,13 @@ afterAll(async () => {
 describe('Database-backed quote workflow', () => {
   it('preserves all imported product fields and filters unpublished data from catalog, details and sitemap', async () => {
     const { body } = await request(app).get('/api/products').expect(200);
-    expect(body.products).toHaveLength(31);
+    expect(body.products).toHaveLength(35);
     for (const p of products)
       expect(body.products.find((r: { id: string }) => r.id === p.id)).toMatchObject(
         JSON.parse(JSON.stringify(p)),
       );
     await db.query('update public.products set published = false where id = $1', [products[0].id]);
-    expect((await request(app).get('/api/products')).body.products).toHaveLength(30);
+    expect((await request(app).get('/api/products')).body.products).toHaveLength(34);
     await request(app).get(`/api/products/${products[0].slug}`).expect(404);
     expect((await request(app).get('/sitemap.xml')).text).not.toContain(
       `/products/${products[0].slug}</loc>`,
@@ -270,7 +270,7 @@ describe('SQL grants and row-level security', () => {
       ]);
       await db.exec(`set role ${role}`);
       try {
-        expect((await db.query('select * from public.products')).rows).toHaveLength(30);
+        expect((await db.query('select * from public.products')).rows).toHaveLength(34);
         for (const table of ['quote_requests', 'quote_request_items', 'quote_rate_limits'])
           await expect(db.query(`select * from public.${table}`)).rejects.toThrow(
             /permission denied/,

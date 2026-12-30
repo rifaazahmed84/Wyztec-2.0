@@ -133,3 +133,11 @@ industry filters, legacy URLs and the enquiry-list action. No horizontal overflo
 or browser console/network errors were recorded. Report: .qa/additional-products-results.json.
 No commit or push was made by this revision. This is a catalog content update,
 not verification of exact order codes or production enquiry delivery/storage.
+
+WEG product additions (30 December 2026)
+The WEG W60 Vertical Line, Master Line, WIN Series and W22Xec family details and
+images were transcribed from the user-supplied `weg  motor details.docx`. The WEG
+logo was supplied separately as `weg log.svg`. These are family-level references;
+exact models, order codes, hazardous-area certificates, availability and
+compatibility remain unverified and must be confirmed against current WEG
+documentation before quotation.

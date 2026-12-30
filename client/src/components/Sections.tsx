@@ -299,6 +299,7 @@ const brandLogos: Record<string, { file: string; label: string; dark?: boolean; 
   metalwork: { file: 'metal-work.svg', label: 'Metal Work Pneumatic' },
   premiumtransmission: { file: 'premium-transmission.webp', label: 'Premium Transmission' },
   siemens: { file: 'siemens.webp', label: 'Siemens', caption: 'Siemens / INNOMOTICS' },
+  weg: { file: 'weg.svg', label: 'WEG' },
 };
 export function BrandsSection() {
   const snapshot = useCatalogSnapshot();

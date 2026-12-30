@@ -23,7 +23,7 @@ describe('Catalog API', () => {
     const response = await request(app).get('/api/products').expect(200);
     const listed = response.body.products as typeof products;
     const normalize = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
-    expect(new Set(listed.map((p) => `${p.category}:${normalize(p.name)}`)).size).toBe(31);
+    expect(new Set(listed.map((p) => `${p.category}:${normalize(p.name)}`)).size).toBe(35);
     expect(Object.keys(productSlugAliases)).toHaveLength(16);
     for (const [oldSlug, newSlug] of Object.entries(productSlugAliases)) {
       expect(listed.some((p) => p.slug === oldSlug)).toBe(false);
@@ -48,9 +48,9 @@ describe('Catalog API', () => {
   });
   it('serves every complete product with unique IDs and slugs', async () => {
     const response = await request(app).get('/api/products').expect(200);
-    expect(response.body.products).toHaveLength(31);
-    expect(new Set(products.map((p) => p.slug)).size).toBe(31);
-    expect(new Set(products.map((p) => p.id)).size).toBe(31);
+    expect(response.body.products).toHaveLength(35);
+    expect(new Set(products.map((p) => p.slug)).size).toBe(35);
+    expect(new Set(products.map((p) => p.id)).size).toBe(35);
     expect(Object.keys(productContent).sort()).toEqual(products.map((p) => p.slug).sort());
     expect(Object.keys(productSpecifications).sort()).toEqual(products.map((p) => p.slug).sort());
     const industries = new Set([
@@ -157,8 +157,8 @@ describe('Catalog API', () => {
     }
   });
   it('returns categories, brands, health, sitemap and consistent errors', async () => {
-    expect((await request(app).get('/api/categories')).body.categories).toHaveLength(6);
-    expect((await request(app).get('/api/brands')).body.brands).toHaveLength(6);
+    expect((await request(app).get('/api/categories')).body.categories).toHaveLength(7);
+    expect((await request(app).get('/api/brands')).body.brands).toHaveLength(7);
     await request(app).get('/api/health').expect(200);
     expect((await request(app).get('/sitemap.xml')).text).toContain(products[26].slug);
     await request(app).get('/api/products/unknown').expect(404);

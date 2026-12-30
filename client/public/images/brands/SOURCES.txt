@@ -16,3 +16,6 @@ User-supplied Siemens image, copied unchanged.
 Altra card uses the Premium Transmission logo and an Altra range label.
 Manufacturer reference: https://www.premium-transmission.com/premium-altra-worm-gearbox/
 All downloaded logos retained unchanged.
+
+weg.svg
+User-supplied WEG logo, copied unchanged from `weg log.svg`.

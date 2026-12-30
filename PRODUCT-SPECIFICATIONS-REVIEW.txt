@@ -134,3 +134,9 @@ There are 254 technical/selection rows and five thermocouple comparison rows.
 The before/after catalog comparison confirms all product identities, images,
 descriptions, features, applications, industry tags and enquiry links are retained.
 Reports: .qa/additional-products-results.json and .qa/buyer-guide/model-table-check.json.
+
+WEG additions
+The four WEG entries use family ranges from the supplied `weg  motor details.docx`:
+HT Motor W60 Vertical Line, Master Line, WIN Series and W22Xec. They remain
+`verified: false`; exact order codes, current certificates, site classification,
+dimensions, availability and application suitability require manufacturer review.
