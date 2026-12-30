@@ -1,5 +1,5 @@
 {
-  "products": 31,
+  "products": 35,
   "missing": [],
   "review": [
     "meknoid-marathon-ie2-motor: specifications require manufacturer/model verification",
@@ -94,6 +94,14 @@
     "jumo-logoscreen-700: no downloadable manufacturer datasheet",
     "jumo-thermocouples: specifications require manufacturer/model verification",
     "jumo-thermocouples: temporary image flag retained",
-    "jumo-thermocouples: no downloadable manufacturer datasheet"
+    "jumo-thermocouples: no downloadable manufacturer datasheet",
+    "weg-w60-vertical-line-motor: specifications require manufacturer/model verification",
+    "weg-w60-vertical-line-motor: no downloadable manufacturer datasheet",
+    "weg-master-line-motor: specifications require manufacturer/model verification",
+    "weg-master-line-motor: no downloadable manufacturer datasheet",
+    "weg-win-series-motor: specifications require manufacturer/model verification",
+    "weg-win-series-motor: no downloadable manufacturer datasheet",
+    "weg-w22xec-motor: specifications require manufacturer/model verification",
+    "weg-w22xec-motor: no downloadable manufacturer datasheet"
   ]
 }
